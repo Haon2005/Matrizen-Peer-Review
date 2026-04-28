@@ -1,0 +1,167 @@
+---
+title: "3.4. Matrix-Vektor-Multiplikation"
+subtitle: "Multiplikation von Matrizen und Vektoren"
+format: html
+mathjax: 
+    extensions: ["cancel.js"]
+filters:
+  - pyodide
+---
+
+Die Matrix-Vektor-Multiplikation ist im Grunde ein Spezialfall der [Matrix-Multiplikation](matrizen_multiplikation.qmd), bei der eine Matrix ein Vektor ist.
+
+### 3.4.1. Die Dimensions-Regel
+
+Es gilt die gleiche Bedingung für die Multiplikation wie bei Matrizen. Das Ergebnis ist dadurch immer ein Vektor, der gleichen Form wie der Vektor, der multipliziert wurde:  
+
+Angenommen ***Matrix*** $\cdot$ **Spaltenvektor**:  
+
+$$
+(m \times \cancel{n}) \cdot (\cancel{n} \times 1) \rightarrow (m \times 1) = \text{Spaltenvektor}
+$$
+Alternativ: **Zeilenvektor** $\cdot$ **Matrix**:
+$$
+(1 \times \cancel{n}) \cdot (\cancel{n} \times p) \rightarrow (1 \times p) = \text{Zeilenvektor}
+$$
+**Beispielrechnung:**
+
+$$
+A \cdot v = \begin{pmatrix} \color{blue}{a_{11}} & \color{blue}{a_{12}} \\ \color{red}{a_{21}} & \color{red}{a_{22}} \end{pmatrix} \cdot \begin{pmatrix} \color{green}{v_1} \\ \color{green}{v_2} \end{pmatrix} = \begin{pmatrix} \color{blue}{a_{11}} \cdot \color{green}{v_1} + \color{blue}{a_{12}} \cdot \color{green}{v_2} \\ \color{red}{a_{21}} \cdot \color{green}{v_1} + \color{red}{a_{22}} \cdot \color{green}{v_2} \end{pmatrix}
+$$
+
+### 3.4.2. Matrix-Vektor-Multiplikation in NumPy
+
+In NumPy wird für die Matrix-Vektor-Multiplikation (genau wie für die Matrix-Multiplikation) der `@`-Operator verwendet.
+
+```{pyodide-python}
+#| read-only: true
+import numpy as np
+
+# Eine 2x3 Matrix
+A = np.array([[1, 2, 3],
+              [4, 5, 6]])
+
+# Ein Vektor mit 3 Elementen (muss zur Spaltenzahl von A passen)
+v = np.array([10, 20, 30])
+
+# Die Multiplikation
+result = A @ v
+
+print("Matrix A (2x3):\n", A)
+print("\nVektor v (3,):\n", v)
+print("\nErgebnis A @ v (2,):\n", result)
+print("\nShape des Ergebnisses:", result.shape)
+```
+
+Das Ergebnis `[140 320]` ist ein neuer Vektor mit 2 Elementen, was der Zeilenzahl der Matrix `A` entspricht.  
+
+:::{.callout-tip title="Warum dort nur (3,) statt (3,1) steht"}
+
+**Eine Kurzfassung**
+Der Unterschied zwischen `(3,)` und `(3, 1)` in `numpy`
+
+Ein Vektor, den du mit `np.array([1, 2, 3])` erstellst, ist ein **1D-Array**. Seine Shape ist `(3,)`. Er ist weder eine Zeile noch eine Spalte, sondern eine flache Liste.
+Ein echter **Spaltenvektor** ist hingegen ein **2D-Array** mit der Shape `(3, 1)`, den du mit `np.array([[1], [2], [3]])` erstellst.
+
+Bei der Operation `Matrix @ Vektor` ist `numpy` schlau: Es behandelt das 1D-Array dank **Broadcasting** automatisch wie einen Spaltenvektor, damit die Multiplikation klappt. Das ist eine praktische Abkürzung.
+
+:::{.callout-note title="Ausführlicher + Was Broadcasting ist" collapse="true"}
+
+**1. Was genau bedeutet die Shape `(3,)`?**
+
+Das `.shape`-Attribut eines `numpy`-Arrays gibt immer ein **Tupel** zurück. Die Anzahl der Elemente in diesem Tupel verrät dir die Anzahl der Dimensionen des Arrays.
+
+*   **Ein 2D-Array (Matrix):** `A = np.array([[1, 2], [3, 4], [5, 6]])`
+    *   `A.shape` ist `(3, 2)`. Das ist ein Tupel mit **zwei Elementen**. Es sagt uns: Das Array hat **zwei Dimensionen** (3 Zeilen, 2 Spalten).
+*   **Ein 1D-Array (Vektor):** `v = np.array([10, 20, 30])`
+    *   `v.shape` ist `(3,)`. Das ist ein Tupel mit nur **einem Element**. Es sagt uns: Das Array hat nur **eine Dimension**, und diese hat die Länge 3.
+
+**2. Der praktische Unterschied: 1D-Array vs. 2D-Spaltenvektor**
+
+Für die meisten Berechnungen ist das 1D-Array `(n,)` am praktischsten. Wenn du aber mathematisch exakt sein willst, brauchst du ein 2D-Array:
+*   **1D-Array:** `v = np.array([10, 20, 30])` -> Shape `(3,)` -> Eine "flache" Liste.
+*   **2D-Spaltenvektor:** `v_col = np.array([[10], [20], [30]])` -> Shape `(3, 1)` -> Eine Matrix mit einer Spalte.
+*   **2D-Zeilenvektor:** `v_row = np.array([[10, 20, 30]])` -> Shape `(1, 3)` -> Eine Matrix mit einer Zeile.
+
+Den Unterschied machen die doppelten Klammern `[[]]`, die die zweite Dimension erzeugen.
+
+**3. Broadcastings**
+
+**Broadcasting** ist der Mechanismus, mit dem `numpy` Arrays mit unterschiedlichen Shapes kompatibel macht. Anstatt einen Fehler auszugeben, wenn die Dimensionen nicht exakt passen, versucht `numpy`, das kleinere Array "aufzublasen", damit die Rechnung aufgeht.
+
+Bei der Multiplikation `A @ v` (Matrix mit Shape `(m, n)` und Vektor mit Shape `(n,)`) passiert genau das: `numpy` weiß, dass für die Multiplikation ein Partner mit Shape `(n, 1)` nötig wäre. Es behandelt den 1D-Vektor `v` also temporär so, als wäre er ein Spaltenvektor. Das Ergebnis ist dann praktischerweise wieder ein einfacher 1D-Vektor mit Shape `(m,)`.
+
+**Fazit:** Broadcasting ist eine enorme Erleichterung. Du musst nicht ständig mit `reshape()` hantieren, nur um eine Matrix mit einem Vektor zu multiplizieren. `numpy` nimmt dir diese Arbeit ab und macht den Code kürzer und lesbarer.
+
+**4. Ein weiteres Beispiel für einen Andwendungsbereich von Broadcasting**
+
+Broadcasting ist aber nicht nur auf die `@`-Multiplikation beschränkt. Es ist ein allgemeines Prinzip, das bei allen elementweisen Operationen (`+`, `-`, `*`, `/`, etc.) greift, wenn die Dimensionen der Arrays nicht identisch, aber kompatibel sind.
+
+Ein sehr häufiger Anwendungsfall ist die Addition eines Vektors zu jeder Zeile einer Matrix.
+
+Stell dir vor, du hast eine Matrix `A` (zum Beispiel mit Shape `(3, 2)`) und einen Vektor `v` (mit Shape `(2,)`). Du möchtest `v` zu jeder der drei Zeilen von `A` addieren. Statt einer Schleife kannst du einfach `A + v` schreiben.
+
+`numpy` "streckt" oder "sendet" (broadcastet) den Vektor `v` virtuell über alle Zeilen von `A` und führt dann die elementweise Addition durch.
+
+```{pyodide-python}
+#| read-only: true
+import numpy as np
+
+# Eine 3x2 Matrix
+A = np.array([[1, 2],
+              [3, 4],
+              [5, 6]])
+
+# Ein Vektor mit 2 Elementen (passt zur Spaltenzahl von A)
+v = np.array([10, 20])
+
+# Dank Broadcasting wird v zu jeder Zeile von A addiert
+result = A + v
+
+print("Matrix A (3x2):\n", A)
+print("\nVektor v (2,):", v)
+print("\nErgebnis A + v (3x2):\n", result)
+```
+
+:::
+
+:::
+
+### 3.4.3. Übung
+Berechne das Produkt der Matrix $B$ und des Vektors $w$ und gib das Ergebnis aus.
+
+```{pyodide-python}
+import numpy as np
+
+B = np.array([[5, 1],
+              [0, 2],
+              [3, -1]])
+
+w = np.array([2, 4])
+
+# Dein Code hier
+
+```
+
+::: {.callout-tip title="Lösung" collapse="true"}
+<details>
+<summary> Sicher, dass du nicht weiter kommst? </summary>
+
+*Gedankengang:* Die Matrix `B` ist `3x2`. Der Vektor `w` ist `2x1`. Das Ergebnis muss also eine Dimension von `3x1` haben, also ein Vektor mit 3 Elementen sein.
+
+```{pyodide-python}
+import numpy as np
+
+B = np.array([[5, 1],
+              [0, 2],
+              [3, -1]])
+
+w = np.array([2, 4])
+
+print(f"Matrix B (3x2):\n{B}\n\nVektor w (2,):\n{w}\n\nErgebnis B @ w (3,):\n{B @ w}")
+```
+
+</details>
+:::
+
+Nachdem wir nun alle grundlegenden Operationen kennen, tauchen wir im nächsten Kapitel in die **Kernoperationen der Linearen Algebra** ein, die uns tiefere Einblicke in die Eigenschaften von Matrizen geben. Wir beginnen mit dem Matrix-Rang.

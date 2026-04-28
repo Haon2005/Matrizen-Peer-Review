@@ -1,0 +1,109 @@
+---
+title: "4.3. Inverse einer Matrix"
+format: html
+filters:
+  - pyodide
+---
+
+Die Inverse ist die Umkehrfunktion einer Matrix. Wenn wir eine Operation mit einer Matrix durchführen, können wir sie mit ihrer Inversen wieder rückgängig machen.  
+$$ A \cdot A^{-1} = A^{-1} \cdot A = E $$
+
+## 4.3.1. Definition
+
+Die **Inverse** einer quadratischen Matrix $A$ ist eine Matrix $A^{-1}$, für die gilt:
+$$ A \cdot A^{-1} = A^{-1} \cdot A = E $$
+wobei $E$ die [Einheitsmatrix](matrizen_spezielle.html#einheitsmatrix) ist. Die Einheitsmatrix ist das neutrale Element der Matrizenmultiplikation.
+
+Eine Matrix hat nur dann eine Inverse, wenn sie zwei Bedingungen erfüllt:
+1.  Sie muss **quadratisch** sein (gleiche Anzahl an Zeilen und Spalten).
+2.  Ihre **Determinante muss ungleich Null** sein (das heißt, sie muss den vollen Rang haben).  
+Matrizen, die diese Bedingung nicht erfüllen, werden als **singulär** bezeichnet.
+
+## 4.3.2. Inverse in NumPy berechnen
+
+NumPy stellt die Funktion `np.linalg.inv()` zur Verfügung, um die Inverse einer Matrix zu berechnen.
+
+Im folgenden Beispiel berechnen wir die Inverse von Matrix `A` und überprüfen, ob das Produkt `A @ A_inv` tatsächlich die Einheitsmatrix ergibt.
+
+<details>
+<summary> Für Codebeispiele hier drücken $\leftarrow$ </summary>
+
+```{pyodide-python}
+#| read-only: true
+import numpy as np
+
+# Eine invertierbare 2x2 Matrix
+A = np.array([[4, 7],
+              [2, 6]])
+
+# Berechne die Inverse
+A_inv = np.linalg.inv(A)
+
+# Überprüfe das Ergebnis
+# A @ A_inv sollte die Einheitsmatrix ergeben
+identitaet = A @ A_inv
+
+print(f"Matrix A:\n{A}")
+print(f"\nInverse von A (A^-1):\n{A_inv}")
+print(f"\nÜberprüfung (A @ A^-1):\n{identitaet}")
+```
+
+### 4.3.2.1. Was passiert bei einer singulären Matrix?
+Wenn wir versuchen, eine nicht-invertierbare Matrix (Determinante = 0) zu invertieren, gibt NumPy einen `LinAlgError` aus.
+
+```{pyodide-python}
+import numpy as np
+
+# Eine singuläre Matrix 
+B = np.array([[1, 2],
+              [2, 4]])
+
+try:
+    B_inv = np.linalg.inv(B)
+    print(B_inv)
+except np.linalg.LinAlgError as e:
+    print(f"Fehler beim Invertieren von B:\n{e}")
+```
+
+</details>
+
+## 4.3.3. Übung
+
+Berechne die Inverse der folgenden Matrix `M`. Überprüfe dein Ergebnis anschließend, indem du `M` mit ihrer Inversen multiplizierst.  
+Nutze hierbei dein Wissen aus dem vorrigen [Abschnitt](kernoperationen_determinante.qmd) über das Runden von Ergebnissen, damit die Ergebnisse passen.
+
+```{pyodide-python}
+import numpy as np
+
+M = np.array([[1, 3, 3],
+              [1, 4, 3],
+              [1, 3, 4]])
+
+# Dein Code hier
+
+```
+
+::: {.callout-tip title="Lösung" collapse="true"}
+<details>
+<summary> Sicher, dass du nicht weiter kommst? </summary>
+
+```{pyodide-python}
+import numpy as np
+
+M = np.array([[1, 3, 3],
+              [1, 4, 3],
+              [1, 3, 4]])
+
+# 1. Inverse berechnen
+M_inv = np.linalg.inv(M)
+print(f"Inverse von M:\n{M_inv}\n")
+
+# 2. Ergebnis überprüfen
+test_identitaet = M @ M_inv
+print(f"Überprüfung (M @ M_inv):\n{np.round(test_identitaet, decimals=10)}") # Runden für eine saubere Anzeige
+```
+
+</details>
+:::
+
+Als nächstes betrachten wir, inwiefern Matrizen in Python auch der Anschaulichkeit dienen können. In Kapitel [5. Geometrische Transformationen](../Kapitel_5/anwendung_geometrie.qmd) soll es darum gehen, wie Drehungen und Spiegelungen, die durch Matrizen dargestellt werden können, durch Python visualisiert werden können.

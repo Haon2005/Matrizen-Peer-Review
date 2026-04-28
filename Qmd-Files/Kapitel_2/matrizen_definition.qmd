@@ -1,0 +1,162 @@
+---
+title: "2. Matrizen in Python definieren"
+filters:
+  - pyodide
+  - quizdown
+---
+
+Nachdem in Kapitel [0](../index.qmd) und [1](../Kapitel_1/vektor.qmd) die Grundlagen von Python und Vektoren gelegt wurden, geht es nun an den Kern dieses Tutorials.  
+Matrizen, was sind sie genau, welche Eigenschaften/Attribute haben sie und vor allem wie können sie in Python definiert werden? Um all das soll es in diesem Kapitel gehen.
+
+# Kapitelübersicht
+
+- **[2.1. Grundlagen](matrizen_grundlagen.qmd)**
+    - [2.1.1. Was sind Matrizen?](matrizen_grundlagen.qmd#was-sind-matrizen)
+    - [2.1.2. Was eine Matrix repräsentieren kann](matrizen_grundlagen.qmd#was-eine-matrix-repräsentieren-kann)
+    - [2.1.3. Die Dimension einer Matrix](matrizen_grundlagen.qmd#die-dimension-einer-matrix)
+    - [2.1.4. Matrizen in Python erstellen](matrizen_grundlagen.qmd#matrizen-in-python-erstellen)
+- **[2.2. Matrix-Attribute](matrizen_attribute.qmd)**
+    - [2.2.1. Dimension, Form und Größe prüfen](matrizen_attribute.qmd#dimension-form-und-größe-prüfen)
+    - [2.2.2. Den Datentyp prüfen](matrizen_attribute.qmd#den-datentyp-prüfen)
+    - [2.2.3. Übung: Attribute erforschen](matrizen_attribute.qmd#übung-attribute-erforschen)
+- **[2.3. Spezielle Matrizen](matrizen_spezielle.qmd)**
+    - [2.3.1. Nullmatrix](matrizen_spezielle.qmd#nullmatrix)
+    - [2.3.2. Einsmatrix](matrizen_spezielle.qmd#einsmatrix)
+    - [2.3.3. Einheitsmatrix](matrizen_spezielle.qmd#einheitsmatrix) 
+    - [2.3.4. Diagonalmatrix](matrizen_spezielle.qmd#diagonalmatrix)
+    - [2.3.5. Zufallsmatrizen](matrizen_spezielle.qmd#zufallsmatrizen)
+- **[2.4. Zugriff auf Elemente](matrizen_zugriff.qmd)**
+    - [2.4.1. Zugriff auf einzelne Elemente](matrizen_zugriff.qmd#241-zugriff-auf-einzelne-elemente)
+    - [2.4.2. Slicing: Zeilen und Spalten extrahieren](matrizen_zugriff.qmd#242-slicing-zeilen-und-spalten-extrahieren)
+    - [2.4.3. Slicing: Untermatrizen extrahieren](matrizen_zugriff.qmd#243-slicing-untermatrizen-extrahieren)
+
+
+
+Weiterhin gilt, um möglichst viel aus diesem Tutorial mitzunehmen, lohnt es sich die Abschnitte in der angegebenen Reihenfolge durchzugehen, da diese sich teilweise aufeinander beziehen und diese Stellen dann leichter zu verstehen sind. 
+
+Bevor du in das Kapitel startest kannst du im folgenden Quiz testen ob du das letzte auch wirklich verstanden hast.
+
+# Vorwissen-Quiz
+
+Du hast das Kapitel zu Vektoren abgeschlossen. Bevor wir zu den Matrizen kommen, lass uns schauen, ob die Grundlagen, die Python-Syntax und die mathematischen Konzepte sitzen!
+
+```quizdown
+# Was ist der wesentliche Unterschied zwischen einer Python-Liste `[1, 2]` und einem NumPy-Array `np.array([1, 2])`?
+1. [ ] Es gibt keinen Unterschied, es sind nur andere Namen.
+1. [x] Listen sind allgemeine Container; NumPy-Arrays sind für mathematische Vektoroperationen optimiert.
+1. [ ] NumPy-Arrays können Text und Zahlen gemischt speichern, Listen nicht.
+
+> Listen verhalten sich beim `+` Operator wie Text (sie werden aneinandergehängt), NumPy-Arrays rechnen mathematisch.
+
+# Betrachte diesen Code-Schnipsel. Was wird ausgegeben?
+~~~python
+import numpy as np
+v = np.array([2, 4])
+print(v * 3)
+~~~
+1. [ ] `[2, 4, 2, 4, 2, 4]`
+1. [ ] `[6, 4]`
+1. [x] `[6, 12]`
+1. [ ] `Error`
+
+> Erinnerst du dich an die Skalarmultiplikation? Der Faktor wird auf jedes Element angewendet.
+
+# Welche Aussagen zum Skalarprodukt (Dot Product) sind wahr?
+- [x] Das Ergebnis ist immer eine einzelne Zahl (ein Skalar).
+- [ ] Das Ergebnis ist ein neuer Vektor.
+- [x] Wenn das Skalarprodukt 0 ist, stehen die Vektoren senkrecht (orthogonal) aufeinander.
+- [x] Es kann mit `np.dot(a, b)` oder `a @ b` berechnet werden.
+
+> Überlege: Wird aus zwei Pfeilen ein neuer Pfeil oder ein Wert für "Parallelität"?
+
+# Was passiert bei diesem Listen-Code?
+~~~python
+liste = [10, 20, 30]
+liste[1] = 5
+print(liste)
+~~~
+1. [ ] `[10, 20, 30, 5]`
+1. [x] `[10, 5, 30]`
+1. [ ] `[5, 20, 30]`
+1. [ ] `Error`
+
+> Achtung: Informatiker fangen bei 0 an zu zählen! Welches Element ist also `liste[1]`?
+
+# Du hast den Vektor `v = np.array([3, 4])`. Wie lang ist dieser Vektor (Euklidische Norm)?
+1. [ ] 3.5
+1. [ ] 7
+1. [x] 5
+1. [ ] 25
+
+> Denk an den Satz des Pythagoras ($a^2 + b^2 = c^2$).
+
+# Welche Python-Bibliothek ist der De-facto-Standard für Vektoren und Matrizen?
+1. [ ] `math`
+1. [ ] `pandas`
+1. [x] `numpy`
+1. [ ] `matplotlib`
+
+> Gesucht ist die Bibliothek für **Num**erisches **Py**thon.
+
+# Betrachte folgenden Code. Welchen Wert hat die Variable `x` am Ende?
+~~~python
+a = 10
+if a < 5:
+    x = 0
+elif a == 10:
+    x = 1
+else:
+    x = 2
+~~~
+1. [ ] 0
+1. [x] 1
+1. [ ] 2
+
+> Gehe den Code Zeile für Zeile durch. Welche Bedingung trifft als Erstes zu?
+
+# Wofür werden Vektoren in der Praxis (Data Science) genutzt?
+- [x] Um Eigenschaften von Objekten (z.B. Häuserdaten) als Zahlenreihe darzustellen.
+- [x] Um Texte für Computer verständlich zu machen (Word Embeddings).
+- [ ] Um Kaffee zu kochen.
+- [x] Um Ähnlichkeiten zwischen Objekten zu berechnen (z.B. Kosinus-Ähnlichkeit).
+
+> Vektoren sind "numerische Fingerabdrücke" von Daten.
+
+# Was ist der Unterschied zwischen `.shape` und `.ndim` bei einem NumPy-Array?
+1. [ ] Es gibt keinen.
+1. [x] `.ndim` gibt die Anzahl der Achsen (z.B. 1 für Vektor), `.shape` die genaue Größe (z.B. `(3,)`).
+1. [ ] `.shape` gibt die Farbe des Arrays an.
+
+> Ein Vektor hat `.ndim=1`, aber seine `.shape` sagt uns, wie viele Elemente er hat.
+
+# Ordne die Code-Zeilen, um ein Diagramm zu plotten!
+1. `import matplotlib.pyplot as plt`
+2. `x = [1, 2, 3]` und `y = [2, 4, 6]` definieren.
+3. `plt.plot(x, y)`
+4. `plt.show()`
+
+> Python muss erst wissen, was `plt` ist und welche Daten existieren, bevor es zeichnen kann.
+
+# Was ist Broadcasting in NumPy?
+1. [ ] Eine Methode, um Daten live ins Internet zu streamen.
+1. [x] Ein Mechanismus, der Arrays unterschiedlicher Größe kompatibel macht (z.B. Vektor + Skalar).
+1. [ ] Ein Fehler, der auftritt, wenn Matrizen zu groß sind.
+
+> Broadcasting erlaubt uns Dinge wie `np.array([1, 2]) + 10`, indem es die 10 virtuell anpasst.
+
+# Wenn zwei Vektoren in die exakt gleiche Richtung zeigen, wie groß ist ihre Kosinus-Ähnlichkeit?
+1. [ ] 0
+1. [ ] -1
+1. [x] 1
+1. [ ] 90
+
+> Welchen Winkel haben zwei Pfeile, die übereinander liegen? Und was ist der Kosinus von 0?
+
+# Welche Operation löst bei normalen Python-Listen einen Fehler aus?
+- [x] `[1, 2] * [3, 4]` (Elementweise Multiplikation)
+- [x] `[1, 2] - [1, 2]` (Subtraktion)
+- [ ] `[1, 2] + [3, 4]` (Konkatenation)
+- [x] `[1, 2] / 2` (Division)
+
+> Listen können addieren (anhängen) und mit Zahlen multiplizieren (wiederholen), aber für "echte" Mathe brauchen sie Hilfe.
+```

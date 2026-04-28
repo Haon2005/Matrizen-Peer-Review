@@ -1,0 +1,229 @@
+---
+title: "2.1. Matrizen - Die Grundlagen"
+format: html
+filters:
+  - pyodide
+---
+
+Aufbauend auf Kapitel [1](../Kapitel_1/vektor.qmd) geht es zuerst darum zu klären, was Matrizen überhaupt genau sind.
+
+## 2.1.1. Was sind Matrizen?
+
+Betrachten wir zunächst die mathematische Definition einer Matrix:
+
+Eine Matrix ist eine Funktion:
+$$A:\{1,\dots,m\} \times \{1,\dots,n\} \rightarrow K, \quad (i,j) \mapsto a_{ij}$$
+
+Das heißt einem Paar von Indizes $(i,j)$ wird ein Wert zugeordnet.  
+$A$, bestehend aus allen $a_{ij}$ nennt man Matrix. 
+
+Zur Notation: Die Elemente der Matrix werden üblicherweise mit runden- oder eckigen- Klammern umschlossen. Die Werte $a_{ij}$ werden dabei wie folgt angeordnet:
+
+$$
+A = \begin{pmatrix}
+a_{11} & a_{12} & \dots & a_{1n} \\
+a_{21} & a_{22} & \dots & a_{2n} \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{m1} & a_{m2} & \dots & a_{mn}
+\end{pmatrix}
+\quad \text{oder} \quad
+A = \begin{bmatrix}
+a_{11} & a_{12} & \dots & a_{1n} \\
+a_{21} & a_{22} & \dots & a_{2n} \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{m1} & a_{m2} & \dots & a_{mn}
+\end{bmatrix}
+$$
+
+Ein konkretes Beispiel für eine Matrix mit Zahlenwerten wäre:
+$$
+B = \begin{pmatrix}
+5 & 7 & 2 \\
+1 & 0 & 3
+\end{pmatrix}
+$$
+$$
+\text{mit} \quad a_{11}=5, a_{12}=7, a_{13}=2, a_{21}=1, a_{22}=0, a_{23}=3
+$$
+
+
+## 2.1.2. Was eine Matrix repräsentieren kann
+
+Eine Matrix ist mehr als nur eine Ansammlung von Zahlen; sie kann verschiedenste Arten von Informationen und Beziehungen strukturiert darstellen. Diese Darstellungen unterscheiden sich teilweise gravierend. Hier sind einige vermutlich bekannte Beispiele:
+
+### 2.1.2.1. Lineare Gleichungssysteme (LGS)
+In der Schule lernt man Matrizen oft im Kontext von linearen Gleichungssystemen kennen. Eine Matrix kann die Koeffizienten eines solchen Systems speichern. Das System
+$$
+\begin{align*}
+2x + 3y &= 8 \\
+4x - y &= 2
+\end{align*}
+$$
+kann als Matrixgleichung $A \cdot \vec{x} = \vec{b}$ geschrieben werden:
+$$
+\begin{pmatrix} 2 & 3 \\ 4 & -1 \end{pmatrix}
+\begin{pmatrix} x \\ y \end{pmatrix} =
+\begin{pmatrix} 8 \\ 2 \end{pmatrix}
+$$
+Hier repräsentiert die Matrix $A$ die Beziehungen zwischen den Variablen.  
+Häufig auch kurz geschrieben als:
+$$
+\begin{pmatrix} 2 & 3 & 8\\ 4 & -1 & 2 \end{pmatrix}
+$$
+
+### 2.1.2.2. Datenmatrizen
+Im Bereich der Datenanalyse und des maschinellen Lernens (zum Beispiel in LLMs) werden Matrizen verwendet, um Datensätze darzustellen. Typischerweise steht jede Zeile für eine einzelne Beobachtung (ein Schüler, ein Produkt, ein Bild) und jede Spalte für ein bestimmtes Merkmal (Alter, Preis, Pixelfarbe).
+$$
+\text{Schülerdaten} = \begin{pmatrix}
+15 & 165 & 2 \\
+16 & 172 & 1 \\
+15 & 168 & 3
+\end{pmatrix} \quad \begin{matrix} \leftarrow \text{Schüler 1} \\ \leftarrow \text{Schüler 2} \\ \leftarrow \text{Schüler 3} \end{matrix}
+$$
+Die Spalten könnten hier für Alter, Größe (in cm) und Note stehen.
+
+### 2.1.2.3. Übergangsmatrizen (Stochastische Matrizen)
+Diese Matrizen, auch stochastische Matrizen oder Markov-Matrizen genannt, beschreiben die Wahrscheinlichkeiten von Zustandsübergängen in einem System (einem sogenannten Markov-Prozess).
+
+Sei ein System mit $n$ Zuständen $\{S_1, S_2, \dots, S_n\}$ gegeben. Die Übergangsmatrix $P$ ist eine $n \times n$-Matrix, bei der der Eintrag $p_{ij}$ die Wahrscheinlichkeit angibt, vom Zustand $S_i$ in den Zustand $S_j$ zu wechseln.
+
+$$ P = (p_{ij}) \quad \text{mit} \quad p_{ij} = P(X_{t+1} = S_j \mid X_t = S_i) $$
+
+Für eine solche Matrix müssen zwei Bedingungen erfüllt sein:
+1.  Alle Einträge sind nicht-negativ: $p_{ij} \ge 0$ für alle $i,j$.
+2.  Die Summe jeder Zeile ist 1: $\sum_{j=1}^n p_{ij} = 1$ für alle $i=1, \dots, n$. Dies stellt sicher, dass von jedem Zustand aus ein Übergang in *irgendeinen* der möglichen Zustände mit Wahrscheinlichkeit 1 erfolgt.
+
+**Beispiel:**
+Betrachten wir ein System mit zwei Zuständen, $S_1$ und $S_2$. Die Übergangsmatrix könnte wie folgt aussehen, wobei die Spalten die Zielzustände $S_1$ und $S_2$ repräsentieren:
+$$
+P = \begin{pmatrix}
+p_{11} & p_{12} \\
+p_{21} & p_{22}
+\end{pmatrix}
+=
+\begin{pmatrix} 0.9 & 0.1 \\ 0.5 & 0.5 \end{pmatrix}
+\quad
+\begin{matrix}
+\leftarrow \text{Von Zustand } S_1 \\
+\leftarrow \text{Von Zustand } S_2
+\end{matrix}
+$$
+Die Matrix besagt:
+- Die Wahrscheinlichkeit, von $S_1$ in $S_1$ zu bleiben, ist $p_{11} = 0.9$.
+- Die Wahrscheinlichkeit, von $S_1$ nach $S_2$ zu wechseln, ist $p_{12} = 0.1$.
+- Die Wahrscheinlichkeit, von $S_2$ nach $S_1$ zu wechseln, ist $p_{21} = 0.5$.
+- Die Wahrscheinlichkeit, von $S_2$ in $S_2$ zu bleiben, ist $p_{22} = 0.5$.
+
+### 2.1.2.4. Permutationen und Permutationsmatrizen
+Eine Permutation ist eine Neuanordnung von Elementen. Matrizen können diese auf zwei grundlegend verschiedene Weisen darstellen, die man nicht verwechseln sollte: als *Liste* von Anordnungen oder als *Operator*, der eine Anordnung durchführt.
+
+#### 2.1.2.4.1. Darstellung als Datenmatrix (Liste von Permutationen)
+
+Die einfachste Methode ist, verschiedene Permutationen als Zeilen in einer Matrix aufzulisten. Dies ist im Grunde eine **Datenmatrix**, wie wir sie oben gesehen haben.
+
+Betrachten wir die Elemente $(1, 2, 3)$. Eine Matrix, die einige ihrer Permutationen enthält, könnte so aussehen:
+$$
+\text{Permutationen} = \begin{pmatrix}
+1 & 2 & 3 \\
+2 & 1 & 3 \\
+3 & 1 & 2
+\end{pmatrix} \quad \begin{matrix} \leftarrow \text{Original-Reihenfolge} \\ \leftarrow \text{Permutation 1 (1 und 2 getauscht)} \\ \leftarrow \text{Permutation 2 (zyklische Verschiebung)} \end{matrix}
+$$
+Diese Matrix *beschreibt* die Anordnungen, führt sie aber nicht aus.
+
+#### 2.1.2.4.2. Darstellung als Permutationsmatrix (Operator)
+
+Eine **Permutationsmatrix** ist eine quadratische Matrix, die eine bestimmte Permutation durch Matrixmultiplikation auf einen Vektor anwendet. Sie hat in jeder Zeile und jeder Spalte genau eine 1, ansonsten Nullen.
+
+Nehmen wir die Permutation "3, 1, 2" aus dem Beispiel oben. Sie ordnet das 1. Element an die 2. Stelle, das 2. an die 3. und das 3. an die 1. Stelle. Wie sieht die zugehörige Permutationsmatrix aus, die einen Vektor $(x,y,z)$ entsprechend zu $(z,x,y)$ transformiert?
+
+- Um das **neue erste Element** `z` zu erhalten, muss die erste Zeile der Matrix `(0 0 1)` sein.
+- Um das **neue zweite Element** `x` zu erhalten, muss die zweite Zeile `(1 0 0)` sein.
+- Um das **neue dritte Element** `y` zu erhalten, muss die dritte Zeile `(0 1 0)` sein.
+
+Die Permutation `(3, 1, 2)` wird also durch folgende Matrix repräsentiert:
+$$
+P = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}
+$$
+Angewendet auf einen Vektor, führt sie die Permutation aus:
+$$
+\underbrace{\begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}}_{\text{Permutationsmatrix}} \cdot \underbrace{\begin{pmatrix} x \\ y \\ z \end{pmatrix}}_{\text{Original}} = \underbrace{\begin{pmatrix} z \\ x \\ y \end{pmatrix}}_{\text{Permutiert}}
+$$
+
+Zusammenfassend: Die Datenmatrix **zeigt** Permutationen, die Permutationsmatrix **führt sie aus**. Das Verständnis dieses Unterschieds ist entscheidend, da die mathematischen Operationen und der Sinn dahinter völlig verschieden sind.
+
+## 2.1.3. Die Dimension einer Matrix
+
+Die **Dimension** einer Matrix wird durch die Anzahl ihrer Zeilen und Spalten bestimmt. Eine Matrix mit $m$ Zeilen und $n$ Spalten wird als **$m \times n$-Matrix** (gelesen als "m mal n Matrix") bezeichnet.
+
+-   $m$: Anzahl der Zeilen (horizontale Linien)
+-   $n$: Anzahl der Spalten (vertikale Linien)
+$$
+B = \begin{pmatrix}
+5 & 7 & 2 \\
+1 & 0 & 3
+\end{pmatrix}
+$$
+
+Für unsere Beispielmatrix $B$ gilt also:
+-   $m = 2$ (zwei Zeilen)
+-   $n = 3$ (drei Spalten)
+Somit ist $B$ eine $2 \times 3$-Matrix.
+
+Die Dimension ist eine der fundamentalsten Eigenschaften einer Matrix, da sie bestimmt, welche mathematischen Operationen (wie Addition oder Multiplikation) mit anderen Matrizen möglich sind.
+
+## 2.1.4. Matrizen in Python erstellen
+
+Nachdem wir die theoretischen Grundlagen kennen, stellt sich die Frage:   
+**Wie erstellen wir eine Matrix in Python?** 
+Während man verschachtelte Listen (`[[1, 2], [3, 4]]`) verwenden kann, ist der De-facto-Standard für numerische und wissenschaftliche Berechnungen die Bibliothek **NumPy**.  
+Wie in Kap [1](../Kapitel_1/vektor.qmd) beschrieben, ist das effektiver und auch schneller, letzteres konnte leider in Kapitel 1 nicht gezeigt werden.
+
+NumPy bietet uns eine Funktion namens `ndarray` (n-dimensionales Array), die sich perfekt für Vektoren und Matrizen eignet.
+
+```{pyodide-python}
+#|read-only: true
+import numpy as np
+
+B = np.array([
+  [5, 7, 2],
+  [1, 0, 3]
+])
+
+print("Unsere Matrix B:")
+print(B)
+```
+
+### 2.1.4.1. Übung
+
+Erstelle eine 3x3-Matrix mit dem Namen `studierenden_matrix`, die die Daten aus dem Abschnitt "Datenmatrizen" enthält. Gib die Matrix anschließend aus.
+
+```{pyodide-python}
+#Dein Code hier
+```
+
+::: {.callout-tip title="Tipps" collapse="true"}  
+1.  Du solltest zuerst `numpy` importieren und dann ein `np.array` erstellen, der die passenden Werte enthält
+2.  Dann solltest du eine Ausgabe für die Matrix erstellen.
+
+Falls es nicht funktioniert, hast du daran gedacht, dass dein Array einer Variable zugeordnet werden muss und du diese Variable dann ausgeben willst?
+
+::: {.callout-important title="Lösungen" collapse="true"}
+```{pyodide-python}
+import numpy as np
+
+studierenden_matrix = np.array([
+  [15, 165, 2],
+  [16, 172, 1],
+  [15, 168, 3]
+])
+
+print(studierenden_matrix)
+```
+:::
+
+:::
+
+---
+
+Im nächsten Abschnitt [Matrix-Attribute](matrizen_attribute.qmd) sehen wir uns an, wie wir diese und andere Eigenschaften von Matrizen in Python abfragen können.

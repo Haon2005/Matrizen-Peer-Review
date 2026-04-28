@@ -1,0 +1,60 @@
+---
+title: "7.1. Eigenwerte und Eigenvektoren - Das Konzept"
+format: html
+---
+
+Wir haben in den vorherigen Kapiteln gelernt, dass Matrizen als **Transformationen** wirken können. Wenn wir eine Matrix auf einen Vektor anwenden, wird dieser Vektor meistens verändert: Er wird gedreht, gestreckt oder verschoben.
+
+In diesem Kapitel beschäftigen wir uns mit einer ganz besonderen Klasse von Vektoren, die sich gegen diese Veränderung "wehren". Sie sind gewissermaßen die "sturen" Vektoren einer Matrix. Diese Vektoren verraten uns extrem viel über die innere Struktur der Matrix und sind der Schlüssel zu Algorithmen wie dem Google PageRank oder der Gesichtserkennung.
+
+## 7.1.1. Die Geometrische Intuition
+
+Stell dir eine lineare Transformation vor, zum Beispiel eine Scherung oder eine Drehung im Raum.
+Wenn du irgendeinen zufälligen Vektor nimmst und die Transformation anwendest, zeigt der Ergebnisvektor fast immer in eine **andere Richtung** als der ursprüngliche Vektor.
+
+Es gibt aber Ausnahmen. Bei fast jeder Transformation gibt es Vektoren, die **auf ihrer Geraden bleiben**. Die Transformation bewirkt bei ihnen nur, dass sie **länger** oder **kürzer** werden (oder umklappen und in die exakte Gegenrichtung zeigen). Die Richtung an sich ändert sich nicht.
+
+* Diese Vektoren heißen **Eigenvektoren**.
+* Der Faktor, um den sie gestreckt oder gestaucht werden, heißt **Eigenwert**.
+
+### 7.1.1.1. Ein Beispiel aus der Realität: Die Erde
+
+Stell dir die Erde vor, die sich um ihre eigene Achse dreht. Jeder Vektor, der vom Erdmittelpunkt zu einer Stadt (z.B. Berlin) zeigt, bewegt sich im Laufe der Zeit. Seine Richtung ändert sich ständig.
+Es gibt jedoch genau einen Vektor, der seine Richtung **nicht** ändert: Der Vektor, der vom Mittelpunkt zum Nordpol zeigt (die Rotationsachse).
+* Dieser Vektor ist ein **Eigenvektor** der Erdrotation.
+* Da er nicht länger oder kürzer wird, ist sein **Eigenwert 1**.
+
+## 7.1.2. Die Mathematische Definition
+
+Mathematisch lässt sich diese Beobachtung wie folgt zusammenfassen.
+
+Sei $A$ eine quadratische Matrix. Ein Vektor $\vec{v}$ (der nicht der Nullvektor ist) ist ein Eigenvektor von $A$, wenn gilt:
+
+$$A \cdot \vec{v} = \lambda \cdot \vec{v}$$
+
+Schauen wir uns die Bestandteile genau an:
+
+1.  **$A \cdot \vec{v}$**: Auf der linken Seite steht die **Matrix-Vektor-Multiplikation**. Das ist die Transformation.
+2.  **$\lambda \cdot \vec{v}$**: Auf der rechten Seite steht eine **Skalarmultiplikation**. Der Vektor $\vec{v}$ wird nur mit einer Zahl $\lambda$ (Lambda) malgenommen.
+3.  **$\lambda$ (Lambda)**: Das ist der **Eigenwert**. Es ist eine einfache Zahl (Skalar).
+
+**Das bedeutet:** Die Wirkung der Matrix $A$ auf den Vektor $\vec{v}$ ist identisch mit einer einfachen Skalierung durch $\lambda$. Die Matrix verhält sich für diesen speziellen Vektor wie eine Zahl!
+
+::: {.callout-note title="Wichtig"}
+Der Nullvektor $\vec{0}$ ist **kein** Eigenvektor, auch wenn die Gleichung $A \cdot \vec{0} = \lambda \cdot \vec{0}$ immer stimmt. Eigenvektoren müssen eine Richtung haben, und der Nullvektor hat keine.
+:::
+
+## 7.1.3. Bedeutung des Eigenwerts $\lambda$
+
+Der Wert von $\lambda$ verrät uns, was mit dem Eigenvektor passiert:
+
+| Wert von $\lambda$ | Geometrische Bedeutung |
+| :--- | :--- |
+| $\lambda > 1$ | Der Vektor wird gestreckt (wird länger). |
+| $0 < \lambda < 1$ | Der Vektor wird gestaucht (wird kürzer). |
+| $\lambda = 1$ | Der Vektor ändert sich gar nicht (Identität). |
+| $\lambda = 0$ | Der Vektor wird zum Nullvektor "zerstört" (Matrix ist nicht invertierbar). |
+| $\lambda < 0$ | Der Vektor ändert die Orientierung (zeigt in die Gegenrichtung) und wird skaliert. |
+
+
+Nachdem nun geklärt ist, was **Eigenwerte & Eigenvektoren** geometrisch und mathematisch sind geht in Unterkapitel [7.2. Berechnung in Python](eigenwerte_berechnung.qmd) weiter mit der automatisierten Berechnung von Eigenwerten und Eigenvektoren in Python.

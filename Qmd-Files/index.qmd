@@ -1,0 +1,301 @@
+---
+subtitle: "Eine praktische Einführung für Studierende"
+format: html
+filters:
+  - pyodide
+  - quizdown
+---
+
+::: {.content-visible when-profile="deutsch"}
+# 0. Willkommen zum Tutorial "Matrizen mit Python"!
+
+In der linearen Algebra sind Matrizen und Vektoren zentrale Werkzeuge. Während die Berechnungen von Hand für kleine Beispiele machbar sind, werden sie bei größeren Dimensionen schnell komplex, zeitaufwendig und fehleranfällig. Hier kommt Python ins Spiel!
+
+Dieses Tutorial zeigt dir, wie du die Konzepte der linearen Algebra (spezifisch Matrizen und Vektoren) praktisch mit Python umsetzen kannst.
+
+## 0.1. Warum Python und NumPy?
+
+### 0.1.1. Warum Python
+ 
+Manuell sind Rechnungen mit Vektoren oder Matrizen schnell mühsam und fehleranfällig. Hilfsmittel wie Taschenrechner oder **CAS** (Computer-Algebra-Systeme) unterstützen hier, stoßen aber schnell an Grenzen.
+
+**Python** bietet als Programmiersprache entscheidende Vorteile:  
+Es ermöglicht ähnlich wie bei anderen Hilfsmitteln automatisierte Berechnungen, sowie effiziente Berechnungen durch Implementierung von  Bibliotheken, wie `NumPy`, das speziell für numerische Mathematik entwickelt wurde. Hierdurch sind große Datenmengen schnell verarbeitbar.  
+Dazu gibt Python die Möglichkeit Ergebnisse direkt darzustellen, mit Hilfe von zum Beispiel der Bibliothek `matplotlib`. 
+Mit Python ist es ebenso möglich, Datenmengen einzulesen (dieser Teil wird in diesem Tutorial jedoch nicht gezeigt).  
+
+Damit Python solche Aufgaben übernimmt, braucht es einige Grundelemente – dazu gehören zum Beispiel:
+
+- **Schleifen** (`for`, `while`): führen Berechnungen wiederholt automatisch aus  
+- **Bedingte Anweisungen** (`if`, `else`, `elif`): lassen Entscheidungen im Code (die Möglichkeit Entscheidungsbäume zu bauen), zu
+
+---
+
+### 0.1.2. Warum Numpy
+
+Wir verwenden die Python-Bibliothek **NumPy** (Numerical Python), den De-facto-Standard für numerische Berechnungen. Im Vergleich zu nativen Python-Listen bietet NumPy entscheidende Vorteile:
+
+*   **Effizienz:** NumPy-Operationen sind in C implementiert und um ein Vielfaches schneller als Berechnungen mit Python-Listen.
+*   **Funktionalität:** NumPy stellt eine riesige Sammlung an optimierten Funktionen für die lineare Algebra bereit (zum Beispiel Determinante, Inverse, Eigenwerte).
+*   **Bequemlichkeit:** Operationen können auf ganze Matrizen angewendet werden, ohne dass man über einzelne Elemente iterieren muss (zum Beispiel `A + B`).
+
+## 0.2. Interaktive Codeblöcke nutzen
+
+Das Besondere an diesem Tutorial ist, dass du alles direkt im Browser ausprobieren kannst. Es gibt zwei Arten von Codeblöcken:
+
+### 0.2.1. Nicht bearbeitbare Blöcke
+
+Diese Blöcke zeigen ein Konzept. Du kannst den Code nur ausführen, um das Ergebnis zu sehen.
+
+```{pyodide-python}
+#| read-only: true
+# Diesen Code kannst du nur ausführen, nicht ändern.
+a = 5
+b = 10
+print(f"Das Ergebnis ist: {a + b}")
+```
+
+### 0.2.2. Bearbeitbare Blöcke
+
+Hier bist du gefragt! Du kannst den Code verändern, damit experimentieren und eigene Berechnungen durchführen. Bei bearbeitbaren Codeblöcken siehst du auch einen Knopf **"Feedback"**, den es im anderen Block nicht gibt. Dieser sorgt dafür, dass eine KI dir Feedback zu deinem Code gibt und dir somit Stärken und Schwächen aufgezeigt werden. 
+
+<details>
+<summary> Hierfür sind die beiden Zeilen zu Beginn jeder Webseite </summary>  
+Hier musst du um die KI-Features zu nutzen, die **Base-Url** deiner gewählten KI eingeben [zum Beispiel das GPT Modell der RUB](#https://gpt.ruhr-uni-bochum.de/app/chat) und bei **API-Key** müsstest du den API-Key deinen spezifischen Chat Zugang einfügen, sodass die KI dir Feedback geben kann. 
+</details>
+
+```{pyodide-python}
+# Verändere die Zahlen oder die Operation und führe den Code erneut aus!
+x = 2
+y = 7
+print(f"Das Produkt ist: {x * y}")
+```
+
+--- 
+
+### 0.2.3. Wichtiger Hinweis: Bibliotheken in jedem Block laden
+
+Jeder Codeblock auf dieser Seite wird für sich allein ausgeführt. Das bedeutet, du musst die benötigten Bibliotheken **in jedem Block erneut importieren**. Für fast alle Kapitel wird das `numpy` sein.
+
+Ein typischer Codeblock wird also immer so beginnen:
+```{pyodide-python}
+import numpy as np
+
+# Erstelle einen Vektor
+v = np.array([1, 2, 3])
+print(v)
+```
+
+In späteren Kapiteln zur Visualisierung kommt dann `matplotlib` hinzu.  
+
+Achte auch immer auf <details> <summary> -> Ausklappbare Blöcke wie diesen hier <-  </summary>
+```{pyodide-python}
+#Bei sehr langen Codes
+#Werden die Codeblöcke auf diese Art und Weise ausgeblendet, damit
+#die Lesbarkeit der Seite nicht allzu sehr eingeschränkt wird, 
+#leider ist der "Show Python Code" Abschnitt nicht automatisch
+#ausblendbar, daher diese alternative Lösung. 
+```
+
+</details>
+
+## 0.3. Weitere Eigenschaften dieses Tutorials
+
+Wie dir vermutlich schon aufgefallen ist, gibt es oben, links und rechts Leisten.  
+Die **linke** Leiste gibt eine Übersicht über die Kapitel des Tutorials, du kannst die Kapitel auch aufklappen und so schnell das zuletzt bearbeitete Unterkapitel wiederfinden.  
+**Symbole in der oberen Leiste:**  
+
+*   **Suche (<i class="bi bi-search"></i>):**  
+ Die Lupe ist eine klassische Suchfunktion, um die gesamte Webseite nach Begriffen zu durchsuchen.  
+*   **Light-/Dark-Mode-Schalter:**  
+ Mit diesem Schalter kannst du zwischen dem hellen und dunklen Design wechseln, ganz wie es dir gefällt.  
+*   **Reader Mode:**  
+ Dieses Symbol blendet die Seitenleisten aus, um dir ein ablenkungsfreies Leseerlebnis zu ermöglichen.  
+
+Und jetzt viel Spaß beim Entdecken der linearen Algebra mit Python!
+
+## Beispiel-Quiz
+
+In diesem Tutorial wird es auch immer wieder kleine Quizze geben mit denen du dein Wissen testen kannst. 
+
+```quizdown
+# Wer wird oft als der "King of Pop" bezeichnet?
+1. [x] Michael Jackson
+1. [ ] Elvis Presley
+1. [ ] Madonna
+1. [ ] Justin Bieber
+> Moonwalks wurden durch diese Person ein Hit
+
+# Welche dieser Begriffe sind sowohl in der Musik als auch in der IT zu finden?
+- [x] Keyboard
+- [x] Band (als in Bandbreite)
+- [x] Maus (Mouse - okay, eher Deadmau5)
+- [ ] Gitarre
+> Hier sind mehrere Antworten richtig! Denk an Eingabegeräte.
+
+# Wie viele Saiten hat eine Standard-Gitarre normalerweise?
+1. [ ] 4
+1. [ ] 5
+1. [x] 6
+1. [ ] 12
+> Bassisten haben meistens 4, aber hier geht es um die Gitarre.
+
+# Was ist der Unterschied zwischen einer Geige und einem Cello?
+1. [ ] Es gibt keinen.
+1. [x] Das Cello ist größer und klingt tiefer.
+1. [ ] Die Geige hat 6 Saiten.
+
+# Welches Tier steckt im Namen der Programmiersprache "Python"?
+1. [ ] Ein Elefant
+1. [x] Eine Schlange (aber benannt nach Monty Python!)
+1. [ ] Eine Spinne (Web)
+> Zischhhh. Aber eigentlich waren englische Komiker die Namenspaten.
+```
+:::
+
+::: {.content-visible when-profile="english"}
+# 0. Welcome to the "Matrices with Python" Tutorial!
+
+In linear algebra, matrices and vectors are central tools. While manual calculations are feasible for small examples, they quickly become complex, time-consuming, and prone to errors with larger dimensions. This is where Python comes into play!
+
+This tutorial shows you how to practically apply the concepts of linear algebra (specifically matrices and vectors) using Python.
+
+## 0.1. Why Python and NumPy?
+
+### 0.1.1. Why Python
+ 
+Manual calculations with vectors or matrices quickly become tedious and error-prone. Tools like calculators or **CAS** (Computer Algebra Systems) provide support but soon reach their limits.
+
+**Python** offers decisive advantages as a programming language:  
+Similar to other tools, it enables automated calculations, as well as efficient computations through the implementation of libraries like `NumPy`, which was specifically developed for numerical mathematics. This allows large amounts of data to be processed quickly.  
+In addition, Python provides the ability to display results directly using libraries like `matplotlib`. 
+Python also makes it possible to read in datasets (however, this part is not shown in this tutorial).  
+
+For Python to take over such tasks, it requires some basic elements – these include, for example:
+
+- **Loops** (`for`, `while`): execute calculations repeatedly and automatically  
+- **Conditional statements** (`if`, `else`, `elif`): allow decisions in the code (the ability to build decision trees)
+
+---
+
+### 0.1.2. Why Numpy
+
+We use the Python library **NumPy** (Numerical Python), the de facto standard for numerical calculations. Compared to native Python lists, NumPy offers decisive advantages:
+
+*   **Efficiency:** NumPy operations are implemented in C and are many times faster than calculations with Python lists.
+*   **Functionality:** NumPy provides a huge collection of optimized functions for linear algebra (for example, determinant, inverse, eigenvalues).
+*   **Convenience:** Operations can be applied to entire matrices without having to iterate over individual elements (for example, `A + B`).
+
+## 0.2. Using Interactive Code Blocks
+
+The special thing about this tutorial is that you can try everything directly in the browser. There are two types of code blocks:
+
+### 0.2.1. Non-editable Blocks
+
+These blocks demonstrate a concept. You can only execute the code to see the result.
+
+```{pyodide-python}
+#| read-only: true
+# You can only execute this code, not modify it.
+a = 5
+b = 10
+print(f"The result is: {a + b}")
+```
+
+### 0.2.2. Editable Blocks
+
+Here it's your turn! You can modify the code, experiment with it, and perform your own calculations. With editable code blocks, you will also see a **"Feedback"** button, which does not exist in the other blocks. This ensures that an AI gives you feedback on your code, showing you your strengths and weaknesses.
+
+<details>
+<summary> This is what the two lines at the beginning of each page are for </summary>  
+To use the AI features here, you need to enter the **Base-Url** of your chosen AI for example the GPT model of the RUB and for **API-Key** you would need to insert the API key of your specific chat access, so the AI can give you feedback. 
+</details>
+
+```{pyodide-python}
+# Change the numbers or the operation and run the code again!
+x = 2
+y = 7
+print(f"The product is: {x * y}")
+```
+
+--- 
+
+### 0.2.3. Important Note: Load Libraries in Every Block
+
+Each code block on this page runs independently. This means you must **re-import the required libraries in every block**. For almost all chapters, this will be `numpy`.
+
+A typical code block will therefore always start like this:
+```{pyodide-python}
+import numpy as np
+
+# Create a vector
+v = np.array([1, 2, 3])
+print(v)
+```
+
+In later chapters on visualization, `matplotlib` will be added.  
+
+Also always pay attention to <details> <summary> -> Collapsible blocks like this one <-  </summary>
+```{pyodide-python}
+# For very long codes
+# The code blocks are hidden in this way so that
+# the readability of the page is not restricted too much.
+# Unfortunately, the "Show Python Code" section cannot be hidden
+# automatically, hence this alternative solution. 
+```
+
+</details>
+
+## 0.3. Further Features of this Tutorial
+
+As you have probably already noticed, there are bars at the top, left, and right.  
+The **left** bar provides an overview of the chapters of the tutorial; you can also expand the chapters to quickly find the last sub-chapter you worked on.  
+**Icons in the top bar:**  
+
+*   **Search (<i class="bi bi-search"></i>):**  
+ The magnifying glass is a classic search function to search the entire website for terms.  
+*   **Light/Dark Mode Switch:**  
+ With this switch, you can toggle between the light and dark design, just as you like.  
+*   **Reader Mode:**  
+ This icon hides the sidebars to give you a distraction-free reading experience.  
+
+And now have fun discovering linear algebra with Python!
+
+## Example Quiz
+
+Throughout this tutorial, there will also be small quizzes with which you can test your knowledge. 
+
+```quizdown
+# Who is often referred to as the "King of Pop"?
+1. [x] Michael Jackson
+1. [ ] Elvis Presley
+1. [ ] Madonna
+1. [ ] Justin Bieber
+> Moonwalks became a hit because of this person
+
+# Which of these terms can be found in both music and IT?
+- [x] Keyboard
+- [x] Band (as in bandwidth)
+- [x] Mouse (okay, more like Deadmau5)
+- [ ] Guitar
+> Multiple answers are correct here! Think of input devices.
+
+# How many strings does a standard guitar usually have?
+1. [ ] 4
+1. [ ] 5
+1. [x] 6
+1. [ ] 12
+> Bassists usually have 4, but this is about the guitar.
+
+# What is the difference between a violin and a cello?
+1. [ ] There is no difference.
+1. [x] The cello is larger and sounds lower.
+1. [ ] The violin has 6 strings.
+
+# Which animal is in the name of the programming language "Python"?
+1. [ ] An elephant
+1. [x] A snake (but named after Monty Python!)
+1. [ ] A spider (Web)
+> Hssssss. But actually, English comedians were the namesakes.
+```
+:::

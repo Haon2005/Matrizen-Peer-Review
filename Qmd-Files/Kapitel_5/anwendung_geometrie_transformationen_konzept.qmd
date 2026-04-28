@@ -1,0 +1,75 @@
+---
+title: 5.1. Konzept geometrischer Transformationen mit Python
+format: html
+filters:
+    - pyodide
+---
+# 5.1.1. Matrizendarstellung von geometrischen Veränderungen
+Zuerst einmal als kleine Wiederholung die verschiedenen Varianten der geometrischen Veränderung von Formen im 2- oder 3-dimensionalen.
+
+::: {.panel-tabset}
+
+## **Streckung (Skalierung)**
+
+*Eine Streckung verändert die Größe eines Objekts entlang der Achsen. Die Faktoren $s_x, s_y$ und $s_z$ geben an, um wie viel entlang der jeweiligen Achse gestreckt wird. Ein Wert größer als 1 vergrößert, ein Wert zwischen 0 und 1 verkleinert das Objekt.*
+
+| 2-dimensional | 3-dimensional |
+| :---: | :---: |
+| $$ \begin{pmatrix} s_x & 0 \\ 0 & s_y \end{pmatrix} $$ | $$ \begin{pmatrix} s_x & 0 & 0 \\ 0 & s_y & 0 \\ 0 & 0 & s_z \end{pmatrix} $$ |
+
+## **Verschiebung**
+
+*Eine Verschiebung (Translation) ist eine Sonderform der Transformation. Anders als die anderen Operationen, die durch Matrix-Multiplikation dargestellt werden, wird eine Verschiebung durch [**Vektoraddition**](../Kapitel_1/vektor_operationen.qmd#vektoraddition-und--subtraktion) realisiert.*
+
+*Dabei wird zu jedem Punkt (dargestellt durch seinen Ortsvektor $\vec{p}$) ein Verschiebungsvektor $\vec{v}$ addiert, um den neuen Punkt $\vec{p'}$ zu erhalten.*
+
+$$ \vec{p'} = \vec{p} + \vec{v} $$
+
+**Beispiel (2D):**
+Ein Punkt $P(2, 1)$ soll um den Vektor $\vec{v} = \begin{pmatrix} 3 \\ 5 \end{pmatrix}$ verschoben werden.
+
+$$
+\begin{pmatrix} x' \\ y' \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \end{pmatrix} + \begin{pmatrix} 3 \\ 5 \end{pmatrix} = \begin{pmatrix} 2+3 \\ 1+5 \end{pmatrix} = \begin{pmatrix} 5 \\ 6 \end{pmatrix}
+$$
+
+Der neue Punkt ist $P'(5, 6)$.
+
+## **Rotation**
+Eine Rotation kann prinzipiell um jeden beliebigen Punkt (in 2D), oder um jede beliebige Achse im Raum (in 3D), erfolgen. Diese allgemeinen Rotationen sind mathematisch komplexer, weshalb sich dieses Tutorial der Einfachheit halber auf die fundamentalen Fälle konzentriert: die Rotation um den Koordinatenursprung in 2D und um die Hauptachsen (x, y, z) in 3D.
+*Der Winkel $\theta$ (theta) gibt an, um wie viel Grad gedreht wird (üblicherweise gegen den Uhrzeigersinn (mathematisch positiv)).*
+
+| 2-dimensional | 3-dimensional |
+| :---: | :---: |
+| **Rotation um den Ursprung:** <br> $$ \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} $$ | **Rotation um die x-Achse:** <br> $$ \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix} $$ <br> **Rotation um die y-Achse:** <br> $$ \begin{pmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{pmatrix} $$ <br> **Rotation um die z-Achse:** <br> $$ \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix} $$ |
+
+## **Spiegelung**
+
+*Eine Spiegelung klappt die Koordinaten eines Objekts über eine Achse (in 2D) oder eine Ebene (in 3D). Dies wird erreicht, indem man die Koordinate, die zur Achse/Ebene senkrecht steht, mit -1 multipliziert.*
+
+| 2-dimensional | 3-dimensional |
+| :---: | :---: |
+| **Spiegelung an der y-Achse ($x=0$):** <br> $$ \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix} $$ <br> **Spiegelung an der x-Achse ($y=0$):** <br> $$ \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} $$ | **Spiegelung an der y-z-Ebene ($x=0$):** <br> $$ \begin{pmatrix} -1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} $$ <br> **Spiegelung an der x-z-Ebene ($y=0$):** <br> $$ \begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 1 \end{pmatrix} $$ <br> **Spiegelung an der x-y-Ebene ($z=0$):** <br> $$ \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix} $$ |
+
+:::{.callout-tip title="Hinweis: Allgemeine Spiegelungen" collapse="true"}
+Die oben gezeigten Matrizen sind Spezialfälle für Spiegelungen, die exakt auf den Koordinatenachsen (2D) oder Koordinatenebenen (3D) liegen. Man kann jedoch an jeder beliebigen Geraden (im 2D) oder Ebene (im 3D) spiegeln, die "schräg" im Raum liegt.
+
+Das allgemeine Verfahren nutzt den **Normalenvektor** (den Vektor, der senkrecht auf der Geraden/Ebene steht):
+
+*   **Im 2D (Spiegelung an einer Geraden):** Man bestimmt den Normalenvektor $\vec{n}$ der Geraden. Um einen Punkt $P$ zu spiegeln, findet man den kürzesten Weg zur Geraden (das Lot) und "verdoppelt" diesen Vektor auf die andere Seite, um den Spiegelpunkt $P'$ zu erhalten.
+
+*   **Im 3D (Spiegelung an einer Ebene):** Das Prinzip ist identisch. Man verwendet den Orthonormalvektor $\vec{n}$ der Ebene (Länge 1). Man berechnet den (gerichteten) Abstand $k$ von $P$ zur Ebene (mittels $k = d - (\vec{p} \cdot \vec{n})$) und geht von $P$ aus den Vektor $2k \cdot \vec{n}$ weiter, um $P'$ zu finden.
+
+**Gibt es dafür auch eine allgemeine Matrix?**
+
+Ja. Obwohl dieser "Vektor-Weg" sehr intuitiv ist, lässt sich auch jede allgemeine Spiegelung (an einer Ebene/Geraden durch den Ursprung) als eine einzige Transformationsmatrix $M$ ausdrücken.
+
+Diese Matrix (ein "Householder-Reflektor") wird direkt aus dem Orthonormalvektor $\vec{n}$ berechnet:
+$$H = I - 2 (\vec{n} \otimes \vec{n}^T)$$
+Wobei $I$ die Einheitsmatrix und $\otimes$ das äußere Produkt ist.
+
+Wendet man diese Matrix $M$ auf einen Punkt $P$ an ($P' = M \cdot P$), führt dies exakt zur selben Spiegelung wie der oben beschriebene Vektor-Weg. Wenn die Ebene nicht durch den Ursprung geht, wird die Transformation "affin" und man nutzt homogene Koordinaten.
+:::
+
+:::
+
+Nachdem nun ein kleiner Überblick über die unterschiedlichen Transformationsmöglichkeiten im 2- oder 3- dimensionalen Raum gegeben ist, geht es als nächstes darum, [wie werden diese Berechnungen berechnet?](anwendung_geometrie_transformationen_berechnen.qmd#geometrische-veränderung-mit-python-berechnen)

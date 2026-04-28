@@ -1,0 +1,81 @@
+---
+title: "7.3. Visualisierung & Praxis"
+format: html
+filters:
+  - pyodide
+---
+
+## 7.3.1. Eigenvektoren sichtbar machen
+
+Wir haben gelernt, dass Eigenvektoren die richtungsinvarianten Vektoren einer linearen Abbildung sind. Die folgende Animation zeigt dieses Prinzip anhand von drei eindrücklichen Beispielen.
+
+:::{.callout-tip title="Was bedeuten die Farben in der Animation?" collapse="true"}
+In jeder Szene siehst du:
+
+*   Die **rote, gestrichelte Linie**: Die Richtung eines wichtigen Eigenvektors der Transformation.
+*   Den **grünen Vektor** (lime): Ein Vektor, der genau auf dieser Eigen-Achse startet.
+*   Den **türkisen Vektor** (cyan): Ein "normaler" Vektor, der nicht auf der Achse liegt.
+*   Den **blauen Körper**: Eine Kugel oder ein Würfel, der transformiert wird.
+
+Beobachte, wie sich der grüne und der türkise Vektor im Vergleich verhalten!
+:::
+
+![Animation einiger Beispiele](eigenvektor_beispiele_animation.gif)
+
+Für eine detaillierte Beschreibung der einzelnen Transformationen klappe den folgenden Abschnitt auf.
+
+:::{.callout-note title="Die drei Beispiele im Detail" collapse="true"}
+
+::: {.callout-tip title="1. Rotation einer Kugel" collapse="true"}
+Hier wird eine Einheitskugel um die Z-Achse gedreht. Man sieht, dass der grüne Vektor auf der Rotationsachse (der Z-Achse) stabil bleibt, während der türkise Vektor mit der Kugel mitrotiert wird. Die Rotationsachse ist somit der Eigenvektor der Transformation mit dem Eigenwert 1.
+
+*   **Startkörper:** Eine Einheitskugel
+*   **Transformationsmatrix (90°-Drehung):** $$ R = \begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix} $$
+*   **Gezeigter Eigenvektor (Rotationsachse):** $$ \textcolor{red}{\vec{v} = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}} $$
+:::
+
+::: {.callout-tip title="2. Skalierung eines Würfels" collapse="true"}
+Ein Einheitswürfel wird entlang der Hauptachsen gestreckt und gestaucht. Der grüne Vektor liegt auf der X-Achse und wird nur in seiner Länge verändert. Der diagonale, türkise Vektor hingegen ändert seine Richtung. Dies zeigt, dass die Hauptachsen (X, Y, Z) die Eigenvektoren sind, entlang derer die Transformation als reine Skalierung wirkt.
+
+*   **Startkörper:** Ein Einheitswürfel
+*   **Transformationsmatrix (Skalierung):** $$ S = \begin{pmatrix} 2.0 & 0 & 0 \\ 0 & 0.5 & 0 \\ 0 & 0 & 1.5 \end{pmatrix} $$
+*   **Gezeigter Eigenvektor (X-Achse):** $$ \textcolor{red}{\vec{v} = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}} $$
+:::
+
+::: {.callout-tip title="3. Scherung eines Würfels" collapse="true"}
+Ein Würfel wird wie ein Kartenstapel seitlich verschoben (geschert). Der grüne Vektor liegt auf der unbewegten X-Achse und bleibt daher stabil. Der türkise Vektor, der in die Y-Richtung zeigt, wird durch die Scherung "umgeknickt". Die unbewegte Gleitrichtung (hier die X-Achse) ist also ein Eigenvektor.
+
+*   **Startkörper:** Ein Einheitswürfel
+*   **Transformationsmatrix (Scherung):** $$ H = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} $$
+*   **Gezeigter Eigenvektor (X-Achse):** $$ \textcolor{red}{\vec{v} = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}} $$
+:::
+
+:::
+
+
+Man nennt Eigenvektoren oft auch die **Hauptachsen** der Transformation. Wenn man den Raum entlang dieser Achsen betrachtet, wird aus einer komplizierten Transformation eine einfache Streckung.
+
+## 7.3.2. Wozu braucht man Eigenwerte & Eigenvektoren in der Praxis
+
+Die Konzepte der Eigenwerte und Eigenvektoren sind nicht nur von theoretischem Interesse, sondern bilden die Grundlage für zahlreiche Algorithmen und Technologien, die unseren digitalen Alltag prägen. Im Folgenden werden zwei prominente Beispiele vorgestellt.
+
+### 7.3.2.1. Google's PageRank-Algorithmus
+Die ursprüngliche Idee hinter der Google-Suche war, die "Wichtigkeit" einer Webseite zu quantifizieren. Die Definition war rekursiv: "Eine Webseite ist wichtig, wenn andere wichtige Webseiten auf sie verlinken."
+
+Dieses Problem lässt sich elegant als Eigenwertproblem formulieren:
+*   Man modelliert das gesamte Internet als eine gigantische Matrix $G$ (die "Google-Matrix"), in der die Einträge die Link-Struktur repräsentieren.
+*   Gesucht wird ein Vektor $r$ (der PageRank-Vektor), dessen Einträge die Wichtigkeit jeder Seite angeben. Dieser Vektor soll stabil unter der Link-Transformation bleiben, d.h. $G \cdot r = r$.
+*   Dies ist exakt die Eigenwertgleichung $G \cdot r = \lambda \cdot r$ für den **Eigenwert $\lambda = 1$**. Der gesuchte PageRank-Vektor ist also der **Eigenvektor zum Eigenwert 1** der Google-Matrix.
+
+Die Berechnung dieses speziellen Eigenvektors war einer der Schlüssel zum Erfolg von Google.
+
+### 7.3.2.2. Hauptkomponentenanalyse (PCA) zur Datenreduktion
+In der Datenanalyse und im maschinellen Lernen hat man oft Datensätze mit sehr vielen Dimensionen (Features). Die Hauptkomponentenanalyse (PCA) ist ein Standardverfahren, um diese Komplexität zu reduzieren, ohne wesentliche Informationen zu verlieren.
+
+*   Die PCA berechnet die Kovarianzmatrix der Daten. Diese Matrix beschreibt, wie die verschiedenen Features miteinander variieren.
+*   Die **Eigenvektoren** dieser Kovarianzmatrix sind die "Hauptkomponenten". Sie definieren ein neues Koordinatensystem, dessen Achsen genau in die Richtungen der größten Varianz (Streuung) der Daten zeigen.
+*   Die zugehörigen **Eigenwerte** geben an, wie viel Varianz entlang der jeweiligen Hauptkomponente liegt. Ein großer Eigenwert bedeutet eine wichtige Richtung.
+
+Indem man nur die Eigenvektoren mit den größten Eigenwerten behält, kann man die Daten in einen kleineren Raum projizieren und dabei den Informationsverlust minimieren. Dies ist die Grundlage für viele Anwendungen, von der Bildkompression (z.B. JPEG) bis zur Visualisierung hochdimensionaler Daten.
+
+Hiermit hast du das Tutorial **Matrizen mit Python** abgeschlossen. Als letztes gibt es noch eine [kleine Übersicht](../Kapitel_8/cheatsheet.qmd) über die unterschiedlichen Python Funktionen, die du im Verlauf dieses Tutorials kennen gelernt hast und was diese machen.

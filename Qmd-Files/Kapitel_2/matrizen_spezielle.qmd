@@ -1,0 +1,129 @@
+---
+title: "2.3. Spezielle Matrizen"
+format: html
+filters:
+  - pyodide
+---
+
+In der linearen Algebra und ihren Anwendungen treten bestimmte Arten von Matrizen so häufig auf, dass sie eigene Namen erhalten haben. `NumPy` bietet einfache und effiziente Funktionen, **um diese speziellen Matrizen direkt zu erstellen**, ohne sie manuell Element für Element aufbauen zu müssen.  
+Es ist natürlich dennoch möglich, sie Element für Element aufzubauen, es ist nur langwieriger.
+
+In diesem Abschnitt betrachten wir, wie die folgenden Matrizen generiert werden können:
+*   Nullmatrizen
+*   Einsmatrizen
+*   Einheitsmatrizen
+*   Diagonalmatrizen
+*   Zufallsmatrizen
+
+### 2.3.1. Nullmatrix
+
+Eine Nullmatrix ist eine Matrix, bei der alle Elemente den Wert Null haben. Sie ist **das neutrale Element der Matrizenaddition**. Mehr dazu im nächsten Kapitel [3. Grundlegende Matrix-Operationen](../Kapitel_3/matrizen_grundlegende_operationen.qmd)
+
+```{pyodide-python}
+import numpy as np
+
+# Erstellt eine 3x4 Nullmatrix
+null_matrix = np.zeros((3, 4))
+print("3x4 Nullmatrix:\n", null_matrix)
+```
+
+### 2.3.2. Einsmatrix
+
+Eine Einsmatrix ist eine Matrix, bei der jedes Element den Wert Eins hat. Sie ist nützlich für verschiedene Initialisierungs- oder Maskierungsoperationen.
+
+```{pyodide-python}
+import numpy as np
+
+# Erstellt eine 2x3 Einsmatrix
+eins_matrix = np.ones((2, 3))
+print("2x3 Einsmatrix:\n", eins_matrix)
+```
+
+### 2.3.3. Einheitsmatrix
+
+Die Einheitsmatrix (oder Identitätsmatrix) ist eine quadratische Matrix mit Einsen auf der Hauptdiagonalen und Nullen an allen anderen Positionen. Sie ist **das neutrale Element der Matrizenmultiplikation** dazu mehr im nächsten Kapitel [3. Grundlegende Matrix-Operationen](../Kapitel_3/matrizen_grundlegende_operationen.qmd).  
+In NumPy gibt es zwei gängige Wege, sie zu erstellen, die sich in ihrer Flexibilität unterscheiden.
+
+#### 2.3.3.1. Mit `np.identity()` (Der einfache Weg)
+
+Die Funktion `np.identity(n)` ist der direkteste Weg. Sie erzeugt immer eine **quadratische** `n x n` Einheitsmatrix. Der Name der Funktion zeigt bereits: Sie kann nur das **neutrale Element der Matrixmultiplikation** erstellen.
+
+```{pyodide-python}
+import numpy as np
+
+# Erstellt eine 3x3 Einheitsmatrix
+identitaets_matrix = np.identity(3)
+print("3x3 Einheitsmatrix mit np.identity():\n", identitaets_matrix)
+```
+
+#### 2.3.3.2. Mit `np.eye()` (Der flexible Weg)
+
+Die Funktion `np.eye(N, M, k)` ist allgemeiner. Sie kann nicht nur quadratische Matrizen erstellen, sondern auch die Position der Diagonalen verschieben.
+
+*   `N`: Anzahl der Zeilen.
+*   `M` (optional): Anzahl der Spalten. Wenn nicht angegeben, ist `M=N`.
+*   `k` (optional): Index der Diagonalen. `k=0` ist die Hauptdiagonale (Standard), `k>0` ist darüber, `k<0` ist darunter.
+
+```{pyodide-python}
+import numpy as np
+
+# Erstellt eine 4x4 Einheitsmatrix (wie np.identity(4))
+einheits_matrix_eye = np.eye(4)
+print("4x4 Einheitsmatrix mit np.eye():\n", einheits_matrix_eye)
+
+print() # Leerzeile
+
+# Erstellt eine nicht-quadratische 3x5 Matrix mit Einsen auf der Hauptdiagonalen
+nicht_quadratisch = np.eye(3, 5)
+print("3x5 Matrix mit np.eye():\n", nicht_quadratisch)
+
+print() # Leerzeile
+
+# Erstellt eine 4x4 Matrix mit Einsen auf der oberen Nebendiagonalen (k=1)
+obere_diagonale = np.eye(4, k=1)
+print("4x4 Matrix mit Diagonale bei k=1:\n", obere_diagonale)
+```
+
+### 2.3.4. Diagonalmatrix
+
+Eine Diagonalmatrix ist eine quadratische Matrix, bei der nur die Elemente auf der Hauptdiagonalen von Null verschieden sein können. NumPy kann eine solche Matrix sehr einfach aus einer Liste von Werten erstellen.
+
+```{pyodide-python}
+import numpy as np
+
+# Erstellt eine Diagonalmatrix, deren Diagonalelemente 1, 5, und -3 sind
+diagonal_matrix = np.diag([1, 5, -3])
+print("Diagonalmatrix:\n", diagonal_matrix)
+```
+
+####  2.3.4.1. Skalarmatrix
+
+Ein Spezialfall einer Diagonalmatrix ist eine **Skalarmatrix**.Das ist eine Diagonalmatrix, deren Werte alle gleich sind.  
+Eine Skalarmatrix lässt sich leicht wie folgt erstellen:
+
+```{pyodide-python}
+import numpy as np
+x= 7 # kann eine beliebige Zahl sein
+skalarmatrix = np.eye(3) * x
+print(f"Skalarmatrix mit dem Wert {x}:\n", skalarmatrix)
+```
+
+### 2.3.5. Zufallsmatrizen
+
+Häufig ist es sinnvoll, zum Beispiel um Algorithmen zu testen, Matrizen mit zufälligen Werten zu generieren. Auch das kann Mithilfe von `numpy` leicht gemacht werden, wie folgender Code-Block zeigt.
+
+```{pyodide-python}
+import numpy as np
+
+# 3x4 Matrix mit zufälligen Fließkommazahlen zwischen 0 und 1
+zufall_float = np.random.rand(3, 4)
+print("Zufallsmatrix (Floats 0-1):\n", zufall_float)
+
+print() # Leerzeile
+
+# 2x5 Matrix mit zufälligen Ganzzahlen zwischen 10 (inklusiv) und 20 (exklusiv)
+zufall_int = np.random.randint(10, 20, size=(2, 5))
+print("Zufallsmatrix (Integers 10-19):\n", zufall_int)
+```
+
+Nachdem du nun weißt, wie man verschiedene Matrizen erstellt, lernst du im nächsten Abschnitt, wie du auf einzelne Elemente, Zeilen und Spalten [zugreifen](matrizen_zugriff.qmd) kannst.

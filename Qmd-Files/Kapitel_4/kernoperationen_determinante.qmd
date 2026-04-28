@@ -1,0 +1,103 @@
+---
+title: "4.2. Determinante einer Matrix"
+format: html
+filters:
+  - pyodide
+---
+
+Die Determinante ist ein Skalarwert, welcher aus einer quadratischen Matrix bestimmt wird. Mithilfe dessen können viele Aussagen über eine Matrix, beziehungsweise die zugrundeliegende Funktion getroffen werden.
+
+## 4.2.1. Definition
+
+Die **Determinante** einer quadratischen Matrix $A$, geschrieben als $det(A)$ oder $|A|$, ist ein Skalarwert, der aus den Elementen der Matrix berechnet wird.
+
+*   **Geometrische Bedeutung:** Die Determinante beschreibt, wie sich das Volumen (oder die Fläche im 2D-Raum) durch die lineare Transformation, die durch die Matrix dargestellt wird, verändert.
+    *   $|det(A)| > 1$: Das Volumen wird gestreckt.
+    *   $|det(A)| < 1$: Das Volumen wird gestaucht.
+    *   $det(A) = 0$: Das Volumen kollabiert zu einer niedrigeren Dimension (zum Beispiel eine Fläche zu einer Linie). Dies bedeutet, dass die Vektoren linear abhängig sind und der Rang der Matrix nicht voll ist.
+
+*   **Algebraische Bedeutung:** Eine Matrix ist genau dann **invertierbar**, wenn ihre Determinante **ungleich Null** ist.
+
+## 4.2.2. Determinante in NumPy berechnen
+
+Die Berechnung der Determinante von Hand ist für Matrizen größer als 3x3 sehr aufwendig. Mithilfe der `numpy`-Funktion `np.linalg.det()` ist es jedoch sehr einfach.
+
+```{pyodide-python}
+#| read-only: true
+import numpy as np
+
+# Eine 2x2 Matrix
+A = np.array([[4, 7],
+              [2, 6]])
+
+# Eine 3x3 Matrix, deren Determinante 0 ist
+# (Die 3. Zeile ist die Summe der ersten beiden)
+B = np.array([[1, 0, 1],
+              [2, 1, 1],
+              [3, 1, 2]])
+
+det_A = np.linalg.det(A)
+det_B = np.linalg.det(B)
+
+print(f"Matrix A:\n{A}")
+print(f"Determinante von A: {det_A}") # 4*6 - 7*2 = 24 - 14 = 10
+
+print(f"Gerundetes Ergebnis det(A): {det_A:.1f}") 
+#:.1f rundet auf die erste Nachkommastelle
+```
+Beachte, dass das Ergebnis für `det_B` aufgrund von Fließkomma-Ungenauigkeiten nicht exakt `0.0` ist, aber sehr nah dran. Hier ein Beispiel, an dem du das erkennen kannst.   
+Versuche dafür zu sorgen, dass eine passende Ausgabe generiert wird. 
+``` {pyodide-python}
+import numpy as np 
+# Eine 3x3 Matrix, deren Determinante 0 ist
+# (Die 3. Zeile ist die Summe der ersten beiden)
+B = np.array([[1, 0, 1],
+              [2, 1, 1],
+              [3, 1, 2]])
+
+#Erstelle für die Matrix eine passende Ausgabe 
+```
+## 4.2.3. Übung
+
+Berechne die Determinante der folgenden Matrix `M`. Ist diese Matrix basierend auf dem Ergebnis invertierbar?  
+Erstelle zum einen eine Ausgabe der Determinante, zum anderen eine Ausgabe, welche angibt, ob M invertierbar ist, oder nicht.
+
+```{pyodide-python}
+import numpy as np
+
+M = np.array([[1, -2, 3],
+              [0, 4, -1],
+              [5, 0, 2]])
+
+# Dein Code hier
+
+```
+
+::: {.callout-tip title="Lösung" collapse="true"}
+<details>
+<summary> Sicher, dass du nicht weiter kommst? </summary>
+
+Da die Determinante nicht Null ist, ist die Matrix `M` invertierbar.
+
+```{pyodide-python}
+import numpy as np
+
+M = np.array([[1, -2, 3],
+              [0, 4, -1],
+              [5, 0, 2]])
+
+det_M = np.linalg.det(M)
+
+print(f"Matrix M:\n{M}")
+print(f"\nDie Determinante von M ist: {det_M:.1f}")
+
+if det_M != 0:
+    print("Die Matrix ist invertierbar.")
+else:
+    print("Die Matrix ist nicht invertierbar (singulär).")
+```
+
+</details>
+:::
+
+Als Nächstes schauen wir uns an, wie man die [Inverse](kernoperationen_inverse.qmd) einer Matrix berechnet.

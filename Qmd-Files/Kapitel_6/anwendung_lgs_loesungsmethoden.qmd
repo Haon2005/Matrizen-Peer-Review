@@ -1,0 +1,141 @@
+---
+title: "Lösungsmethoden für Lineare Gleichungssysteme (LGS)"
+format: html
+filters: 
+    - pyodide
+---
+
+# 6.2.1 Überblick über die Lösungsmethoden
+
+Lineare Gleichungssysteme (LGS) sind das Herzstück vieler technischer und mathematischer Probleme. Es gibt verschiedene Wege, diese zu lösen, abhängig davon, ob man sie mit Stift und Papier oder mit dem Computer berechnet.
+
+## 6.2.1.1 Schriftlich durchführbare Methoden (Analytisch)
+
+Diese Methoden eignen sich hervorragend für kleine Systeme (z. B. $2 \times 2$ oder $3 \times 3$), um das Verständnis zu schärfen. Bei größeren Systemen werden sie jedoch schnell extrem aufwendig und fehleranfällig.
+
+::: {.callout-note title="Der Klassiker: Gaußsches Eliminationsverfahren"}
+Das **Gauß-Verfahren** ist die universellste Methode.
+Ziel ist es, das Gleichungssystem durch Äquivalenzumformungen (Zeilen tauschen, addieren, multiplizieren) in eine **Zeilenstufenform** (Dreiecksmatrix) zu bringen. Danach kann man die Variablen durch Rückwärtseinsetzen (Rücksubstitution) einfach berechnen.
+:::
+
+::: {.callout-tip title="Cramersche Regel"}
+Die **Cramersche Regel** nutzt Determinanten zur Lösung.
+Für jede Variable wird eine Determinante berechnet, bei der eine Spalte der Koeffizientenmatrix durch den Ergebnisvektor ersetzt wird.
+*Vorteil:* Man erhält eine explizite Formel für jede Unbekannte.
+*Nachteil:* Der Rechenaufwand steigt faktoriell ($n!$). Für $n > 3$ per Hand kaum machbar.
+:::
+
+::: {.callout-important title="Einsetzungs- und Additionsverfahren"}
+Diese Verfahren sind oft die ersten, die man in der Schule lernt. Man löst eine Gleichung nach einer Variablen auf und setzt sie in die anderen ein. Dies ist im Grunde eine weniger strukturierte Form des Gauß-Verfahrens und eignet sich meist nur für sehr kleine Systeme.
+:::
+
+## 6.2.1.2. Computer-Algorithmen (Numerisch)
+
+Computer rechnen anders als Menschen. Sie haben Probleme mit Rundungsfehlern (Gleitkommaarithmetik) und müssen effizient mit Speicher und Rechenzeit umgehen. Daher nutzt man hier oft Zerlegungen oder iterative Verfahren.
+
+::: {.callout-note title="LR-Zerlegung (LU-Decomposition)"}
+Dies ist der Standard für dichte Matrizen in der Numerik.
+Die Matrix $A$ wird in eine untere Dreiecksmatrix ($L$ für Lower) und eine obere Dreiecksmatrix ($U$ für Upper) zerlegt, sodass $A = L \cdot U$.
+*Vorteil:* Hat man die Zerlegung einmal, kann man das LGS für verschiedene Ergebnisvektoren $b$ sehr schnell lösen, ohne alles neu zu berechnen.
+:::
+
+::: {.callout-warning title="Iterative Verfahren (Jacobi, Gauß-Seidel)"}
+Bei riesigen Gleichungssystemen (z. B. Millionen von Gleichungen), die aber "dünn besetzt" sind (viele Nullen, z. B. bei Simulationen), sind direkte Verfahren zu speicherintensiv.
+Iterative Verfahren raten eine Lösung und verbessern diese schrittweise, bis der Fehler klein genug ist. Sie liefern keine exakte Lösung, aber eine hinreichend genaue Näherung.
+:::
+
+---
+
+# 6.2.2. Implementierung der Lösungsmethoden
+
+Wir wollen nun zwei Ansätze in Python implementieren.
+
+### 6.2.2.1 Ansatz A: Der "naive" Gauß-Algorithmus (Einfach)
+
+Dieser Code setzt das schulische Gauß-Verfahren direkt um. Er ist gut lesbar, aber numerisch instabil (anfällig für Rundungsfehler) und nicht auf Geschwindigkeit optimiert.
+
+```{pyodide-python}
+import numpy as np
+
+def naive_gauss_solve(A, b):
+    """
+    Löst Ax = b mittels naiver Gauß-Elimination.
+    Achtung: Keine Pivotisierung (kann durch 0 teilen)!
+    """
+    n = len(b)
+    # Erweitere Matrix A um Vektor b
+    M = np.hstack([A, b.reshape(-1, 1)]).astype(float)
+    
+    # 1. Vorwärtselimination (Stufenform herstellen)
+    for i in range(n):
+        # Normiere die aktuelle Zeile, sodass M[i,i] = 1 wird
+        factor = M[i, i]
+        M[i] = M[i] / factor
+        
+        # Ziehe diese Zeile von allen darunterliegenden ab
+        for j in range(i + 1, n):
+            M[j] = M[j] - M[j, i] * M[i]
+            
+    # 2. Rückwärtssubstitution
+    x = np.zeros(n)
+    for i in range(n - 1, -1, -1):
+        sum_ax = sum(M[i, j] * x[j] for j in range(i + 1, n))
+        x[i] = M[i, n] - sum_ax
+        
+    return x
+
+# Testsystem
+A_test = np.array([[2, 1], [1, -3]])
+B_test = np.array([5, -1])
+
+print("Lösung (Naiv):", naive_gauss_solve(A_test, B_test))
+```
+
+### 6.2.2.2 Ansatz B: Die robuste `numpy`-Lösung (Praxis)
+
+Für die Praxis gilt: **Erfinde das Rad nicht neu!**
+Bibliotheken wie `NumPy` haben hochoptimierte und numerisch stabile Algorithmen schon fix und fertig an Bord. Diese sind oft (wie bei `numpy.linalg.solve`) auf robusten Verfahren wie der LR-Zerlegung basierend und sind sehr effizient und schnell in der Durchführung. Die Funktion `numpy.linalg.solve` ist daher der absolute Standardweg.
+
+*   **Stabil:** Nutzt intern Tricks wie die *Pivotisierung*, um eine Division durch (nahezu) Null zu vermeiden. Das macht den Algorithmus robust.
+*   **Schnell:** Greift auf hochoptimierte, kompilierte Mathe-Bibliotheken (BLAS/LAPACK) zurück. Schneller geht's kaum.
+*   **Einfach:** Die Anwendung ist super simpel, wie du gleich sehen wirst.
+
+```{pyodide-python}
+# Wir verwenden das gleiche Testsystem von oben
+C_test = np.array([[2, 1], [1, -3]])
+D_test = np.array([5, -1])
+
+# Die professionelle und stabile Lösung mit NumPy
+x_numpy = np.linalg.solve(C_test, D_test)
+print("Lösung (NumPy):", x_numpy)
+```
+
+---
+
+## 6.2.3. Übungsaufgabe: Jetzt bist du dran!
+
+Jetzt bist du dran! Gegeben ist das folgende Gleichungssystem:
+
+$$
+\begin{align*}
+2x_1 + 4x_2 - 2x_3 &= 2 \\
+4x_1 + 9x_2 - 3x_3 &= 8 \\
+-2x_1 - 3x_2 + 7x_3 &= 10
+\end{align*}
+$$
+
+**Deine Aufgabe:** Schreib den Python-Code, um dieses LGS zu lösen. Du kannst dafür entweder unsere `naive_gauss_solve`-Funktion von oben nehmen oder direkt die Profi-Lösung `np.linalg.solve` verwenden. Du hast die Wahl!
+
+```{pyodide-python}
+# Hier dein Code
+```
+
+:::{.callout-tip title="Tipp 1" collapse="true"}
+Denk daran, wie du die Koeffizientenmatrix `A` und den Ergebnisvektor `b` mit `np.array()` erstellst. Die Matrix `A` ist eine Liste von Listen (jede innere Liste ist eine Zeile).
+:::
+
+:::{.callout-tip title="Tipp 2" collapse="true"}
+Nachdem du `A` und `b` hast, kannst du sie einfach an eine der beiden Lösungsfunktionen übergeben, z.B. `x = np.linalg.solve(A, b)`. Vergiss nicht, das Ergebnis mit `print()` auszugeben, um es zu sehen!
+:::
+
+Als nächstes und letztes Kapitel geht es nun um [Eigenwerte und Eigenvektoren](../Kapitel_7/eigenwerte.qmd) es geht darum, eine kleine Auffrischung zu geben, was das Ganze ist, wofür man es braucht und auch wie man das mit Python berechnen kann. 

@@ -1,0 +1,118 @@
+---
+title: "3.3. Matrizen-Multiplikation"
+subtitle: "Die 'echte' Multiplikation und ihre Regeln"
+format: html
+mathjax: 
+    extensions: ["cancel.js"]
+filters:
+  - pyodide
+---
+
+Nachdem wir die elementweisen Operationen und das Transponieren kennengelernt haben, kommen wir zu einer der wichtigsten, aber auch komplexesten Operationen: der **Matrizenmultiplikation**.
+
+::: {.callout-warning title="Wichtiger Unterschied: `*` vs. `@`"}
+In NumPy ist es entscheidend, zwischen zwei Arten der Multiplikation zu unterscheiden:
+
+*   Der `*`-Operator führt eine **elementweise** Multiplikation durch (Hadamard-Produkt), wie wir sie aus dem Vektor-Kapitel kennen. Die Matrizen müssen dafür die exakt gleiche Form haben.
+*   Der `@`-Operator (oder die Funktion `np.matmul()`) führt die **echte mathematische Matrizenmultiplikation** durch, die ihren eigenen Regeln folgt.
+:::
+
+### 3.3.1. Mathematische Regeln
+
+Die Matrizen-Multiplikation $C = A \cdot B$ ist nur unter einer bestimmten Bedingung definiert:
+
+**Die Anzahl der Spalten der ersten Matrix ($A$) muss mit der Anzahl der Zeilen der zweiten Matrix ($B$) übereinstimmen.**
+
+Wenn $A$ eine $m \times n$-Matrix und $B$ eine $n \times p$-Matrix ist, dann ist das Ergebnis $C$ eine $m \times p$-Matrix.
+
+$$
+\underbrace{A}_{m \times n} \cdot \underbrace{B}_{n \times p} = \underbrace{C}_{m \times p}
+$$
+
+Die inneren Dimensionen ($n$) müssen also übereinstimmen. Man kann sich zur Veranschaulichung vorstellen, dass sie sich "wegkürzen" und die äußeren Dimensionen ($m$ und $p$) die Form der Ergebnismatrix bestimmen:
+$$
+(m \times \cancel{n}) \cdot (\cancel{n} \times p) \rightarrow (m \times p)
+$$
+
+Jedes Element $c_{ij}$ der Ergebnismatrix $C$ wird berechnet, indem das Skalarprodukt der $i$-ten Zeile von $A$ mit der $j$-ten Spalte von $B$ gebildet wird.
+
+$$
+c_{ij} = \sum_{k=1}^{n} a_{ik} \cdot b_{kj}
+$$
+
+::: {.callout-warning title="Wichtig: Nicht-Kommutativ"}
+Ein wichtiges Merkmal ist, dass die Matrizen-Multiplikation **nicht kommutativ** ist. Das bedeutet, in der Regel ist $A \cdot B \neq B \cdot A$.
+:::
+
+### 3.3.2. Matrizen-Multiplikation in NumPy
+
+In NumPy verwenden wir den `@`-Operator, um diese Multiplikation durchzuführen.
+
+```{pyodide-python}
+#| read-only: true
+import numpy as np
+
+A = np.array([[1, 2, 3],
+              [4, 5, 6]]) # Eine 2x3 Matrix
+
+B = np.array([[7, 8],
+              [9, 10],
+              [11, 12]]) # Eine 3x2 Matrix
+
+# Die inneren Dimensionen (3 und 3) stimmen überein, die Multiplikation ist möglich.
+# Das Ergebnis wird eine 2x2 Matrix sein.
+C = A @ B
+
+print("Matrix A (2x3):\n", A)
+print("\nMatrix B (3x2):\n", B)
+print("\nErgebnis A @ B (2x2):\n", C)
+```
+
+### 3.3.3. Übung
+
+Gegeben sind die beiden Matrizen `M1` und `M2`. Berechne das Matrizenprodukt `M1 @ M2` und gib das Ergebnis aus. Überprüfe vorher, ob die Dimensionen die Multiplikation überhaupt zulassen.  
+Probiere hierbei auch `np.matmul()` aus. 
+
+```{pyodide-python}
+import numpy as np
+
+M1 = np.array([[2, 0],
+               [1, 3]])
+
+M2 = np.array([[5, 1, 4],
+               [2, 0, 1]])
+
+# Dein Code hier
+```
+
+::: {.callout-tip title="Lösung" collapse="true"}
+<details>
+<summary> Sicher, dass du nicht weiter kommst? </summary>
+
+`M1` ist eine 2x2 Matrix und `M2` ist eine 2x3 Matrix. Die inneren Dimensionen (2 und 2) stimmen überein, also ist die Multiplikation möglich. Das Ergebnis wird eine 2x3 Matrix sein.
+
+```{pyodide-python}
+#| read-only: true
+import numpy as np
+
+M1 = np.array([[2, 0],
+               [1, 3]])
+
+M2 = np.array([[5, 1, 4],
+               [2, 0, 1]])
+
+Ergebnis = M1 @ M2
+Ergebnis_np = np.matmul(M1, M2)
+
+
+print("M1 (2x2):\n", M1)
+print("\nM2 (2x3):\n", M2)
+print("\nErgebnis M1 @ M2 (2x3):\n", Ergebnis)
+print("\nErgebnis np.matmul(M1, M2) (2x3):\n", Ergebnis_np)
+```
+
+</details>
+
+:::
+
+Im nächsten Kapitel beschäftigen wir uns mit wichtigen [Kernoperationen](../Kapitel_4/kernoperationen.qmd) der Linearen Algebra (wie Invertieren, Determinante bestimmen...)

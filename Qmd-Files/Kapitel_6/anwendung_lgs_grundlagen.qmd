@@ -1,0 +1,166 @@
+---
+title: "6.1. Grundlagen linearer Gleichungssysteme"
+format: html
+filters:
+    - pyodide
+---
+
+
+## 6.1.1. Was sind LGS eigentlich?
+
+Aus der Schule sind LGS meist bekannt in der folgenden Form:
+
+$$\begin{align*}
+2x + 3y &= 8 \\
+4x - y &= -2
+\end{align*}$$
+
+Das Ziel war dort, die Zahlen für $x$ und $y$ zu finden, die beide Gleichungen gleichzeitig erfüllen. Geometrisch betrachtet suchen wir den Schnittpunkt von zwei Geraden.
+
+Die mathematische Definition (Matrix-Schreibweise)
+
+In der Welt der Data Science und des Machine Learning schreiben wir solche Systeme aber nicht mehr untereinander. Wir nutzen die [Matrix-Vektor-Multiplikation](../Kapitel_3/matrizen_vektor_multiplikation.qmd), die wir in den letzten Kapiteln bereits gelernt haben.
+
+Ein LGS besteht aus:
+
+* Einer <u>Koeffizientenmatrix</u> $A$ (die Zahlen vor den Variablen).
+
+* Einem <u>Unbekanntenvektor</u> $\vec{x}$ (die Variablen, die wir suchen).
+
+* Einem <u>Ergebnisvektor</u> $\vec{b}$ (die Zahlen auf der rechten Seite).
+
+Das System oben sieht in "Matrix-Sprache" so aus:
+
+$$\underbrace{\begin{pmatrix} 2 & 3 \\ 4 & -1 \end{pmatrix}}_{A} \cdot \underbrace{\begin{pmatrix} x \\ y \end{pmatrix}}_{\vec{x}} = \underbrace{\begin{pmatrix} 8 \\ -2 \end{pmatrix}}_{\vec{b}}$$
+
+Allgemein definiert:
+
+
+$$A \cdot \vec{x} = \vec{b}$$
+
+## 6.1.2. Der Rang entscheidet über das Ergebnis
+
+Bevor wir überhaupt anfangen zu rechnen, sollten wir uns an Kapitel 4.1 (Rang einer Matrix) erinnern. Warum war das so wichtig? Weil der Rang uns sofort verrät, ob wir überhaupt eine Lösung finden können!
+
+Wir können die Matrix $A$ und die sogenannte "erweiterte Koeffizientenmatrix" $(A|b)$ (das ist $A$ mit angehängtem Vektor $\vec{b}$) betrachten.
+
+:::{.callout-important title="Der Rangsatz (Lösbarkeitskriterium)" collapse="true"}
+
+Keine Lösung: Wenn $rang(A) < rang(A|b)$, dann widersprechen sich die Gleichungen (z.B. parallele Geraden).
+
+Genau eine Lösung: Wenn $rang(A) = rang(A|b) = n$ (Anzahl der Unbekannten), dann gibt es exakt einen Schnittpunkt.
+
+Unendlich viele Lösungen: Wenn $rang(A) = rang(A|b) < n$, dann ist das System unterbestimmt (z.B. zwei identische Geraden).
+:::
+
+In Python können wir das also später prüfen, bevor wir überhaupt versuchen, das System zu lösen!
+
+## 6.1.3. Klassische Lösungswege
+
+Es gibt verschiedene Wege, nach Rom (oder zur Lösung $x$) zu kommen. Schauen wir uns die Klassiker an und analysieren, warum wir sie ungern per Hand machen.
+
+::: {.panel-tabset}
+
+### Gauß-Elimination
+
+Das ist der Klassiker aus der Oberstufe.
+
+:::{.callout-note title="Der Algorithmus" collapse="false"}
+Ziel: Wir wollen die Matrix $A$ in eine Zeilenstufenform (Dreiecksform) bringen, wo unter der Diagonalen nur Nullen stehen.
+
+Elimination: Addiere Vielfache einer Zeile zu einer anderen, um die Variable vorne zu eliminieren.
+
+Rückwärtseinsetzen: Wenn wir unten angekommen sind (z.B. $3z = 9 \rightarrow z=3$), setzen wir das Ergebnis in die Zeile darüber ein, um $y$ zu finden, und so weiter.
+:::
+
+Warum das kompliziert ist:
+Stell dir vor, du hast ein System mit 100 Variablen (in der Bildverarbeitung sind es oft Tausende!).
+
+Rechenaufwand: Der Aufwand wächst kubisch ($O(n^3)$). Für 10 Variablen brauchst du ca. 1000 Schritte. Für 100 Variablen eine Million.
+
+Fehleranfälligkeit: Ein einziges Minuszeichen vergessen in Zeile 1? Das gesamte Ergebnis ist falsch.
+
+Warum das kompliziert ist:
+
+Berechnung: Die Inverse einer $3 \times 3$ Matrix von Hand zu berechnen ist schon Strafarbeit. Bei $4 \times 4$ wird es fast unmöglich.
+
+Instabilität: Wenn die Zahlen sehr "krumm" sind oder die Matrix fast singulär ist (Determinante nahe 0), explodieren die Rundungsfehler bei der Berechnung der Inversen.
+
+### Cramersche Regel
+
+Ein Verfahren, das rein auf Determinanten basiert.
+
+:::{.callout-note title="Der Algorithmus" collapse="false"}
+Für jede Unbekannte $x_i$ berechnet man:
+
+
+$$x_i = \frac{\det(A_i)}{\det(A)}$$
+
+
+Wobei $A_i$ die Matrix ist, bei der die $i$-te Spalte durch den Vektor $\vec{b}$ ersetzt wurde.
+:::
+
+Warum das kompliziert ist:
+
+Determinanten-Horror: Für ein System mit 4 Unbekannten musst du fünf $4 \times 4$ Determinanten berechnen. Das ist rechentechnisch extrem ineffizient und eigentlich nur für $2 \times 2$ oder $3 \times 3$ Systeme sinnvoll.
+
+:::
+
+## 6.1.4. Warum wir Python brauchen
+
+Wir sehen: Die Mathematik hinter den Lösungswegen ist elegant, aber die manuelle Ausführung ist:
+
+Fehleranfällig (Vorzeichenfehler!).
+
+Zeitaufwendig (Stundenlanges Rechnen für große Systeme).
+
+Nicht skalierbar (Ein System mit 1000 Variablen per Hand lösen? Unmöglich.).
+
+In der Praxis (Data Science, Ingenieurwesen) haben wir oft Systeme mit Millionen von Gleichungen. Hier kommt Python ins Spiel. Der Computer macht keine Flüchtigkeitsfehler und nutzt hochoptimierte Algorithmen, die viel stabiler sind als der Schul-Gauß.
+
+## 6.1.5. Mini-Aufgabe: Matrix-Blick
+
+Bevor wir im nächsten Kapitel den Computer die Arbeit machen lassen, teste kurz, ob du das Prinzip $A \vec{x} = \vec{b}$ verstanden hast.
+
+Gegeben ist folgendes System:
+
+$$\begin{align*}
+1x + 2y - z &= 5 \\
+0x + 3y + 4z &= 10 \\
+-1x + 0y + 1z &= 0
+\end{align*}$$
+
+Trage im folgenden Code-Block die fehlenden Zahlen für die Matrix A und den Vektor b ein und führe den Code aus, um zu prüfen, ob du die Struktur richtig erkannt hast.
+
+```{pyodide-python}
+import numpy as np
+# Aufgabe: Ersetze die Nullen mit den korrekten Werten aus dem Gleichungssystem oben
+A = np.array([
+    [0, 0, 0], # Erste Zeile
+    [0, 0, 0], # Zweite Zeile
+    [0, 0, 0]  # Dritte Zeile
+])
+
+b = np.array([0, 0, 0])
+
+# Im folgenden kommt die Überprüfung ob deine Lösung richtig ist, hierfür steht im Code
+# auch die richtige Lösung, versuche daher bitte das untere nicht zu beachten.
+
+
+# --- Überprüfungscode (Nicht ändern) ---
+A_loesung = np.array([[1, 2, -1], [0, 3, 4], [-1, 0, 1]])
+b_loesung = np.array([5, 10, 0])
+
+if np.array_equal(A, A_loesung) and np.array_equal(b, b_loesung):
+    print("✅ Perfekt! Du hast die Matrix-Struktur verstanden.")
+    print("So sieht das System für Python aus:")
+    print("A =\n", A)
+    print("b =", b)
+else:
+    print("❌ Noch nicht ganz richtig. Schau dir die Koeffizienten vor x, y und z genau an.")
+    print("Tipp: Wenn eine Variable nicht da steht (z.B. '0x'), ist der Koeffizient 0.")
+```
+
+## 6.1.6. Ausblick
+
+Wir haben das Problem definiert und gemerkt, dass wir es nicht von Hand lösen wollen. Im nächsten Kapitel "6.2. Lösungsmethoden mit Python" schauen wir uns an, wie wir NumPy nutzen, um diese Systeme mit einem Einzeiler zu knacken – egal ob 2 oder 200 Unbekannte.

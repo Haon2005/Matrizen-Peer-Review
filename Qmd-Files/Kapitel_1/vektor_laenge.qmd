@@ -1,0 +1,117 @@
+---
+title: "1.4. Länge (Norm)"
+format: html
+filters:
+  - pyodide
+---
+
+Nach den vorherigen Abschnitten sollten alle grundlegenden Rechnungen der Vektorrechnung bekannt sein. Häufig wird für Rechnungen jedoch auch die **Länge** eines Vektors benötigt. Diese betrachten wir in diesem Abschnitt.
+
+Die Länge, auch als **Norm** oder **Betrag** eines Vektors bezeichnet, ist ein Maß für seine Größe. Geometrisch entspricht sie dem Abstand vom Ursprung des Koordinatensystems bis zum Endpunkt des Vektors.
+
+## 1.4.1. Mathematische Grundlagen
+
+Die gebräuchlichste Norm ist die **Euklidische Norm** (oder L2-Norm). Für einen Vektor $\vec{v} = (v_1, v_2, \dots, v_n)$ ist seine Länge $||\vec{v}||$ definiert als die Quadratwurzel aus der Summe der quadrierten Komponenten:
+
+$$ ||\vec{v}|| = \sqrt{v_1^2 + v_2^2 + \dots + v_n^2} $$
+
+Wenn du genau hinsiehst, erkennst du vielleicht den Zusammenhang zum [vorherigen Kapitel](vektor_skalarprodukt.qmd). Die Summe der quadrierten Komponenten ist nichts anderes als das Skalarprodukt des Vektors mit sich selbst!
+
+$$ ||\vec{v}|| = \sqrt{\vec{v} \cdot \vec{v}} $$
+
+Diese Verbindung ist extrem nützlich und wird in der Praxis oft verwendet, um die Länge eines Vektors zu berechnen.
+
+Die Euklidische Norm ist ein spezifisches Beispiel für eine mathematische **Norm**. Eine Funktion, die Vektoren eine Länge zuordnet, wird allgemein als Norm bezeichnet, wenn sie die folgenden drei fundamentalen Eigenschaften für alle Vektoren $\vec{v}, \vec{w}$ und jeden Skalar $\alpha$ erfüllt:
+
+1.  **Definitheit:** $||\vec{v}|| \ge 0$ und $(||\vec{v}|| = 0 \iff \vec{v} = \vec{0})$
+2.  **Absolute Homogenität:** $||\alpha \cdot \vec{v}|| = |\alpha| \cdot ||\vec{v}||$
+3.  **Dreiecksungleichung:** $||\vec{v} + \vec{w}|| \le ||\vec{v}|| + ||\vec{w}||$
+
+## 1.4.2. Länge in NumPy berechnen
+
+NumPy bietet eine dedizierte und optimierte Funktion zur Berechnung der Norm: `np.linalg.norm()`. Alternativ können wir die Länge auch "manuell" über das Skalarprodukt berechnen, um die Formel zu überprüfen.  
+
+::: {.callout-tip title="Hinweis: f-Strings in Python" collapse="true"}
+Im Folgenden verwenden wir sogenannte **f-Strings** für die `print()`-Ausgaben. Ein f-String wird durch ein `f` vor dem öffnenden Anführungszeichen eingeleitet (zum Beispiel `f"Hallo"`).
+
+Der große Vorteil ist, dass man Variablen und Ausdrücke direkt in den Text einbetten kann, indem man sie in geschweifte Klammern `{}` setzt. Das macht den Code oft deutlich lesbarer.
+:::
+
+```{pyodide-python}
+import numpy as np
+
+v_np = np.array([3, 4])
+
+# Methode 1: Die empfohlene NumPy-Funktion
+laenge_norm = np.linalg.norm(v_np)
+print(f"Länge mit np.linalg.norm(): {laenge_norm}")
+
+# Methode 2: Manuelle Berechnung über das Skalarprodukt
+# Dies bestätigt die Formel ||v|| = sqrt(v · v)
+laenge_manuell = np.sqrt(np.dot(v_np, v_np))
+print(f"Länge manuell mit np.sqrt(np.dot()): {laenge_manuell}")
+```
+
+## 1.4.2.1 Aufgabe: Vektorlänge mit Listen
+
+**Aufgabe**:
+Berechne die Länge des Vektors `v_liste` **ohne NumPy** zu verwenden. Du kannst stattdessen die `sqrt`-Funktion aus dem `math`-Modul von Python nutzen. Das erwartete Ergebnis ist `5.0`.
+
+```{pyodide-python}
+import math
+
+v_liste = [3, 4]
+
+# Dein Code hier:
+# 1. Berechne die Summe der Quadrate der Elemente
+summe_quadrate = 0 
+
+# 2. Ziehe die Wurzel aus der Summe
+laenge = 0 
+
+print(f"Die Länge des Vektors ist: {laenge}")
+```
+
+::: {.callout-tip collapse="true" title="Tipps"}
+*   Du musst zuerst die Summe der Quadrate der Vektorkomponenten berechnen.
+*   Iteriere über die Liste (zum Beispiel mit einer `for`-Schleife) und addiere das Quadrat jedes Elements (`element**2`) zu einer Summenvariable.
+*   Verwende am Ende `math.sqrt(deine_summe)`, um die Quadratwurzel zu ziehen.
+
+::: {.callout-caution collapse="true" title="Lösung"}
+Hier ist eine Lösung, die eine `for`-Schleife verwendet:
+
+```{pyodide-python}
+import math
+v_liste = [3, 4]
+
+summe_quadrate_loop = 0
+for x in v_liste:
+  summe_quadrate_loop += x**2
+
+laenge_loop = math.sqrt(summe_quadrate_loop)
+print(f"Ergebnis mit for-Schleife: {laenge_loop}")
+```
+
+::: {.callout-caution collapse="true" title="Elegante Lösung"}
+Auch hier lässt sich der Code mit einer List Comprehension (bzw. einem Generator-Ausdruck) und `sum()` deutlich verkürzen.
+
+```{pyodide-python}
+import math
+v_liste = [3, 4]
+
+# Die Summe der Quadrate mit einem Generator-Ausdruck berechnen
+summe_quadrate_elegant = sum(x**2 for x in v_liste)
+laenge_elegant = math.sqrt(summe_quadrate_elegant)
+
+print(f"Ergebnis mit sum() und Generator: {laenge_elegant}")
+```
+:::
+
+:::
+
+:::
+***
+
+Die Fähigkeit, die Länge eines Vektors zu berechnen, ist ein wichtiger Baustein. Sie ermöglicht es uns zum Beispiel, Vektoren zu **normalisieren** (das heißt sie auf die Länge 1 zu bringen), was eine häufige Anforderung in vielen Algorithmen des maschinellen Lernens und der Computergrafik ist.
+
+Im nächsten Abschnitt schauen wir uns an, wie wir den [Winkel zwischen zwei Vektoren](vektor_winkel.qmd) berechnen können, wofür wir sowohl das Skalarprodukt als auch die Vektorlänge benötigen.

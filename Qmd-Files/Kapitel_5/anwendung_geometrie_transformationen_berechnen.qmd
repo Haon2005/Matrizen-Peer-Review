@@ -1,0 +1,347 @@
+---
+title: 5.2. Berechnung geometrischer Transformationen mit Python
+format: html
+filters:
+    - pyodide
+---
+# 5.2.1. Geometrische Veränderung mit Python berechnen
+
+Es sollte nun mindestens grundlegend klar sein, welche Arten der Transformation im 2- oder 3- Dimensionalen möglich sind. In diesem Unterkapitel soll es darum gehen, die **rechnerische Automatisierung** dieser Transformationen mit Python anzugehen.
+
+:::{.panel-tabset}
+
+## Skalierung 2D
+```{pyodide-python}
+import numpy as np
+import matplotlib.pyplot as plt
+
+A = np.array([
+    [1, 1],
+    [3, 1],
+    [2, 3]
+])
+
+def skalierung_2d(matrix, s_2d_x, s_2d_y):
+    skalierungsmatrix = np.array([
+        [s_2d_x, 0],
+        [0, s_2d_y]
+    ])
+    return matrix @ skalierungsmatrix
+
+skalierte_matrix = skalierung_2d(A, 2, 0.5)
+print("Originale Punkte:\n", A)
+print("\nSkalierte Punkte:\n", skalierte_matrix)
+```
+<details>
+<summary> Kurze Code Erklärung </summary>
+
+* Zuerst wird eine Matrix wie gewohnt definiert, welche unsere Form darstellt durch die einzelnen Punktkoordinaten
+* Danach wird eine Funktion definiert, in der zuerst die passende Matrix ausgewählt werden kann, die man skalieren will (es kann ja mehr als eine definiert sein) und dann die Skalierung in Richtung X- und Y-Achse bestimmt wird.
+* Zuletzt wird die Funktion ausgeführt und ausgegeben.
+</details>
+
+## Verschiebung in 2D
+```{pyodide-python}
+import numpy as np
+
+A = np.array([
+    [1, 1],
+    [3, 1],
+    [2, 3]
+])
+
+def verschiebung_2d(matrix, v_x, v_y):
+    verschiebungsvektor = np.array([v_x, v_y])
+    return matrix + verschiebungsvektor
+
+verschobene_matrix = verschiebung_2d(A, 3, 5)
+print("Originale Punkte:\n", A)
+print("\nVerschobene Punkte:\n", verschobene_matrix)
+```
+<details>
+<summary> Kurze Code Erklärung </summary>
+
+*   Anders als bei den anderen Transformationen wird hier **keine Matrixmultiplikation**, sondern eine **Vektoraddition** verwendet.
+*   Die Funktion `verschiebung_2d` nimmt die Punkte und die Verschiebungswerte für x und y entgegen.
+*   Der Verschiebungsvektor wird zu jeder Zeile (also zu jedem Punkt) der Matrix `A` addiert. NumPy führt dies dank "Broadcasting" automatisch korrekt aus.
+</details>
+
+## Rotation in 2D
+```{pyodide-python}
+import numpy as np
+
+A = np.array([
+    [1, 1],
+    [3, 1],
+    [2, 3]
+])
+
+def rotation_2d(matrix, winkel_grad):
+    # Umrechnung von Grad in Radiant, da np.cos/sin Radiant erwarten
+    winkel_rad = np.radians(winkel_grad)
+    c, s = np.cos(winkel_rad), np.sin(winkel_rad)
+    rotationsmatrix = np.array([
+        [c, -s],
+        [s,  c]
+    ])
+    # Wichtig: Die Rotationsmatrix wird von links angewendet
+    return (rotationsmatrix @ matrix.T).T
+
+rotierte_matrix = rotation_2d(A, 90)
+print("Originale Punkte:\n", A)
+print("\nUm 90 Grad rotierte Punkte:\n", rotierte_matrix)
+```
+<details>
+<summary> Kurze Code Erklärung </summary>
+
+*   Die Funktion `rotation_2d` nimmt einen Winkel in Grad entgegen und rechnet ihn in Radiant um, da die trigonometrischen Funktionen in NumPy dies erwarten.
+*   Sie erstellt die 2D-Rotationsmatrix.
+*   **Wichtig:** Bei der Multiplikation muss die Transformationsmatrix von links an die Punktvektoren multipliziert werden ($P' = M \cdot P$). Da unsere Punkte als Zeilen in der Matrix `A` stehen, müssen wir `A` zuerst transponieren (`A.T`), die Multiplikation durchführen und das Ergebnis zurück transponieren (`.T`).
+</details>
+
+## Spiegelung in 2D
+```{pyodide-python}
+import numpy as np
+
+A = np.array([
+    [1, 1],
+    [3, 1],
+    [2, 3]
+])
+
+def spiegelung_2d_y_achse(matrix):
+    spiegelungsmatrix = np.array([
+        [-1, 0],
+        [0, 1]
+    ])
+    return matrix @ spiegelungsmatrix
+
+gespiegelte_matrix = spiegelung_2d_y_achse(A)
+print("Originale Punkte:\n", A)
+print("\nAn der y-Achse gespiegelte Punkte:\n", gespiegelte_matrix)
+```
+<details>
+<summary> Kurze Code Erklärung </summary>
+
+*   Die Funktion `spiegelung_2d_y_achse` erstellt die entsprechende Spiegelungsmatrix.
+*   Diese wird von rechts an die Punktmatrix `A` multipliziert (`A @ M`), um die x-Koordinaten aller Punkte zu negieren.
+
+</details>
+
+:::
+
+
+## Übungsaufgaben zum Vertiefen
+
+:::{.panel-tabset}
+
+Jetzt bist du an der Reihe! Die folgenden Aufgaben sollen dir helfen, die Konzepte nicht nur zu wiederholen, sondern wirklich zu verinnerlichen. Versuche, sie selbstständig zu lösen. Die Lösungen findest du am Ende dieser Seite in einem ausklappbaren Block.
+
+
+## A 1: Von 2D zu 3D (Sk.&V.)
+
+Für diese Aufgabe brauchst du eine 3D-Matrix. Hier sei als Beispiel `A_3d` gegeben, die kann aber beliebig geändert werden.
+
+a) Schreibe eine Funktion `skalierung_3d(matrix, s_x, s_y, s_z)`, die eine 3D-Matrix skaliert. Teste sie mit den Faktoren `(2, 0.5, 1.5)`.
+b) Schreibe eine Funktion `verschiebung_3d(matrix, v_x, v_y, v_z)`, die eine 3D-Matrix verschiebt. Teste sie mit dem Vektor `(-1, 2, -3)`.
+
+```{pyodide-python}
+import numpy as np
+A_3d = np.array([
+    [1, 1, 1],
+    [3, 1, 2],
+    [2, 3, 1]
+])
+
+# Hier dein Code
+```
+
+*(Tipp: Schau dir die 2D-Implementierungen und die 3D-Transformationsmatrizen vom Anfang der Seite an.)*
+
+## A 2: Kombinationen (2D)
+
+Ein Objekt soll zuerst um 45 Grad gedreht und *danach* um den Vektor $\begin{pmatrix} 5 \\ 2 \end{pmatrix}$ verschoben werden.
+
+a) Schreibe eine Python-Funktion `rotiere_dann_verschiebe(matrix, winkel_grad, v_x, v_y)`, die genau diese Abfolge von Transformationen auf eine 2D-Punktmatrix anwendet.
+b) Wende deine Funktion auf die bekannte 2D-Matrix `A` an.
+c) **Bonus-Frage:** Macht es einen Unterschied, ob man zuerst rotiert und dann verschiebt, oder zuerst verschiebt und dann rotiert? Probiere es aus und begründe das Ergebnis.
+
+```{pyodide-python}
+import numpy as np
+v=np.array ([
+    [5],
+    [2]
+])
+# Hier dein Code
+```
+
+
+## A 3: Von 2D zu 3D (R&Sp)
+
+Jetzt die anspruchsvolleren 3D-Transformationen.
+
+a) Schreibe eine Funktion `rotation_3d_z_achse(matrix, winkel_grad)`, die eine 3D-Matrix um die z-Achse dreht. Teste sie mit einem Winkel von 90 Grad auf `A_3d`.
+b) Schreibe eine Funktion `spiegelung_3d_yz_ebene(matrix)`, die eine 3D-Matrix an der y-z-Ebene spiegelt.
+
+```{pyodide-python}
+import numpy as np
+A_3d = np.array([
+    [1, 1, 1],
+    [3, 1, 2],
+    [2, 3, 1]
+])
+
+# Hier dein Code
+```
+
+*(Tipp: Achte bei der Rotation wieder auf die korrekte Multiplikationsreihenfolge, wie im 2D-Beispiel.)*
+
+## A 4: Rotation um bel. Punkt
+
+Die `rotation_2d`-Funktion dreht immer um den Ursprung (0,0). Wie kann man ein Objekt um seinen eigenen Mittelpunkt drehen?
+
+Der Trick besteht aus drei Schritten:
+1.  **Verschiebe** das Objekt so, dass sein Rotationszentrum im Ursprung liegt.
+2.  **Rotiere** das Objekt.
+3.  **Verschiebe** das Objekt wieder zurück an seine ursprüngliche Position.
+
+a) Der Mittelpunkt unseres Dreiecks `A` liegt bei (2, 1.66...). Schreibe eine Funktion, die `A` um 90 Grad um diesen Punkt dreht.
+
+```{pyodide-python}
+# Hier dein Code
+```
+
+:::
+
+:::{.callout-note title="Mögliche Lösungen zu den Übungsaufgaben" collapse="true"}
+
+#### Lösung zu Aufgabe 1
+
+```{pyodide-python}
+import numpy as np
+
+A_3d = np.array([
+    [1, 1, 1], [3, 1, 2], [2, 3, 1]
+])
+
+# a) Skalierung 3D
+def skalierung_3d(matrix, s_x, s_y, s_z):
+    skalierungsmatrix = np.array([
+        [s_x, 0, 0],
+        [0, s_y, 0],
+        [0, 0, s_z]
+    ])
+    return matrix @ skalierungsmatrix
+
+print("Skalierung 3D:\n", skalierung_3d(A_3d, 2, 0.5, 1.5))
+
+# b) Verschiebung 3D
+def verschiebung_3d(matrix, v_x, v_y, v_z):
+    verschiebungsvektor = np.array([v_x, v_y, v_z])
+    return matrix + verschiebungsvektor
+
+print("\nVerschiebung 3D:\n", verschiebung_3d(A_3d, -1, 2, -3))
+```
+
+#### Lösung zu Aufgabe 2
+
+```{pyodide-python}
+import numpy as np
+
+A = np.array([[1, 1], [3, 1], [2, 3]])
+
+# a) und b)
+def rotiere_dann_verschiebe(matrix, winkel_grad, v_x, v_y):
+    # Schritt 1: Rotieren
+    winkel_rad = np.radians(winkel_grad)
+    c, s = np.cos(winkel_rad), np.sin(winkel_rad)
+    rotationsmatrix = np.array([[c, -s], [s, c]])
+    rotierte_matrix = (rotationsmatrix @ matrix.T).T
+    
+    # Schritt 2: Verschieben
+    verschiebungsvektor = np.array([v_x, v_y])
+    finale_matrix = rotierte_matrix + verschiebungsvektor
+    
+    return finale_matrix
+
+print("Rotiert und dann verschoben:\n", rotiere_dann_verschiebe(A, 45, 5, 2))
+
+# c) Bonus: Andere Reihenfolge
+def verschiebe_dann_rotiere(matrix, winkel_grad, v_x, v_y):
+    # Schritt 1: Verschieben
+    verschiebungsvektor = np.array([v_x, v_y])
+    verschobene_matrix = matrix + verschiebungsvektor
+
+    # Schritt 2: Rotieren
+    winkel_rad = np.radians(winkel_grad)
+    c, s = np.cos(winkel_rad), np.sin(winkel_rad)
+    rotationsmatrix = np.array([[c, -s], [s, c]])
+    finale_matrix = (rotationsmatrix @ verschobene_matrix.T).T
+    
+    return finale_matrix
+
+print("\nVerschoben und dann rotiert:\n", verschiebe_dann_rotiere(A, 45, 5, 2))
+# Das Ergebnis ist unterschiedlich! Die Reihenfolge ist nicht kommutativ.
+```
+
+#### Lösung zu Aufgabe 3
+
+```{pyodide-python}
+import numpy as np
+
+A_3d = np.array([
+    [1, 1, 1], [3, 1, 2], [2, 3, 1]
+])
+
+# a) Rotation 3D um z-Achse
+def rotation_3d_z_achse(matrix, winkel_grad):
+    winkel_rad = np.radians(winkel_grad)
+    c, s = np.cos(winkel_rad), np.sin(winkel_rad)
+    rotationsmatrix = np.array([
+        [c, -s, 0],
+        [s,  c, 0],
+        [0,  0, 1]
+    ])
+    return (rotationsmatrix @ matrix.T).T
+
+print("Rotation 3D um z-Achse:\n", rotation_3d_z_achse(A_3d, 90))
+
+# b) Spiegelung an y-z-Ebene
+def spiegelung_3d_yz_ebene(matrix):
+    spiegelungsmatrix = np.array([
+        [-1, 0, 0],
+        [0, 1, 0],
+        [0, 0, 1]
+    ])
+    return matrix @ spiegelungsmatrix
+
+print("\nSpiegelung an y-z-Ebene:\n", spiegelung_3d_yz_ebene(A_3d))
+```
+
+#### Lösung zu Aufgabe 4
+
+```{pyodide-python}
+import numpy as np
+
+A = np.array([[1, 1], [3, 1], [2, 3]])
+mittelpunkt = np.array([2, 1.66])
+
+def rotiere_um_punkt(matrix, winkel_grad, rotations_punkt):
+    # 1. Verschiebe zum Ursprung
+    matrix_zum_ursprung = matrix - rotations_punkt
+    
+    # 2. Rotiere
+    winkel_rad = np.radians(winkel_grad)
+    c, s = np.cos(winkel_rad), np.sin(winkel_rad)
+    rotationsmatrix = np.array([[c, -s], [s, c]])
+    rotierte_matrix = (rotationsmatrix @ matrix_zum_ursprung.T).T
+    
+    # 3. Verschiebe zurück
+    finale_matrix = rotierte_matrix + rotations_punkt
+    
+    return finale_matrix
+
+print("Rotation um Mittelpunkt:\n", rotiere_um_punkt(A, 90, mittelpunkt))
+```
+
+:::

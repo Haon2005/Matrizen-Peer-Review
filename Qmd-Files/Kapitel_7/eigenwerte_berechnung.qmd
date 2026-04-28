@@ -1,0 +1,140 @@
+---
+title: "7.2. Berechnung in Python"
+format: html
+filters:
+  - pyodide
+---
+
+Im letzten Kapitel haben wir gelernt, was **Eigenwerte & Eigenvektoren** sind. Aber wie finden wir sie?
+
+Wenn du Lineare Algebra in der Theorie lernst, würdest du jetzt das **charakteristische Polynom** lösen ($\det(A - \lambda I) = 0$). Das ist für $2 \times 2$ Matrizen noch machbar, wird aber ab $3 \times 3$ zur Qual und für große Matrizen (wie in Data Science üblich) unmöglich von Hand zu rechnen.
+
+Zum Glück nimmt uns NumPy diese schwere Arbeit ab.
+
+## 7.2.1. Die Funktion `np.linalg.eig()`
+
+Die Funktion `np.linalg.eig(A)` (kurz für "eigen") ist das mittel der Wahl für diese Aufgabe. Sie liefert uns **zwei** Ergebnisse gleichzeitig zurück:
+
+1.  Ein Array mit den **Eigenwerten**.
+2.  Eine Matrix, die die **Eigenvektoren** enthält.
+
+Schauen wir uns das an einem Beispiel an:
+
+```{pyodide-python}
+import numpy as np
+
+# Wir definieren eine symmetrische Matrix
+# (Symmetrische Matrizen haben immer reelle Eigenwerte, das ist netter zum Starten)
+A = np.array([
+    [4, 2],
+    [1, 3]
+])
+
+# Berechnung
+eigenwerte, eigenvektoren_matrix = np.linalg.eig(A)
+
+print("Die Eigenwerte:")
+print(eigenwerte)
+print("-" * 20)
+print("Die Matrix der Eigenvektoren:")
+print(eigenvektoren_matrix)
+```
+
+## 7.2.2. Das Ergebnis verstehen (Achtung Stolperfalle!)
+
+Der Rückgabewert der Eigenvektoren ist oft eine Quelle für Fehler bei Einsteigern.
+
+NumPy gibt die Eigenvektoren als **Spalten** einer Matrix zurück.
+
+Das bedeutet:
+* Der Eigenvektor zum **ersten** Eigenwert `eigenwerte[0]` steht in der **ersten Spalte** `eigenvektoren_matrix[:, 0]`.
+* Der Eigenvektor zum **zweiten** Eigenwert `eigenwerte[1]` steht in der **zweiten Spalte** `eigenvektoren_matrix[:, 1]`.
+
+Du darfst also nicht die **Zeilen** lesen, sondern musst die **Spalten** extrahieren!
+
+```python
+# Zugriff auf das erste Paar
+ew_1 = eigenwerte[0]
+ev_1 = eigenvektoren_matrix[:, 0] # Doppelpunkt heißt "alle Zeilen", 0 heißt "Spalte 0"
+
+print(f"Eigenwert 1: {ew_1}")
+print(f"Dazugehöriger Eigenvektor 1: {ev_1}")
+
+```
+
+::: {.callout-tip}
+**Normierung:** NumPy gibt die Eigenvektoren meistens "normiert" zurück (Länge 1). Wundere dich also nicht, wenn du krumme Kommazahlen wie `0.894...` siehst, auch wenn du vielleicht einfachere Vektoren wie `[1, 2]` erwartet hättest. Die Richtung ist dieselbe!
+:::
+
+## 7.2.3. Die Probe aufs Exempel
+
+Vertrauen ist gut, Kontrolle ist besser. Wir können überprüfen, ob NumPy richtig gerechnet hat, indem wir die definierende Gleichung nutzen:
+
+$$A \cdot \vec{v} = \lambda \cdot \vec{v}$$
+
+Wir berechnen beide Seiten getrennt und vergleichen sie.
+
+```python
+# Linke Seite: Matrix mal Vektor
+linke_seite = A @ ev_1
+
+# Rechte Seite: Eigenwert mal Vektor
+rechte_seite = ew_1 * ev_1
+
+print(f"A @ v:      {linke_seite}")
+print(f"Lambda * v: {rechte_seite}")
+
+# Vergleich (mit Toleranz für Rundungsfehler)
+ist_korrekt = np.allclose(linke_seite, rechte_seite)
+print(f"Stimmt die Gleichung? {ist_korrekt}")
+
+```
+
+## 7.2.4. Aufgabe: Eigenwerte berechnen und zuordnen
+
+Gegeben ist die folgende Matrix `M`. Deine Aufgabe ist es:
+1.  Die Eigenwerte und Eigenvektoren zu berechnen.
+2.  Den **größten** Eigenwert in der Variable `max_lambda` zu speichern.
+3.  Den dazugehörigen Eigenvektor in der Variable `max_v` zu speichern.
+
+:::{.callout-tip}
+Den größten Wert (das größte Argument) kannst du mit `np.argmax` abrufen
+:::
+
+```{pyodide-python}
+import numpy as np
+
+M = np.array([
+    [1, 0],
+    [0, 5]
+])
+
+# Dein Code hier
+```
+
+::: {.callout-caution collapse="true" title="Hinweis"}
+Denk dran, dass du den Index des größten Wertes brauchst, um den passenden Vektor aus der Matrix greifen zu können.
+:::
+
+## 7.2.5. Was passiert bei komplexen Zahlen?
+
+Manchmal gibt es Transformationen, bei denen kein reeller Vektor seine Richtung behält – zum Beispiel eine **Rotation um 90 Grad**. Jeder Vektor kippt um.
+
+In solchen Fällen gibt NumPy **komplexe Zahlen** zurück (erkennbar am `j` am Ende, z.B. `0. + 1.j`).
+
+```{pyodide-python}
+import numpy as np
+# Rotation um 90 Grad
+R = np.array([
+    [0, -1],
+    [1,  0]
+])
+
+w, v = np.linalg.eig(R)
+print("Eigenwerte der Rotation:")
+print(w)
+```
+
+Lass dich davon nicht abschrecken, meistens werden in den Aufgaben, Matrizen genutzt die garantiert **reelle** Eigenwerte haben.
+
+Im nächsten und [letzten Abschnitt](eigenwerte_visualisierung.qmd) des Tutorials geht es darum eine Visualisierung für Eigenvektoren zu zeigen und dann zu beschreiben wo Eigenwerte und Eigenvektoren in der Praxis gebraucht werden und genutzt werden. 

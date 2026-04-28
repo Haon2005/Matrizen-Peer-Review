@@ -1,0 +1,86 @@
+---
+title: "4.1. Rang einer Matrix"
+format: html
+filters:
+  - pyodide
+---
+
+## 4.1.1. Definition
+
+Der **Rang** einer Matrix (oft als $rang(A)$ oder $rg(A)$ geschrieben) ist die maximale Anzahl **linear unabhängiger** Spaltenvektoren (oder Zeilenvektoren) in der Matrix.
+
+Für jede Matrix gilt:
+$$ \text{Zeilenrang} = \text{Spaltenrang} = \text{Rang der Matrix} $$
+
+:::{.callout-note title="Erklärung" collapse="true"}
+Das ist leicht erklärt dadurch, dass der Rang einer Matrix sich durch das Transponieren nicht verändert.  
+Dementsprechend ist automatisch $Zeilenrang=Spaltenrang$
+:::
+
+:::{.callout-important title="Kurzer Exkurs Dimension des Zeilen-/Spaltenraums" collapse="true"}
+Oft taucht im Kopf eines Studierenden beim Begriff **Rang** einer Matrix der Begriff **Dimension** auf.
+Hier eine kurze Einordnung: Mit der Dimension ist in diesem Fall keineswegs das $m$ oder das $n$ einer $m \times n$-Matrix gemeint. Vielmehr ist damit die Dimension des Zeilenraums beziehungsweise des Spaltenraums gemeint.  
+$$dim(A)$$ 
+bezeichnet die Dimension des Raumes, der von den Spalten- oder Zeilenvektoren der Matrix aufgespannt wird. Da der **Rang** die Anzahl der linear unabhängigen Vektoren angibt, entspricht er exakt der Größe der Basis dieses Raumes.  
+Dementsprechend gilt:
+$$rang(A) = dim(\text{Zeilenraum}(A)) = dim(\text{Spaltenraum}(A))$$
+beziehungsweise $rang(A) = dim(Bild(A))$.
+:::
+
+
+## 4.1.2. Rang in NumPy berechnen
+
+Einer der großen Vorteile von Python ist, dass wir hier Verfahren wie den Gauß-Algorithmus nicht per Hand bestimmen müssen. So gibt es auch für den Rang eine passende `numpy`-Funktion.  
+`np.linalg.matrix_rank()`.
+
+## 4.1.3. Übung 
+
+Bestimme den Rang der folgenden Matrizen. Nutze dafür die Funktion `np.linalg.matrix_rank()`. Gib auch eine passende Ausgabe aus.
+
+```{pyodide-python}
+import numpy as np
+
+# Eine 3x3 Matrix mit vollem Rang (Rang 3)
+A = np.array([[1, 0, 1],
+              [2, 1, 1],
+              [1, 1, 2]])
+
+# Eine 3x3 Matrix mit Rang 2
+B = np.array([[1, 0, 1],
+              [2, 1, 1],
+              [3, 1, 2]])
+
+print ("Matrix A:\n",A)
+print ("Matrix B:\n",B)
+
+```
+::: {.callout-tip title="Lösung" collapse="true"}
+<details>
+<summary> Wenn du echt nicht mehr weiter weißt gibt es hier eine mögliche Lösung </summary>
+
+```{pyodide-python}
+import numpy as np
+
+# Eine 3x3 Matrix mit vollem Rang (Rang 3)
+A = np.array([[1, 0, 1],
+              [2, 1, 1],
+              [1, 1, 2]])
+
+# Eine 3x3 Matrix mit Rang 2
+B = np.array([[1, 0, 1],
+              [2, 1, 1],
+              [3, 1, 2]])
+
+rang_A = np.linalg.matrix_rank(A)
+rang_B = np.linalg.matrix_rank(B)
+
+print(f"Matrix A:\n{A}")
+print(f"Der Rang von A ist: {rang_A}\n")
+
+print(f"Matrix B:\n{B}")
+print(f"Der Rang von B ist: {rang_B}")
+```
+</details>
+:::
+
+Der Rang ist eine wichtige Eigenschaft, die eng mit der Lösbarkeit von linearen Gleichungssystemen und der Invertierbarkeit von Matrizen zusammenhängt, wie wir in den nächsten Abschnitten zur [Determinante](kernoperationen_determinante.qmd) und [Inversen](kernoperationen_inverse.qmd) sehen werden.

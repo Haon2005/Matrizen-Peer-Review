@@ -1,0 +1,99 @@
+---
+title: "1.3. Skalarprodukt"
+format: html
+filters:
+  - pyodide
+---
+
+Nachdem du nun die grundlegenden Vektor-Operationen kennengelernt hast, geht es in diesem Kapitel um das **Skalarprodukt**.  
+Diese wichtige Operation bildet aus zwei Vektoren gleicher Dimension einen einzelnen Skalar, also einen Wert. Das Skalarprodukt ist fundamental, um später Konzepte wie die Länge eines Vektors oder den Winkel zwischen zwei Vektoren zu verstehen.
+
+## 1.3.1. Mathematische Grundlagen
+
+Mathematisch ist das Skalarprodukt (auch inneres Produkt genannt) die Summe der Produkte der entsprechenden Komponenten zweier Vektoren.
+
+$$ \vec{a} \cdot \vec{b} = \sum_{i=1}^{n} a_i b_i = a_1b_1 + a_2b_2 + \dots + a_nb_n $$
+
+Wie bei der Addition und der elementweisen Multiplikation müssen die beiden Vektoren auch für das Skalarprodukt dieselbe Dimension (also die gleiche Anzahl von Elementen) haben.
+
+In `numpy` gibt es für diese Berechnung optimierte und einfach zu anzuwendende Funktionen.
+
+```{pyodide-python}
+import numpy as np
+
+a_np = np.array([1, 2, 3])
+b_np = np.array([4, 5, 6])
+
+# Methode 1: Die Funktion np.dot()
+skalarprodukt_dot = np.dot(a_np, b_np)
+print(f"Skalarprodukt mit np.dot(): {skalarprodukt_dot}")
+
+# Methode 2: Der @-Operator (Matrixmultiplikations-Operator)
+# Für 1D-Arrays (Vektoren) entspricht dies dem Skalarprodukt.
+skalarprodukt_at = a_np @ b_np
+print(f"Skalarprodukt mit dem @-Operator: {skalarprodukt_at}")
+
+# Zur Kontrolle: 1*4 + 2*5 + 3*6 = 4 + 10 + 18 = 32
+```
+
+### 1.3.1.1. Aufgabe: Skalarprodukt mit Listen
+
+**Aufgabe**:
+Berechne das Skalarprodukt der beiden Listen `a_liste` und `b_liste` ohne NumPy zu verwenden. Das erwartete Ergebnis ist `32`.
+
+```{pyodide-python}
+# Vektoren als Python-Listen
+a_liste = [1, 2, 3]
+b_liste = [4, 5, 6]
+
+# Dein Code hier:
+skalarprodukt = 0 #?
+
+print(f"Das Skalarprodukt ist: {skalarprodukt}")
+```
+
+::: {.callout-tip collapse="true" title="Tipps"}
+*   Du benötigst eine Variable, in der du die Summe der Produkte speicherst. Initialisiere sie mit `0`.
+*   Iteriere mit einer `for`-Schleife über die Indizes der Listen (zum Beispiel mit `range(len(a_liste))`).
+*   In jedem Schleifendurchlauf multiplizierst du die Elemente der beiden Listen am aktuellen Index (zum Beispiel `a_liste[i] * b_liste[i]`).
+*   Addiere dieses Produkt zu deiner Summen-Variable hinzu.
+
+::: {.callout-caution collapse="true" title="Lösung"}
+Hier ist eine Lösung, die direkt die Tipps umsetzt:
+
+```{pyodide-python}
+# Vektoren als Python-Listen
+a_liste = [1, 2, 3]
+b_liste = [4, 5, 6]
+
+skalarprodukt_loop = 0
+for i in range(len(a_liste)):
+  # Multipliziere die Elemente am selben Index und addiere sie zum Ergebnis
+  skalarprodukt_loop += a_liste[i] * b_liste[i]
+
+print(f"Ergebnis mit for-Schleife: {skalarprodukt_loop}")
+```
+
+::: {.callout-caution collapse="true" title="Elegante Lösung"}
+Eine kompaktere Lösung verwendet die `zip()`-Funktion in Kombination mit `sum()` und einer List Comprehension. `zip()` fasst die entsprechenden Elemente der beiden Listen zu Paaren zusammen.
+
+```{pyodide-python}
+# Vektoren als Python-Listen
+a_liste = [1, 2, 3]
+b_liste = [4, 5, 6]
+
+# Die zip()-Funktion erzeugt Paare (1, 4), (2, 5), (3, 6).
+# Die List Comprehension multipliziert jedes Paar (x*y).
+# sum() addiert die Ergebnisse [4, 10, 18] zu 32.
+skalarprodukt_zip = sum(x * y for x, y in zip(a_liste, b_liste))
+
+print(f"Ergebnis mit zip() und sum(): {skalarprodukt_zip}")
+```
+:::
+
+:::
+
+:::
+***
+
+Im nächsten Abschnitt lernst du, die [Länge eines Vektors](vektor_laenge.qmd) mithilfe von Python zu berechnen.

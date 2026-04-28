@@ -1,0 +1,133 @@
+---
+title: "6. Anwendung Lineare Gleichungssysteme"
+format: html
+filters:
+    - quizdown
+---
+
+In diesem Kapitel geht es darum, einen weiteren typischen Anwendungsfall von Python in der Mathematik vorzustellen. Das Lösen von linearen Gleichungssystemen ist etwas, was im händischen oft Fehler verursacht, daher hilft es dafür einen Algorithmus zu nutzen.  
+
+# Kapitelübersicht
+
+- **[6.1. Grundlagen linearer Gleichungssysteme](anwendung_lgs_grundlagen.qmd)**
+  - [6.1.1. Was sind LGS eigentlich?](anwendung_lgs_grundlagen.qmd#was-sind-lgs-eigentlich)
+  - [6.1.2. Der Rang entscheidet über das Schicksal](anwendung_lgs_grundlagen.qmd#6-1-2-der-rang-entscheidet-über-das-Schicksal)
+  - [6.1.3. Klassische Lösungswege](anwendung_lgs_grundlagen.qmd#6-1-3-klassische-lösungswege)
+  - [6.1.4. Warum wir Python brauchen](anwendung_lgs_grundlagen.qmd#6-1-4-Warum-wir-Python-benötigen)
+  - [6.1.5. Mini-Aufgabe: Matrix-Blick](anwendung_lgs_grundlagen.qmd#6-1-5-mini-aufgabe-matrix-blick)
+
+- **[6.2. Lösungsmethoden](anwendung_lgs_loesungsmethoden.qmd)**
+  - [6.2.1. Überblick über die Lösungsmethoden](anwendung_lgs_loesungsmethoden.qmd#6-2-1-überblick-über-die-lösungsmethoden)
+  - [6.2.2. Implementierung der Lösungsmethoden](anwendung_lgs_loesungsmethoden.qmd#6-2-2-implementierung-der-lösungsmethoden)
+  - [6.2.3. Übungsaufgabe: Jetzt bist du dran!](anwendung_lgs_loesungsmethoden.qmd#6-2-3-übungsaufgaben-jetzt-bist-du-dran)
+
+
+# Vorwissen-Quiz
+
+Bevor du jetzt mit dem Kapitel **Anwendung Lineare Gleichungssysteme** startest, kannst du mit dem folgenden Quiz testen, wie gut die bisherigen Inhalte hängen geblieben sind.
+
+```quizdown
+# Transformationen: Wenn du eine Matrix $M$ mit einem Vektor $v$ multiplizierst ($M \cdot v$), wie kannst du das geometrisch interpretieren?
+1. [ ] Der Vektor wird einfach nur länger.
+1. [x] Der Vektor wird transformiert (z.B. gedreht, gestreckt oder gespiegelt).
+1. [ ] Es entsteht eine Zahl (Skalarprodukt).
+1. [ ] Der Vektor wird in eine Matrix umgewandelt.
+
+> Eine Matrix fungiert hier als eine Art "Funktion" oder "Maschine", die einen Input-Vektor nimmt und ihn auf einen neuen Output-Vektor abbildet.
+
+# Geometrie der Determinante: Was bedeutet es geometrisch, wenn eine $2 \times 2$ Transformationsmatrix eine Determinante von `2.0` hat?
+1. [ ] Die Transformation verdoppelt alle Winkel.
+1. [ ] Die Transformation verschiebt alles um 2 Einheiten.
+1. [x] Die Transformation verdoppelt den Flächeninhalt von Figuren.
+1. [ ] Die Transformation halbiert die Fläche.
+
+> Die Determinante ist ein Skalierungsfaktor für Flächen (in 2D) oder Volumen (in 3D).
+
+# Reihenfolge von Transformationen: Du möchtest einen Vektor $v$ erst mit Matrix $A$ rotieren und danach mit Matrix $B$ skalieren. Wie lautet die Rechnung?
+1. [ ] $v \cdot A \cdot B$
+1. [ ] $A \cdot B \cdot v$
+1. [x] $B \cdot (A \cdot v)$ (bzw. $B \cdot A \cdot v$)
+1. [ ] $A \cdot (B \cdot v)$
+
+> Matrizen "fressen" Vektoren von rechts nach links. Die Transformation, die näher am Vektor steht ($A$), passiert zuerst.
+
+# Code-Puzzle: Bringe die Zeilen in die richtige Reihenfolge, um einen Vektor `v` mit einer Rotationsmatrix `R` zu transformieren!
+1. `v = np.array([1, 0])`
+2. `R = np.array([[0, -1], [1, 0]])` (90 Grad Rotation)
+3. `v_neu = R @ v`
+4. `print(v_neu)`
+
+> Erst die Objekte (Vektor und Matrix) definieren, dann die Matrix auf den Vektor anwenden (Matrixmultiplikation).
+
+# Inverse Transformation: Wenn eine Matrix $M$ eine Rotation um 30 Grad beschreibt, was macht dann die Inverse $M^{-1}$?
+1. [ ] Sie rotiert um weitere 30 Grad.
+1. [ ] Sie setzt alles auf Null.
+1. [x] Sie rotiert um 30 Grad zurück (in die Gegenrichtung).
+1. [ ] Sie spiegelt den Vektor.
+
+> Die Inverse macht genau das rückgängig, was die Originalmatrix angerichtet hat.
+
+# Visualisierung: Welche `matplotlib`-Funktion eignet sich am besten, um Vektoren als Pfeile darzustellen?
+1. [ ] `plt.plot()`
+1. [ ] `plt.scatter()`
+1. [x] `plt.quiver()`
+1. [ ] `plt.bar()`
+
+> `plot` zieht Linien, `scatter` macht Punkte. Für Vektoren (Richtung + Länge) gibt es eine Spezialfunktion (Englisch für "Köcher").
+
+# Verständnisfrage: Eine Matrix ist "singulär" (Determinante 0). Was bedeutet das für die Transformation?
+- [x] Die Transformation "verliert" Dimensionen (z.B. Fläche wird zur Linie oder zum Punkt).
+- [ ] Die Transformation ist umkehrbar.
+- [x] Es gibt keine Inverse Matrix.
+- [ ] Die Transformation vergrößert die Fläche unendlich.
+
+> Wenn eine Fläche zu einer Linie "plattgedrückt" wird, kann man diesen Schritt nicht mehr eindeutig rückgängig machen (Information ist verloren).
+
+# Python-Refresher: Was macht `np.radians(180)`?
+1. [ ] Berechnet den Radius eines Kreises.
+1. [x] Wandelt 180 Grad in Bogenmaß um ($\pi$).
+1. [ ] Wandelt Bogenmaß in Grad um.
+1. [ ] Zeichnet einen Kreis.
+
+> NumPy-Trigonometrie-Funktionen (wie `sin`, `cos`) erwarten fast immer Bogenmaß, nicht Grad!
+
+# Code-Verständnis: Was passiert hier?
+~~~python
+S = np.array([
+  [2, 0],
+  [0, 2]
+])
+v = np.array([1, 2])
+print(S @ v)
+~~~
+1. [ ] `[1, 2]`
+1. [ ] `[3, 4]`
+1. [x] `[2, 4]`
+1. [ ] Error
+
+> Das ist eine Skalierungsmatrix. Auf der Diagonalen steht der Faktor 2. Alles wird verdoppelt.
+
+# Koordinatenursprung: Wohin wird der Nullvektor $(0,0)$ durch eine lineare Transformation (Matrixmultiplikation) abgebildet?
+1. [ ] Irgendwohin, hängt von der Matrix ab.
+1. [x] Immer auf den Nullvektor $(0,0)$.
+1. [ ] Auf $(1,1)$.
+1. [ ] Das ist nicht definiert.
+
+> Egal wie du den Raum drehst oder streckst: Der Mittelpunkt (Ursprung) bleibt, wo er ist. ($M \cdot 0 = 0$).
+
+# Refresher (Kapitel 3): Was passiert, wenn die Dimensionen bei `M @ v` nicht passen (z.B. 3x3 Matrix mal 2D-Vektor)?
+1. [ ] NumPy füllt fehlende Werte mit 0 auf.
+1. [ ] NumPy schneidet die Matrix ab.
+1. [x] NumPy wirft einen `ValueError` (shapes not aligned).
+1. [ ] Es wird das Skalarprodukt berechnet.
+
+> Transformationen funktionieren nur, wenn der Vektor so viele Dimensionen hat, wie die Matrix "Eingänge" (Spalten) hat.
+
+# Code-Puzzle: Wie erstellst du eine Einheitsmatrix, die als "neutrale Transformation" (macht nichts) dient?
+1. `dim = 3`
+2. `I = np.eye(dim)`
+3. `v = np.array([1, 2, 3])`
+4. `print(I @ v)` (Ergebnis ist wieder v)
+
+> Die Einheitsmatrix ist das "Mal Eins" der Matrizenwelt.
+```

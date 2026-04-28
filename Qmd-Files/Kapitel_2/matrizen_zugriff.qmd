@@ -1,0 +1,82 @@
+---
+title: "2.4. Zugriff auf Matrixelemente"
+format: html
+filters:
+  - pyodide
+---
+
+Bisher sollte nun bekannt sein, was eine Matrix ist, welche Attribute sie hat und welche Formen von speziellen Matrizen es gibt, in diesem Abschnitt geht es darum, wie man auf Werte innerhalb einer Matrix zugreifen kann.   
+Das ist vor allem wichtig bei großen Matrizen oder zum Beispiel Adjazenzmatrizen oder Übergangsmatrizen, da durch einen einzelnen Wert spezifische Aussagen getroffen werden können.  
+
+### 2.4.1. Zugriff auf einzelne Elemente
+
+Der Zugriff auf ein einzelnes Element einer Matrix erfolgt über dessen Zeilen- und Spaltenindex. In NumPy (und den meisten Programmiersprachen) beginnt die Zählung bei 0.
+
+Die Syntax lautet: `matrix[zeile, spalte]`
+
+```{pyodide-python}
+import numpy as np
+
+# Erstellen wir eine Beispielmatrix
+A = np.array([[10, 20, 30, 40],
+              [50, 60, 70, 80],
+              [90, 100, 110, 120]])
+
+print("Matrix A:\n", A)
+
+# Zugriff auf das Element in der 2. Zeile (Index 1) und 3. Spalte (Index 2)
+element = A[1, 2]
+print(f"\nElement an Position (1, 2): {element}") # Erwartet: 70
+
+# Zugriff auf das Element in der ersten Zeile, vierten Spalte
+element_rechts_oben = A[0, 3]
+print(f"Element an Position (0, 3): {element_rechts_oben}") # Erwartet: 40
+```
+
+### 2.4.2. Slicing: Zeilen und Spalten extrahieren
+
+Oft möchte man nicht nur ein einzelnes Element, sondern eine ganze Zeile oder Spalte. Dies wird als "Slicing" bezeichnet. Der Doppelpunkt `:` dient dabei als Platzhalter für "alle Elemente dieser Achse".
+
+```{pyodide-python}
+import numpy as np
+
+A = np.array([[10, 20, 30, 40],
+              [50, 60, 70, 80],
+              [90, 100, 110, 120]])
+
+# Ganze zweite Zeile (Index 1) extrahieren
+zweite_zeile = A[1, :] # oder kürzer: A[1]
+print(f"Zweite Zeile: {zweite_zeile}")
+
+# Ganze dritte Spalte (Index 2) extrahieren
+dritte_spalte = A[:, 2]
+print(f"Dritte Spalte: {dritte_spalte}")
+```
+::: {.callout-important title="Wichtiger Hinweis" collapse="true"}
+Beachte, dass eine extrahierte Zeile und eine extrahierte Spalte jeweils als 1D-Array (Zeilenvektor) zurückgegeben werden. Das heißt nicht als Zeilen- oder Spaltenvektor, sondern als eindimensionales Array.
+:::
+
+### 2.4.3. Slicing: Untermatrizen extrahieren
+
+Man kann das Slicing auch verwenden, um Teile der Matrix, sogenannte Untermatrizen, zu extrahieren. Die Syntax `start:stop` wählt dabei Elemente vom `start`-Index bis zum `stop`-Index (exklusive) aus.
+
+```{pyodide-python}
+import numpy as np
+
+A = np.array([[10, 20, 30, 40],
+              [50, 60, 70, 80],
+              [90, 100, 110, 120]])
+
+# Extrahiere eine 2x2-Untermatrix oben links
+# Zeilen 0 und 1 (Index 0 bis 2, exkl.), Spalten 0 und 1 (Index 0 bis 2, exkl.)
+untermatrix = A[0:2, 0:2]
+print("Matrix A:\n", A)
+print("\n2x2 Untermatrix oben links:\n", untermatrix)
+
+# Extrahiere die letzten beiden Spalten der ersten beiden Zeilen
+untermatrix_rechts = A[0:2, 2:4]
+print("\nLetzte zwei Spalten der ersten beiden Zeilen:\n", untermatrix_rechts)
+```
+
+Mit diesen Zugriffsmethoden hast du die volle Kontrolle über die Elemente deiner Matrizen.  
+Nun solltest du alle Grundlagen haben, um das Kapitel [3. Grundlegende Matrix-Operationen](../Kapitel_3/matrizen_grundlegende_operationen.qmd) zu beginnen.

@@ -1,0 +1,81 @@
+---
+title: "3.2. Matrizen transponieren"
+subtitle: "Zeilen und Spalten im Handumdrehen vertauschen"
+format: html
+filters:
+  - pyodide
+---
+
+Nach den elementweisen Operationen kommen wir zu einer weiteren fundamentalen Operation: dem **Transponieren**. Dabei werden die Zeilen und Spalten einer Matrix einfach vertauscht.
+
+### 3.2.1. Was bedeutet Transponieren?
+
+Das Transponieren einer Matrix $A$ "spiegelt" die Elemente an ihrer Hauptdiagonalen. Die erste Zeile wird zur ersten Spalte, die zweite Zeile zur zweiten Spalte und so weiter. Die transponierte Matrix wird als $A^T$ geschrieben.
+
+Wenn $A$ eine $m \times n$-Matrix ist, dann ist ihre Transponierte $A^T$ eine $n \times m$-Matrix.
+
+$$
+A = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \\ a_{31} & a_{32} \end{pmatrix} \quad \implies \quad A^T = \begin{pmatrix} a_{11} & a_{21} & a_{31} \\ a_{12} & a_{22} & a_{32} \end{pmatrix}
+$$
+
+### 3.2.2. Transponieren in NumPy
+
+NumPy macht das Transponieren extrem einfach. Es gibt zwei übliche Wege, die zum exakt gleichen Ergebnis führen:
+
+1.  **Das `.T`-Attribut**: Ein einfacher und sehr lesbarer Weg, die transponierte Matrix zu erhalten.
+2.  **Die `np.transpose()`-Funktion**: Eine Funktion, die das Gleiche tut.
+
+```{pyodide-python}
+#| read-only: true
+import numpy as np
+
+A = np.array([[1, 2, 3],
+              [4, 5, 6]])
+
+# Methode 1: Das .T Attribut
+A_transponiert_T = A.T
+
+print("Originalmatrix A (2x3):\n", A)
+print("\nTransponiert mit .T (3x2):\n", A_transponiert_T)
+```
+
+### 3.2.3. Übung
+
+Gegeben ist die folgende Matrix `B`. Transponiere sie und gib sowohl die Originalmatrix als auch das Ergebnis aus. Nutze hierbei die beiden unterschiedlichen Möglichkeiten, die zum Transponieren einer Matrix führen.
+
+```{pyodide-python}
+import numpy as np
+
+B = np.array([[10, 20],
+              [30, 40],
+              [50, 60]])
+
+# Dein Code hier
+
+```
+
+::: {.callout-tip title="Lösung" collapse="true"}
+<details>
+<summary> Sicher, dass du nicht weiter kommst? </summary>
+
+```{pyodide-python}
+import numpy as np
+
+B = np.array([[10, 20],
+              [30, 40],
+              [50, 60]])
+
+# Transponieren mit dem .T-Attribut
+B_T = B.T
+
+print("Originalmatrix B (3x2):\n", B)
+print("\nTransponierte Matrix B.T (2x3):\n", B_T)
+
+# Alternative mit der Funktion, die zum selben Ergebnis führt:
+print("\nTransponiert mit np.transpose():\n", np.transpose(B))
+```
+
+</details>
+:::
+
+Im nächsten Abschnitt geht es um die "echte" Matrizenmultiplikation, eine der wichtigsten Operationen in der linearen Algebra.

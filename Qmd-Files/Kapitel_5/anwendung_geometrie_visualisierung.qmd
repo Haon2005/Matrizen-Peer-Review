@@ -1,0 +1,364 @@
+---
+title: "5.3 Visualisierung geometrischer Transformationen"
+format: html
+filters:
+    - pyodide
+---
+
+Nachdem die Grundlagen in den letzten Kapiteln behandelt wurden, geht es in diesem Unterkapitel um den vielleicht wichtigsten Vorteil von Python: die **Visualisierung**.
+
+Eine Liste von Koordinaten vor und nach einer Transformation zu sehen ist nützlich, aber erst die grafische Darstellung macht wirklich intuitiv verständlich, was eine Skalierung, Rotation oder Verschiebung bewirkt.  
+Leider kann in dieser Webseite nur der statische Vorher-Nachher-Vergleich bearbeitet werden, der dynamische Animationsaspekt, der mit Python gut umsetzbar ist, lässt sich leider in der vom Browser bearbeiteten Version nicht erstellen.   
+(Es gibt dennoch ein kleines Beispiel davon, wie das zum Beispiel aussehen könnte.)
+
+
+# 5.3.1. Grundlegende Visualisierung: Vorher-Nachher-Vergleich
+
+Die einfachste Methode, eine Transformation zu visualisieren, ist die Gegenüberstellung der ursprünglichen Form und der transformierten Form. Dafür eignet sich die Python-Bibliothek `Matplotlib` hervorragend, natürlich in Verbindung mit `numpy`.
+
+Wichtig ist hierbei ein Gedanke, den wir im nächsten Kapitel weiterverfolgen: Wir wollen nicht nur einzelne Punkte transformieren, sondern eine **geometrische Form**. Ein Quadrat wird durch vier Eckpunkte definiert, ist aber erst als Form erkennbar, wenn wir die Linien zwischen diesen Punkten ziehen.
+
+Schauen wir uns das an einem Beispiel an. Wir definieren ein Quadrat, wenden eine Transformation an (hier eine Kombination aus Skalierung und Rotation) und plotten beide nebeneinander.
+
+## Beispiel-Transformationen
+
+Im Folgenden findest du verschiedene geometrische Transformationen. Die "Verschiebung" ist als vollständiges Beispiel implementiert. Nutze diesen Code als Vorlage, um die Aufgaben für "Rotation" und "Spiegelung" zu lösen!
+
+::: {.panel-tabset}
+
+### Verschiebung (Beispiel)
+
+Wenn du diesen Code ausführst, siehst du zwei Koordinatensysteme, in einem das ursprüngliche Quadrat, in einem das verschobene Quadrat.
+
+```{pyodide-python}
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Definiere die Eckpunkte des Quadrats
+# Der letzte Punkt ist identisch zum ersten, um die Form zu schließen
+Eckpunkte_des_Quadrats = np.array([[0,0], [1,0], [1,1], [0,1], [0,0]])
+
+# Hilfsfunktion zum Zeichnen, um Code-Wiederholung zu vermeiden
+def zeichne_plot(ax, punkte, titel, farbe):
+    """Zeichnet eine Form und konfiguriert den Plot."""
+    ax.plot(punkte[:,0], punkte[:,1], color=farbe, marker='o')
+    ax.set_title(titel)
+    ax.axis('equal')
+    ax.set_xlim(-2, 3)
+    ax.set_ylim(-2, 3)
+    ax.grid(True)
+    ax.axhline(0, color='black', linewidth=0.5)
+    ax.axvline(0, color='black', linewidth=0.5)
+
+# Transformationsparameter
+verschiebungsvektor = np.array([0.5, 1])
+
+# Transformation anwenden
+verschobene_punkte = Eckpunkte_des_Quadrats + verschiebungsvektor
+
+# Plots erstellen
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 5))
+
+zeichne_plot(ax1, Eckpunkte_des_Quadrats, 'Ursprüngliches Quadrat', 'blue')
+zeichne_plot(ax2, verschobene_punkte, f'Quadrat verschoben um {verschiebungsvektor}', 'red')
+
+plt.show()
+```
+
+### Rotation (Aufgabe)
+
+**Aufgabe**: Rotiere das Quadrat um 45 Grad um den Ursprung.
+
+*   Definiere den Drehwinkel und wandle ihn ins Bogenmaß um.
+*   Erstelle eine 2D-Rotationsmatrix.
+*   Wende die Matrix auf die Eckpunkte an (Achtung: Matrizenmultiplikation!).
+*   Visualisiere das Ergebnis.
+
+```{pyodide-python}
+# Dein Code hier
+```
+
+### Spiegelung (Aufgabe)
+
+**Aufgabe**: Spiegle das Quadrat an der y-Achse.
+
+*   Erstelle eine Spiegelungsmatrix für die Spiegelung an der y-Achse.
+*   Wende die Matrix auf die Eckpunkte an.
+*   Visualisiere das Ergebnis.
+
+```{pyodide-python}
+# Dein Code hier
+```
+
+:::
+
+<details>
+<summary>Mögliche Lösungen für die Aufgaben</summary>
+
+Hier findest du den vollständigen Code, der alle drei 2D-Transformationen (Verschiebung, Rotation, Spiegelung) in einem Skript zusammenführt und visualisiert.
+
+
+```{pyodide-python}
+import numpy as np
+import matplotlib.pyplot as plt
+# 1. Initiales Quadrat definieren
+Eckpunkte_des_Quadrats = np.array([[0,0], [1,0], [1,1], [0,1], [0,0]])
+
+# Hilfsfunktion zum Zeichnen, um Code-Wiederholung zu vermeiden
+def zeichne_plot(ax, punkte, titel, farbe, original_punkte=None):
+    """Zeichnet eine Form und konfiguriert den Plot."""
+    if original_punkte is not None:
+        ax.plot(original_punkte[:,0], original_punkte[:,1], color='gray', linestyle='--', label='Original')
+    ax.plot(punkte[:,0], punkte[:,1], color=farbe, marker='o', label='Transformiert')
+    ax.set_title(titel)
+    ax.axis('equal')
+    ax.set_xlim(-2, 3)
+    ax.set_ylim(-2, 3)
+    ax.grid(True)
+    ax.axhline(0, color='black', linewidth=0.5)
+    ax.axvline(0, color='black', linewidth=0.5)
+    ax.legend()
+
+# 2. Transformationsmatrizen und -vektoren definieren
+
+# Rotationsmatrix für 2D
+def rotationsmatrix(alpha):
+    c = np.cos(alpha)
+    s = np.sin(alpha)
+    return np.array([[c, -s], [s, c]])
+
+# Spiegelungsmatrix für Spiegelung an der y-Achse
+def spiegelungsmatrix_y_achse():
+    return np.array([[-1, 0], [0, 1]])
+
+# Parameter für die Transformationen
+verschiebungsvektor = np.array([0.5, 1])
+drehwinkel_grad = 45
+alpha = np.deg2rad(drehwinkel_grad)
+
+# 3. Transformationen anwenden
+
+# Verschiebung
+verschobene_punkte = Eckpunkte_des_Quadrats + verschiebungsvektor
+
+# Rotation
+# Beachte: Wenn Eckpunkte als (N, 2) Matrix (N Zeilen, 2 Spalten) vorliegen,
+# und die Rotationsmatrix R als (2, 2) für Spaltenvektoren (x,y) definiert ist,
+# dann ist die Multiplikation R @ Punkte.T und dann wieder .T,
+# oder einfacher: Punkte @ R.T
+gedrehte_punkte = Eckpunkte_des_Quadrats @ rotationsmatrix(alpha).T
+
+# Spiegelung an der y-Achse
+gespiegelte_punkte = Eckpunkte_des_Quadrats @ spiegelungsmatrix_y_achse().T
+
+# 4. Visualisierung aller Transformationen in einer Figur
+fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+
+# Originales Quadrat
+zeichne_plot(axes[0, 0], Eckpunkte_des_Quadrats, 'Ursprüngliches Quadrat', 'blue')
+
+# Verschiebung
+zeichne_plot(axes[0, 1], verschobene_punkte, f'Verschiebung um {verschiebungsvektor}', 'red', Eckpunkte_des_Quadrats)
+
+# Rotation
+zeichne_plot(axes[1, 0], gedrehte_punkte, f'Rotation um {drehwinkel_grad}°', 'green', Eckpunkte_des_Quadrats)
+
+# Spiegelung
+zeichne_plot(axes[1, 1], gespiegelte_punkte, 'Spiegelung an der y-Achse', 'purple', Eckpunkte_des_Quadrats)
+
+plt.tight_layout() # Passt die Subplots an, um Überlappungen zu vermeiden
+plt.show()
+```
+</details>
+
+## Beispiel 3-dimensionale Anwendung einer Rotationsmatrix visualisieren
+
+Dynamische 3D-Animationen, wie sie mit `matplotlib.animation` möglich sind, können leider nicht direkt auf dieser Webseite mit der Pyodide-Version von Python ausgeführt werden. Der interaktive Prozess des Neuzeichnens für jeden Frame wird hier nicht unterstützt.
+
+Um dir dennoch zu zeigen, wie solche Transformationen aussehen, habe ich die Animationen in einer lokalen Python-Umgebung erstellt und als GIF-Dateien gespeichert. Unten findest du die Animationen für verschiedene 3D-Transformationen. Den dazugehörigen Python-Code habe ich ebenfalls beigefügt. Du kannst ihn kopieren und mit einer lokalen Python-Installation (inklusive `matplotlib` und `numpy`) selbst ausführen und anpassen.
+
+::: {.panel-tabset}
+
+### Rotation
+
+![Hier sieht man die Rotation eines Würfels um die X-Achse.](cube_animation.gif){#fig-wuerfel-rotation}
+
+<details>
+<summary>Der von mir verwendete Code (In Python!)</summary>
+Der Code ist, wie du sehen wirst, leider nicht durchführbar auf dieser Webseite, aber wenn du dir Python und die passenden Bibliotheken installierst, dann kannst du dir auch andere Winkel und Drehachsen ansehen und so direkt sehen, wie Rotationsmatrizen sich auf 3- dimensionale Gebilde auswirken.
+```{pyodide-python}
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib.animation as animation
+from mpl_toolkits.mplot3d import Axes3D
+
+def rotation_matrix(axis, angle):
+    """ Erzeugt eine Rotationsmatrix für eine Drehung um eine gegebene Achse. """
+    c = np.cos(angle)
+    s = np.sin(angle)
+
+    if axis.lower() == 'x':
+        return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+    elif axis.lower() == 'y':
+        return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+    elif axis.lower() == 'z':
+        return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+    else:
+        raise ValueError("Achse muss 'x', 'y' oder 'z' sein")
+
+cube_points = np.array([
+    [0,1,1,0,0,1,1,0], [0,0,1,1,0,0,1,1], [0,0,0,0,1,1,1,1]
+])
+
+fig = plt.figure(figsize=(8, 8))
+ax = fig.add_subplot(projection='3d')
+
+edges = [[0,1], [1,2], [2,3], [3,0], [4,5], [5,6], [6,7], [7,4], [0,4], [1,5], [2,6], [3,7]]
+
+axis_to_rotate = 'x'
+target_angle_deg = 90
+
+def update(angle):
+    ax.cla()
+    for kante in edges:
+        p1, p2 = cube_points[:,kante[0]], cube_points[:,kante[1]]
+        ax.plot3D([p1[0], p2[0]], [p1[1], p2[1]], [p1[2], p2[2]], color='gray', linestyle='--')
+
+    rotated_points = rotation_matrix(axis_to_rotate, angle) @ cube_points
+
+    for kante in edges:
+        p1, p2 = rotated_points[:,kante[0]], rotated_points[:,kante[1]]
+        ax.plot3D([p1[0], p2[0]], [p1[1], p2[1]], [p1[2], p2[2]], color='r', linewidth=2)
+
+    ax.set_title(f'Animation: Drehung um {target_angle_deg}° um die {axis_to_rotate.upper()}-Achse')
+    ax.set_xlabel('X-Achse'); ax.set_ylabel('Y-Achse'); ax.set_zlabel('Z-Achse')
+    ax.set_xlim([-2, 2]); ax.set_ylim([-2, 2]); ax.set_zlim([-2, 2])
+
+ani = animation.FuncAnimation(fig, update, frames=np.linspace(0, np.deg2rad(target_angle_deg), 60), interval=50, repeat=False)
+plt.show()
+```
+
+</details>
+
+### Verschiebung & Skalierung
+
+![Animation einer Verschiebung und Skalierung eines Würfels.](translation_animation.gif){#fig-wuerfel-verschiebung}
+
+<details>
+
+<summary>Der von mir verwendete Code (In Python!)</summary>
+
+```{pyodide-python}
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib.animation as animation
+
+cube_points = np.array([
+    [0,1,1,0,0,1,1,0], 
+    [0,0,1,1,0,0,1,1], 
+    [0,0,0,0,1,1,1,1]  
+])
+
+fig = plt.figure(figsize=(8, 8))
+ax = fig.add_subplot(111, projection='3d')
+
+edges = [
+    [0,1], [1,2], [2,3], [3,0],
+    [4,5], [5,6], [6,7], [7,4],
+    [0,4], [1,5], [2,6], [3,7]  
+]
+
+translation_vector = np.array([1.5, 0.5, 0.5]) # Vektor um den verschoben wird
+scale_factor = 1.5 # Zielfaktor für die Skalierung
+num_frames = 60 # Anzahl der Frames für die Animation
+
+def update_transform(frame_idx):
+    """Aktualisiert die Position des Würfels für jeden Frame."""
+    ax.cla()
+    progress = frame_idx / (num_frames - 1)
+    current_translation = translation_vector * progress
+    current_scale = 1.0 + (scale_factor - 1.0) * progress
+
+    cube_center = np.array([0.5, 0.5, 0.5])
+    centered_points = cube_points - cube_center[:, np.newaxis]
+    scaled_points = centered_points * current_scale
+    transformed_points = scaled_points + cube_center[:, np.newaxis] + current_translation[:, np.newaxis]
+
+    for edge in edges:
+        p1, p2 = cube_points[:, edge[0]], cube_points[:, edge[1]]
+        ax.plot3D([p1[0], p2[0]], [p1[1], p2[1]], [p1[2], p2[2]], color='gray', linestyle='--', alpha=0.5)
+
+    for edge in edges:
+        p1, p2 = transformed_points[:, edge[0]], transformed_points[:, edge[1]]
+        ax.plot3D([p1[0], p2[0]], [p1[1], p2[1]], [p1[2], p2[2]], color='b', linewidth=2)
+
+    ax.set_title('Animation: 3D Verschiebung & Skalierung')
+    ax.set_xlabel('X-Achse'); ax.set_ylabel('Y-Achse'); ax.set_zlabel('Z-Achse')
+    ax.set_xlim([-1, 3]); ax.set_ylim([-1, 2]); ax.set_zlim([-1, 2])
+
+ani = animation.FuncAnimation(fig, update_transform, frames=num_frames, interval=50, repeat=False)
+plt.show()
+```
+
+</details>
+
+### Spiegelung
+
+![Animation einer Spiegelung eines Würfels an der XY-Ebene.](reflection_animation.gif){#fig-wuerfel-spiegelung}
+
+<details>
+<summary>Der von mir verwendete Code (In Python!)</summary>
+```{pyodide-python}
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib.animation as animation
+
+cube_points = np.array([
+    [0,1,1,0,0,1,1,0], 
+    [0,0,1,1,0,0,1,1], 
+    [0,0,0,0,1,1,1,1]  
+])
+
+fig = plt.figure(figsize=(8, 8))
+ax = fig.add_subplot(111, projection='3d')
+
+edges = [
+    [0,1], [1,2], [2,3], [3,0], 
+    [4,5], [5,6], [6,7], [7,4], 
+    [0,4], [1,5], [2,6], [3,7]  
+]
+
+reflection_plane = 'xy' # Spiegele an der XY-Ebene (Z-Koordinaten ändern das Vorzeichen)
+num_frames_reflection = 60
+
+reflected_cube_points = np.copy(cube_points)
+if reflection_plane == 'xy': reflected_cube_points[2, :] *= -1
+elif reflection_plane == 'yz': reflected_cube_points[0, :] *= -1
+elif reflection_plane == 'xz': reflected_cube_points[1, :] *= -1
+else: raise ValueError("Reflexionsebene muss 'xy', 'yz' oder 'xz' sein")
+
+def update_reflection(frame_idx):
+    ax.cla()
+    t = frame_idx / (num_frames_reflection - 1)
+    interpolated_points = cube_points * (1 - t) + reflected_cube_points * t
+
+    for edge in edges:
+        p1, p2 = cube_points[:, edge[0]], cube_points[:, edge[1]]
+        ax.plot3D([p1[0], p2[0]], [p1[1], p2[1]], [p1[2], p2[2]], color='gray', linestyle='--', alpha=0.5)
+
+    for edge in edges:
+        p1, p2 = interpolated_points[:, edge[0]], interpolated_points[:, edge[1]]
+        ax.plot3D([p1[0], p2[0]], [p1[1], p2[1]], [p1[2], p2[2]], color='g', linewidth=2)
+
+    ax.set_title(f'Animation: Spiegelung an der {reflection_plane.upper()}-Ebene')
+    ax.set_xlabel('X-Achse'); ax.set_ylabel('Y-Achse'); ax.set_zlabel('Z-Achse')
+    ax.set_xlim([-1, 2]); ax.set_ylim([-1, 2]); ax.set_zlim([-2, 2])
+
+ani = animation.FuncAnimation(fig, update_reflection, frames=num_frames_reflection, interval=50, repeat=False)
+plt.show()
+```
+</details>
+
+:::
+
+

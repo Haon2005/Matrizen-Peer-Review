@@ -1,0 +1,81 @@
+---
+title: "1.6. Vektoren als Datenrepräsentation"
+format: html
+filters:
+  - pyodide
+---
+
+## 1.6.1. Vom Pfeil zum Datenpunkt
+
+In den vorherigen Kapiteln haben wir Vektoren als geometrische Objekte (Pfeile) und als geordnete Listen von Zahlen kennengelernt. Wir haben gelernt, wie man sie addiert, skaliert und wie man deren Länge und den Winkel zwischen ihnen berechnet.
+
+Jetzt gehen wir einen entscheidenden Schritt weiter: Wir betrachten Vektoren als eine fundamentale Methode, um **Daten und Konzepte für einen Computer verständlich zu machen**.
+
+Stell dir vor, ein Vektor ist nicht nur ein Pfeil, sondern ein **"numerischer Fingerabdruck"** eines Objekts. Jede Komponente des Vektors beschreibt eine messbare Eigenschaft (ein "Feature") dieses Objekts.
+
+### 1.6.1.1. Beispiele für Darstellungen mithilfe von Vektoren
+
+*   **Ein Haus:** Könnte als Vektor `[Wohnfläche, Anzahl Zimmer, Alter in Jahren, Entfernung zum Zentrum]` dargestellt werden.
+    *   `haus_A = [120, 4, 15, 3.5]`
+    *   `haus_B = [85, 3, 50, 1.2]`
+*   **Ein Kunde im Online-Shop:** `[Alter, gekaufte Artikel, durchschnittlicher Warenkorbwert]`
+*   **Ein Wort in der Textanalyse:** In modernen Verfahren wie *Word2Vec* wird jedes Wort als ein Vektor mit hunderten von Dimensionen repräsentiert, der seine semantische Bedeutung erfasst.
+
+Diese Darstellung wird als **Feature-Vektor** bezeichnet.
+
+## 1.6.2. Warum ist das nützlich? Die Macht der Vektor-Arithmetik
+
+Sobald wir Objekte als Vektoren dargestellt haben, können wir die gesamte Mathematik, die wir gelernt haben, anwenden, um Beziehungen zwischen diesen Objekten zu analysieren:
+
+1.  **Ähnlichkeit messen (Kosinus-Ähnlichkeit):**
+    Der Winkel zwischen zwei Vektoren ist ein hervorragendes Maß für ihre Ähnlichkeit. Ein kleiner Winkel (Kosinus nahe 1) bedeutet, dass die Objekte in ihren Eigenschaften ähnlich ausgerichtet sind, unabhängig von ihrer absoluten Größe.
+    *   Zwei Dokumente können sehr unterschiedlich lang sein, aber wenn sie die gleichen Schlüsselwörter im gleichen Verhältnis enthalten, ist der Winkel zwischen ihren Vektor-Repräsentationen klein.
+    *   **In modernen Sprachmodellen (LLMs):** Die Bedeutung von Wörtern oder Sätzen (Tokens) wird als hochdimensionaler Vektor (Embedding) gespeichert. Die Kosinus-Ähnlichkeit zwischen diesen Vektoren hilft dem Modell, semantische Beziehungen zu verstehen. So haben die Vektoren für "König" und "Königin" eine hohe Ähnlichkeit, während die Vektoren für "König" und "Apfel" eine sehr geringe Ähnlichkeit aufweisen. Dieses Prinzip ist zentral für Aufgaben wie Text-Klassifikation, Übersetzung und das Generieren von kohärentem Text.
+
+2.  **Abstand berechnen (Euklidische Distanz):**
+    Die Länge des Differenzvektors $||\vec{a} - \vec{b}||$ gibt uns den direkten Abstand zwischen zwei Datenpunkten. Dies ist nützlich, um Cluster von ähnlichen Objekten zu finden.
+
+### 1.6.2.1. Beispiel: Ähnlichkeitsrechnung mithilfe von Vektoren
+
+Stellen wir uns vor, wir bewerten Früchte anhand von drei Eigenschaften: Süße, Säure und Knackigkeit (jeweils auf einer Skala von 1 bis 10).
+
+*   `apfel = [8, 3, 9]` (süß, wenig sauer, sehr knackig)
+*   `zitrone = [2, 9, 2]` (wenig süß, sehr sauer, nicht knackig)
+*   `orange = [7, 5, 4]` (ziemlich süß, mittel-sauer, wenig knackig)
+
+Intuitiv ist ein Apfel einer Orange ähnlicher als einer Zitrone. Können wir das mathematisch beweisen? Wir berechnen die Kosinus-Ähnlichkeit, die direkt auf der Winkelberechnung aus dem vorherigen Kapitel basiert.
+
+```{pyodide-python}
+import numpy as np
+
+apfel = np.array([8, 3, 9])
+zitrone = np.array([2, 9, 2])
+orange = np.array([7, 5, 4])
+
+def kosinus_aehnlichkeit(v1, v2):
+  """Berechnet die Kosinus-Ähnlichkeit zwischen zwei Vektoren."""
+  skalarprodukt = np.dot(v1, v2)
+  norm_v1 = np.linalg.norm(v1)
+  norm_v2 = np.linalg.norm(v2)
+  
+  # Division durch Null vermeiden
+  if norm_v1 > 0 and norm_v2 > 0:
+    return skalarprodukt / (norm_v1 * norm_v2)
+  else:
+    return 0.0
+
+# Ähnlichkeit berechnen (Wert zwischen -1 und 1, wobei 1 perfekt ähnlich ist)
+aehnlichkeit_apfel_orange = kosinus_aehnlichkeit(apfel, orange)
+aehnlichkeit_apfel_zitrone = kosinus_aehnlichkeit(apfel, zitrone)
+
+print(f"Ähnlichkeit Apfel <-> Orange: {aehnlichkeit_apfel_orange:.4f}")
+print(f"Ähnlichkeit Apfel <-> Zitrone: {aehnlichkeit_apfel_zitrone:.4f}")
+```
+
+Das Ergebnis bestätigt unsere Intuition: Der Ähnlichkeitswert für Apfel-Orange ist deutlich höher (näher an 1) als der für Apfel-Zitrone.
+
+## 1.6.3. Zusammenfassung und Ausblick
+
+Die Vektorrepräsentation ist das Fundament für einen Großteil des maschinellen Lernens, der Datenwissenschaft und der Computergrafik. Sie ermöglicht es uns, komplexe, reale Objekte in eine mathematische Form zu überführen, mit der Computer arbeiten können.
+
+Die Konzepte aus diesem Kapitel sind die Bausteine für komplexere Strukturen. Wenn wir mehrere Vektoren (z.B. die Daten von vielen Häusern oder allen Wörtern eines Textes) zusammenfassen, erhalten wir eine **Matrix**. Matrizen und die Operationen auf ihnen sind das Thema des nächsten [Kapitels](../Kapitel_2/matrizen_definition.qmd).

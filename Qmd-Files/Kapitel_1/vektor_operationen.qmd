@@ -1,0 +1,422 @@
+---
+format: html
+filters:
+  - pyodide
+---
+
+:::: {.content-visible when-profile="deutsch"}
+# 1.2. Vektor-Operationen
+
+Nachdem du im letzten Abschnitt gelernt hast, wie man Vektoren in Python erstellt, schauen wir uns nun an, was man mit ihnen alles anstellen kann. In diesem Kapitel lernst du die grundlegenden Vektor-Operationen kennen: Addition, Subtraktion und die Multiplikation mit Skalaren, sowie die Multiplikation von Vektoren untereinander und die Bedingung, die dafür erfüllt sein muss. 
+
+Dabei wird der entscheidende Unterschied zwischen normalen Python-Listen und den NumPy-Arrays dargestellt. Du wirst sehen, warum NumPy das Werkzeug der Wahl für die lineare Algebra in Python ist.
+
+## 1.2.1. Mathematische Grundlagen: Der Vektorraum
+
+<details>
+<summary> Definition eines Vektorraums (Wenn du dir der Axiome nicht mehr ganz sicher bist, Klicke hier!) </summary>
+
+Es sei $V$ eine Menge, $(K, +, \cdot)$ ein Körper, $\oplus:VxV \to V$ eine *innere zweistellige Verknüpfung*, genannt **Vektoraddition**, und $\odot: \mathbb{K} \times V \to V$ eine *externe zweistellige Verknüpfung*, genannt **Skalarmultiplikation**.  
+Dann nennt man $(V,\oplus,\odot)$ einen Vektorraum über dem Körper $\mathbb{K}$, oder kurz $\mathbb{K}$-Vektorraum, wenn $\forall \vec{u}, \vec{v}, \vec{w} \in V$ und $\forall a, b \in \mathbb{K}$ gilt:
+
+1.  **Vektoraddition (bildet eine abelsche Gruppe)**:
+    - Assoziativität: $$\forall \vec{u}, \vec{v}, \vec{w} \in V: (\vec{u} + \vec{v}) + \vec{w} = \vec{u} + (\vec{v} + \vec{w})$$
+    - Kommutativität: $$\forall \vec{u}, \vec{v} \in V: \vec{u} + \vec{v} = \vec{v} + \vec{u}$$
+    - Neutrales Element: $$\exists \vec{0} \in V, \forall \vec{v} \in V: \vec{v} + \vec{0} = \vec{v} = \vec{0} + \vec{v}$$
+    - Inverses Element: $$\forall \vec{v} \in V \exists (-\vec{v}) \in V: \vec{v} + (-\vec{v}) = \vec{0} = (-\vec{v})+\vec{v}$$
+
+2.  **Skalarmultiplikation**:
+    - Assoziativität: $$\forall a, b \in \mathbb{R}, \forall \vec{v} \in V: a(b\vec{v}) = (ab)\vec{v}$$
+    - Neutrales Element: $$\forall \vec{v} \in V: 1 \cdot \vec{v} = \vec{v}$$
+    - Distributivität (der Vektor-/Körperaddition):
+         $$\forall a \in \mathbb{R}, \forall \vec{u}, \vec{v} \in V: a(\vec{u} + \vec{v}) = a\vec{u} + a\vec{v}$$
+         $$\forall a, b \in \mathbb{R}, \forall \vec{v} \in V: (a+b)\vec{v} = a\vec{v} + b\vec{v}$$
+  
+Die NumPy-Arrays, die wir in diesem Tutorial verwenden, bilden zusammen mit der elementweisen Addition und Skalarmultiplikation einen solchen Vektorraum. Dies bildet einen der Hauptunterschiede, da in diesem Abschnitt zu sehen ist, dass Python-Listen diese Eigenschaft nicht besitzen.
+
+</details>
+ 
+***
+## 1.2.2. Vektoraddition und -subtraktion
+ 
+Mathematisch werden zwei Vektoren addiert oder subtrahiert, indem ihre entsprechenden Komponenten addiert oder subtrahiert werden. Wichtig ist, dass die Vektoren dieselbe Dimension haben müssen.
+
+$$ \vec{a} + \vec{b} = (a_1, a_2) + (b_1, b_2) = (a_1 + b_1, a_2 + b_2) $$
+
+Während der `+` Operator bei Python-Listen die Listen nur aneinander hängt (konkateniert), führt NumPy eine echte, elementweise Addition durch.
+
+```{pyodide-python}
+import numpy as np
+
+# Vektoren als Python-Listen
+a_liste = [10, 20, 30]
+b_liste = [1, 2, 3]
+
+print(f"Standardverhalten bei Listen: {a_liste + b_liste}")
+
+# Vektoren als NumPy-Arrays
+a_np = np.array(a_liste)
+b_np = np.array(b_liste)
+
+# Mit NumPy wird die korrekte elementweise Addition durchgeführt
+print(f"Elementweise Addition mit NumPy: {a_np + b_np}")
+
+# Das Gleiche gilt für die Subtraktion
+print(f"Subtraktion mit NumPy: {a_np - b_np}")
+```
+
+### 1.2.2.1 Aufgabe: Vektoraddition mit Listen
+
+**Aufgabe**:
+Vervollständige den folgenden Code, um die beiden Listen a_liste und b_liste elementweise zu addieren, ohne NumPy zu verwenden. Das erwartete Ergebnis ist $[11, 22, 33]$.
+
+```{pyodide-python}
+import numpy as np
+
+# Vektoren als Python-Listen
+a_liste = [10, 20, 30]
+b_liste = [1, 2, 3]
+
+# Dein Code hier:
+summe_liste = [] #?
+```
+
+::: {.callout-tip collapse="true" title="Tipps"}
+*   **Elementzugriff:** Du kannst auf ein Element einer Liste über seinen Index zugreifen. Die Syntax dafür ist `listen_name[index]`, z.B. gibt `a_liste[0]` den Wert `10` zurück.
+*   **Listenlänge:** Um die Anzahl der Elemente zu ermitteln und sicherzustellen, dass deine Schleife korrekt läuft, verwende die Funktion `len(listen_name)`. (Eine Vektoraddition sollte nur funktionieren, wenn beide Vektoren die gleiche Länge haben)
+*   Nun musst du noch eine Möglichkeit finden die einzelnen Elemente miteinander zu addieren, das heißt, du musst über die Elemente **iterieren**.
+*   **Iteration:** Eine `for`-Schleife in Kombination mit `range()` ist ideal, um über die Indizes zu iterieren: `for i in range(len(a_liste)):`.
+
+::: {.callout-caution collapse="true" title="Lösung"}
+Es gibt mehrere Wege, diese Aufgabe zu lösen. 
+Mit einer `for-Schleife` mit `range()`:
+
+```{pyodide-python}
+# Vektoren als Python-Listen
+a_liste = [10, 20, 30]
+b_liste = [1, 2, 3]
+
+# --- Lösung mit einer for-Schleife (direkte Umsetzung der Tipps) ---
+# 1. Eine leere Liste für das Ergebnis initialisieren
+summe_liste_loop = []
+# 2. Über die Indizes von 0 bis zur Länge der Liste iterieren
+for i in range(len(a_liste)):
+  # 3. Die Elemente am Index i addieren und an die Ergebnisliste anhängen
+  summe_liste_loop.append(a_liste[i] + b_liste[i])
+print(f"Ergebnis mit for-Schleife: {summe_liste_loop}")
+```
+
+::: {.callout-caution collapse="true" title="Elegante Lösung"}
+Mit einer List Comprehension:
+Die eleganteste Methode in Python ist eine **List Comprehension**. Sie führt die Operation in einer einzigen, kompakten Zeile aus.
+
+```{pyodide-python}
+# Vektoren als Python-Listen
+a_liste = [10, 20, 30]
+b_liste = [1, 2, 3]
+
+# Die List Comprehension iteriert über die Indizes (i) und erstellt eine neue Liste,
+# indem sie die Elemente von a_liste und b_liste am jeweiligen Index addiert.
+summe_liste = [a_liste[i] + b_liste[i] for i in range(len(a_liste))]
+
+print(f"Ergebnis der Addition: {summe_liste}")
+```
+
+Man sieht der Unterschied ist nicht dramatisch groß, aber es ist einmal ein Dreizeiliger Code und einmal ein Einzeiler. Das kann, wenn das häufiger verwendet werden soll schnell doch einen Unterschied machen.
+:::
+
+:::
+
+:::
+
+## 1.2.3. Skalarmultiplikation
+
+<details> 
+<summary> Verbindung zum Vektorraum </summary>
+Die Operationen, die wir mit NumPy-Arrays durchführen, erfüllen alle Axiome eines Vektorraums:
+
+*   **Vektoraddition (Abelsche Gruppe)**: Die `+`-Operation für NumPy-Arrays ist assoziativ und kommutativ. Es gibt einen Nullvektor  `np.zeros(...)` und für jeden Vektor `v` ein inverses Element (`-v`). Damit sind alle Bedingungen für eine abelsche Gruppe erfüllt.
+*   **Skalarmultiplikation**: Die `*`-Operation mit einem Skalar erfüllt ebenfalls die notwendigen Axiome:
+    - **Assoziativität**: `a * (b * v_np)` ist das Gleiche wie `(a * b) * v_np`.
+    - **Neutrales Element**: `1 * v_np` ergibt wieder `v_np`.
+    - **Distributivität**: Es gilt sowohl $a(\vec{u} + \vec{v}) = a\vec{u} + a\vec{v}$ als auch $(a+b)\vec{v} = a\vec{v} + b\vec{v}$.
+
+Zusammenfassend lässt sich sagen, dass NumPy-Arrays mit der elementweisen Addition und der Skalarmultiplikation die vollständige Struktur eines Vektorraums über den reellen Zahlen ($\mathbb{R}$) bilden. Dadurch lässt sich mit `numpy` mathematisch einfacher rechnen als mit Python-Listen.
+</details>
+
+Bei der Skalarmultiplikation wird ein Vektor mit einer einzelnen Zahl (einem Skalar) multipliziert. Dabei wird jede Komponente des Vektors mit dem Skalar multipliziert.
+
+$$
+k \cdot \vec{a} = k \cdot (a_1,a_2) = (k \cdot a_1 ,k \cdot a_2)
+$$
+
+Auch hier zeigt sich der Vorteil von NumPy. Der `*` Operator bei Listen wiederholt die Liste, während er bei NumPy-Arrays die korrekte mathematische Operation ausführt.
+
+```{pyodide-python}
+import numpy as np
+
+skalar = 3
+a_liste = [1, 2, 3]
+a_np = np.array(a_liste)
+
+# Mit Listen: Der *-Operator wiederholt die Liste
+print(f"Standardverhalten bei Listen: {a_liste * skalar}")
+
+# Mit NumPy: Der *-Operator führt die Skalarmultiplikation durch
+produkt_np = a_np * skalar
+print(f"Skalarmultiplikation mit NumPy: {produkt_np}")
+```
+
+## 1.2.4. Elementweise Multiplikation (Hadamard-Produkt)
+
+Hier werden die entsprechenden Komponenten zweier Vektoren miteinander multipliziert. Das Ergebnis ist wieder ein Vektor derselben Dimension.  
+_Das heißt, wie bei der Addition funktioniert dieses Produkt, nur wenn die Vektoren die gleiche Dimension haben._
+
+Während diese Operation für normale Python-Listen gar nicht erst definiert ist und einen Fehler auslöst, wird sie in NumPy intuitiv mit dem `*` Operator durchgeführt.
+
+```{pyodide-python}
+import numpy as np
+
+# Vektoren als Python-Listen
+a_liste = [2, 3, 4]
+b_liste = [5, 10, -1]
+
+# Der *-Operator ist für die Multiplikation von zwei Listen nicht definiert
+# und führt zu einem TypeError.
+try:
+    print(a_liste * b_liste)
+except TypeError as e:
+    print("Standardverhalten bei Listen: Löst einen Fehler aus")
+    print(f"-> {e}")
+
+# Vektoren als NumPy-Arrays
+a_np = np.array(a_liste)
+b_np = np.array(b_liste)
+
+# Mit NumPy funktioniert die elementweise Multiplikation wie erwartet
+produkt_np = a_np * b_np
+print(f"Elementweises Produkt mit NumPy: {produkt_np}")
+```
+
+<details>
+<summary> Die Vorteile von NumPy </summary>
+In diesem Abschnitt haben wir die folgenden Vorteile von `numpy` gegenüber Listen kennengelernt:
+
+*   **Intuitives, mathematisches Verhalten**: Die Standardoperatoren (`+`, `-`, `*`) führen die korrekten, elementweisen Vektoroperationen aus, anstatt Listen zu verketten, zu wiederholen oder Fehler zu erzeugen.
+
+*   **Kürzerer und lesbarerer Code**: Eine einzelne, klare Operation wie `a_np + b_np` ersetzt mehrzeilige `for`-Schleifen oder komplexere List Comprehensions, die bei der Verwendung von Standard-Listen notwendig wären.
+</details>
+
+Im nächsten Abschnitt lernst du eine weitere wichtige Operation kennen: das [Skalarprodukt](vektor_skalarprodukt.qmd).
+
+***
+
+::::
+
+:::: {.content-visible when-profile="english"}
+# 1.2. Vector Operations
+
+Now that you have learned how to create vectors in Python in the last section, let's take a look at what you can do with them. In this chapter, you will learn the basic vector operations: addition, subtraction, and multiplication with scalars, as well as the multiplication of vectors with each other and the condition that must be met for this. 
+
+This will illustrate the crucial difference between normal Python lists and NumPy arrays. You will see why NumPy is the tool of choice for linear algebra in Python.
+
+## 1.2.1. Mathematical Foundations: The Vector Space
+
+<details>
+<summary> Definition of a Vector Space (If you are no longer quite sure of the axioms, click here!) </summary>
+
+Let $V$ be a set, $(K, +, \cdot)$ a field, $\oplus: V \times V \to V$ an *internal binary operation*, called **vector addition**, and $\odot: \mathbb{K} \times V \to V$ an *external binary operation*, called **scalar multiplication**.  
+Then $(V,\oplus,\odot)$ is called a vector space over the field $\mathbb{K}$, or briefly a $\mathbb{K}$-vector space, if $\forall \vec{u}, \vec{v}, \vec{w} \in V$ and $\forall a, b \in \mathbb{K}$ applies:
+
+1.  **Vector addition (forms an abelian group)**:
+    - Associativity: $$\forall \vec{u}, \vec{v}, \vec{w} \in V: (\vec{u} + \vec{v}) + \vec{w} = \vec{u} + (\vec{v} + \vec{w})$$
+    - Commutativity: $$\forall \vec{u}, \vec{v} \in V: \vec{u} + \vec{v} = \vec{v} + \vec{u}$$
+    - Neutral element: $$\exists \vec{0} \in V, \forall \vec{v} \in V: \vec{v} + \vec{0} = \vec{v} = \vec{0} + \vec{v}$$
+    - Inverse element: $$\forall \vec{v} \in V \exists (-\vec{v}) \in V: \vec{v} + (-\vec{v}) = \vec{0} = (-\vec{v})+\vec{v}$$
+
+2.  **Scalar multiplication**:
+    - Associativity: $$\forall a, b \in \mathbb{R}, \forall \vec{v} \in V: a(b\vec{v}) = (ab)\vec{v}$$
+    - Neutral element: $$\forall \vec{v} \in V: 1 \cdot \vec{v} = \vec{v}$$
+    - Distributivity (of vector/field addition):
+         $$\forall a \in \mathbb{R}, \forall \vec{u}, \vec{v} \in V: a(\vec{u} + \vec{v}) = a\vec{u} + a\vec{v}$$
+         $$\forall a, b \in \mathbb{R}, \forall \vec{v} \in V: (a+b)\vec{v} = a\vec{v} + b\vec{v}$$
+  
+The NumPy arrays that we use in this tutorial form such a vector space, together with element-wise addition and scalar multiplication. This constitutes one of the main differences, as it can be seen in this section that Python lists do not possess this property.
+
+</details>
+ 
+***
+## 1.2.2. Vector Addition and Subtraction
+ 
+Mathematically, two vectors are added or subtracted by adding or subtracting their corresponding components. It is important that the vectors must have the same dimension.
+
+$$ \vec{a} + \vec{b} = (a_1, a_2) + (b_1, b_2) = (a_1 + b_1, a_2 + b_2) $$
+
+While the `+` operator simply appends (concatenates) lists in Python, NumPy performs a true, element-wise addition.
+
+```{pyodide-python}
+import numpy as np
+
+# Vectors as Python lists
+a_list = [10, 20, 30]
+b_list = [1, 2, 3]
+
+print(f"Standard behavior for lists: {a_list + b_list}")
+
+# Vectors as NumPy arrays
+a_np = np.array(a_list)
+b_np = np.array(b_list)
+
+# With NumPy, the correct element-wise addition is performed
+print(f"Element-wise addition with NumPy: {a_np + b_np}")
+
+# The same applies to subtraction
+print(f"Subtraction with NumPy: {a_np - b_np}")
+```
+
+### 1.2.2.1 Exercise: Vector Addition with Lists
+
+**Exercise**:
+Complete the following code to add the two lists `a_list` and `b_list` element by element without using NumPy. The expected result is `[11, 22, 33]`.
+
+```{pyodide-python}
+import numpy as np
+
+# Vectors as Python lists
+a_list = [10, 20, 30]
+b_list = [1, 2, 3]
+
+# Your code here:
+sum_list = [] #?
+```
+
+::: {.callout-tip collapse="true" title="Tips"}
+*   **Element access:** You can access an element of a list via its index. The syntax for this is `list_name[index]`, e.g., `a_list[0]` returns the value `10`.
+*   **List length:** To determine the number of elements and ensure your loop runs correctly, use the function `len(list_name)`. (A vector addition should only work if both vectors have the same length)
+*   Now you have to find a way to add the individual elements to each other, which means you have to **iterate** over the elements.
+*   **Iteration:** A `for` loop in combination with `range()` is ideal for iterating over the indices: `for i in range(len(a_list)):`.
+
+::: {.callout-caution collapse="true" title="Solution"}
+There are several ways to solve this task. 
+With a `for loop` using `range()`:
+
+```{pyodide-python}
+# Vectors as Python lists
+a_list = [10, 20, 30]
+b_list = [1, 2, 3]
+
+# --- Solution with a for loop (direct implementation of the tips) ---
+# 1. Initialize an empty list for the result
+sum_list_loop = []
+# 2. Iterate over the indices from 0 to the length of the list
+for i in range(len(a_list)):
+  # 3. Add the elements at index i and append them to the result list
+  sum_list_loop.append(a_list[i] + b_list[i])
+print(f"Result with for loop: {sum_list_loop}")
+```
+
+::: {.callout-caution collapse="true" title="Elegant Solution"}
+With a List Comprehension:
+The most elegant method in Python is a **List Comprehension**. It executes the operation in a single, compact line.
+
+```{pyodide-python}
+# Vectors as Python lists
+a_list = [10, 20, 30]
+b_list = [1, 2, 3]
+
+# The list comprehension iterates over the indices (i) and creates a new list,
+# by adding the elements of a_list and b_list at the respective index.
+sum_list = [a_list[i] + b_list[i] for i in range(len(a_list))]
+
+print(f"Result of the addition: {sum_list}")
+```
+
+As you can see, the difference is not dramatically large, but one is a three-line code and the other is a one-liner. If this is to be used more frequently, it can quickly make a difference.
+:::
+
+:::
+
+:::
+
+## 1.2.3. Scalar Multiplication
+
+<details> 
+<summary> Connection to the Vector Space </summary>
+The operations we perform with NumPy arrays fulfill all axioms of a vector space:
+
+*   **Vector addition (Abelian group)**: The `+` operation for NumPy arrays is associative and commutative. There is a zero vector `np.zeros(...)` and for every vector `v` an inverse element (`-v`). Thus, all conditions for an abelian group are met.
+*   **Scalar multiplication**: The `*` operation with a scalar also fulfills the necessary axioms:
+    - **Associativity**: `a * (b * v_np)` is the same as `(a * b) * v_np`.
+    - **Neutral element**: `1 * v_np` yields `v_np` again.
+    - **Distributivity**: Both $a(\vec{u} + \vec{v}) = a\vec{u} + a\vec{v}$ and $(a+b)\vec{v} = a\vec{v} + b\vec{v}$ apply.
+
+In summary, NumPy arrays with element-wise addition and scalar multiplication form the complete structure of a vector space over the real numbers ($\mathbb{R}$). This makes mathematical calculations easier with `numpy` than with Python lists.
+</details>
+
+In scalar multiplication, a vector is multiplied by a single number (a scalar). Each component of the vector is multiplied by the scalar.
+
+$$
+k \cdot \vec{a} = k \cdot (a_1,a_2) = (k \cdot a_1 ,k \cdot a_2)
+$$
+
+Here again, the advantage of NumPy becomes apparent. The `*` operator with lists repeats the list, while with NumPy arrays it performs the correct mathematical operation.
+
+```{pyodide-python}
+import numpy as np
+
+scalar = 3
+a_list = [1, 2, 3]
+a_np = np.array(a_list)
+
+# With lists: The * operator repeats the list
+print(f"Standard behavior for lists: {a_list * scalar}")
+
+# With NumPy: The * operator performs scalar multiplication
+product_np = a_np * scalar
+print(f"Scalar multiplication with NumPy: {product_np}")
+```
+
+## 1.2.4. Element-wise Multiplication (Hadamard Product)
+
+Here, the corresponding components of two vectors are multiplied together. The result is again a vector of the same dimension.  
+_This means, just like with addition, this product only works if the vectors have the same dimension._
+
+While this operation is not even defined for normal Python lists and triggers an error, it is intuitively performed in NumPy using the `*` operator.
+
+```{pyodide-python}
+import numpy as np
+
+# Vectors as Python lists
+a_list = [2, 3, 4]
+b_list = [5, 10, -1]
+
+# The * operator is not defined for the multiplication of two lists
+# and leads to a TypeError.
+try:
+    print(a_list * b_list)
+except TypeError as e:
+    print("Standard behavior for lists: Triggers an error")
+    print(f"-> {e}")
+
+# Vectors as NumPy arrays
+a_np = np.array(a_list)
+b_np = np.array(b_list)
+
+# With NumPy, element-wise multiplication works as expected
+product_np = a_np * b_np
+print(f"Element-wise product with NumPy: {product_np}")
+```
+
+<details>
+<summary> The Advantages of NumPy </summary>
+In this section, we have learned the following advantages of `numpy` over lists:
+
+*   **Intuitive, mathematical behavior**: The standard operators (`+`, `-`, `*`) perform the correct, element-wise vector operations instead of concatenating lists, repeating them, or generating errors.
+
+*   **Shorter and more readable code**: A single, clear operation like `a_np + b_np` replaces multi-line `for` loops or more complex list comprehensions that would be necessary when using standard lists.
+</details>
+
+In the next section, you will learn about another important operation: the Dot Product.
+
+***
+::::

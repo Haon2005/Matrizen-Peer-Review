@@ -1,0 +1,146 @@
+---
+title: "1.5. Winkel zwischen zwei Vektoren"
+format: html
+filters:
+  - pyodide
+---
+
+Mit dem Wissen über das [Skalarprodukt](vektor_skalarprodukt.qmd) und die [Länge eines Vektors](vektor_laenge.qmd) können wir nun eine weitere fundamentale Eigenschaft berechnen: den **Winkel zwischen zwei Vektoren**.
+
+Diese Berechnung ist in vielen Bereichen wie der Physik, der Computergrafik oder dem maschinellen Lernen von großer Bedeutung. Sie ermöglicht es uns, die "Richtung" eines Vektors im Verhältnis zu einem anderen zu quantifizieren und Konzepte wie Orthogonalität (rechter Winkel) zu definieren.
+
+## 1.5.1. Mathematische Grundlagen
+
+Die Formel zur Berechnung des Winkels $\theta$ zwischen zwei Vektoren $\vec{a}$ und $\vec{b}$ leitet sich direkt aus der geometrischen Definition des Skalarprodukts ab:
+
+$$ \vec{a} \cdot \vec{b} = ||\vec{a}|| \cdot ||\vec{b}|| \cdot \cos(\theta) $$
+
+Durch Umstellen dieser Formel erhalten wir den Kosinus des Winkels:
+
+$$ \cos(\theta) = \frac{\vec{a} \cdot \vec{b}}{||\vec{a}|| \cdot ||\vec{b}||} $$
+
+Um den eigentlichen Winkel $\theta$ zu erhalten, wenden wir die Umkehrfunktion des Kosinus, den Arkuskosinus (`arccos`), an:
+
+$$ \theta = \arccos\left(\frac{\vec{a} \cdot \vec{b}}{||\vec{a}|| \cdot ||\vec{b}||}\right) $$
+
+Wie du siehst, benötigen wir für die Berechnung genau die beiden Konzepte, die wir in den vorherigen Kapiteln behandelt haben: das Skalarprodukt im Zähler und die Längen (Normen) der beiden Vektoren im Nenner.
+
+## 1.5.2. Winkel in NumPy berechnen
+
+Mit NumPy ist diese Berechnung sehr geradlinig, da wir die Funktionen der vorherigen Kapitel einfach kombinieren können.
+
+```{pyodide-python}
+import numpy as np
+
+# Zwei Vektoren, die im 90-Grad-Winkel zueinander stehen
+a_np = np.array([1, 0])
+b_np = np.array([0, 1])
+
+# 1. Skalarprodukt berechnen
+skalarprodukt = np.dot(a_np, b_np)
+
+# 2. Längen der Vektoren berechnen
+laenge_a = np.linalg.norm(a_np)
+laenge_b = np.linalg.norm(b_np)
+
+# 3. Kosinus des Winkels berechnen
+# Wir fügen eine kleine Sicherheitsprüfung hinzu, um eine Division durch Null zu vermeiden,
+# falls einer der Vektoren ein Nullvektor ist.
+if laenge_a > 0 and laenge_b > 0:
+    # np.clip stellt sicher, dass der Wert für arccos im gültigen Bereich [-1, 1] bleibt,
+    # um Rundungsfehler zu vermeiden, die zu einem Wert wie 1.0000000000000002 führen können.
+    cos_theta = np.clip(skalarprodukt / (laenge_a * laenge_b), -1.0, 1.0)
+else:
+    cos_theta = 0 # Winkel ist undefiniert, wir setzen ihn auf 0
+
+# 4. Winkel in Bogenmaß (Radian) mit arccos berechnen
+winkel_rad = np.arccos(cos_theta)
+
+# 5. Winkel in Grad umrechnen
+winkel_grad = np.degrees(winkel_rad)
+
+print(f"Das Skalarprodukt ist: {skalarprodukt}")
+print(f"Der Winkel in Bogenmaß (Radian) ist: {winkel_rad}")
+print(f"Der Winkel in Grad ist: {winkel_grad}°")
+```
+
+Wie erwartet, ist das Skalarprodukt der beiden orthogonalen (senkrecht aufeinander stehenden) Vektoren `0`, und der Winkel beträgt `90` Grad.
+
+### 1.5.2.1 Aufgabe: Winkel mit Listen berechnen
+
+**Aufgabe**:
+Berechne den Winkel zwischen den Vektoren `a_liste` und `b_liste` in Grad, **ohne NumPy** zu verwenden. Du kannst die Funktionen aus dem `math`-Modul (`sqrt`, `acos`, `degrees`) verwenden. Das erwartete Ergebnis ist ca. `45.0` Grad.
+
+```{pyodide-python}
+import math
+
+a_liste = [1, 0]
+b_liste = [1, 1]
+
+# Dein Code hier:
+# 1. Berechne das Skalarprodukt (wie in Kapitel 1.3)
+skalarprodukt = 0 #?
+
+# 2. Berechne die Länge von a_liste (wie in Kapitel 1.4)
+laenge_a = 0 #?
+
+# 3. Berechne die Länge von b_liste (wie in Kapitel 1.4)
+laenge_b = 0 #?
+
+# 4. Berechne den Winkel in Grad
+winkel_grad = 0 #?
+
+print(f"Der Winkel in Grad ist: {winkel_grad}")
+```
+
+::: {.callout-tip collapse="true" title="Tipps"}
+*   Kombiniere die Logik aus den Aufgaben der beiden vorherigen Kapitel.
+*   Berechne zuerst das Skalarprodukt der beiden Listen.
+*   Berechne danach die Länge (Norm) von jeder Liste einzeln.
+*   Stelle sicher, dass du nicht durch Null teilst, falls eine der Längen `0` ist.
+*   Setze die berechneten Werte in die Formel `acos(skalarprodukt / (laenge_a * laenge_b))` ein.
+*   Wandle das Ergebnis von Bogenmaß (Radian) in Grad mit `math.degrees()` um.
+*   Es ist eine gute Praxis, den Wert für `math.acos()` auf den Bereich `[-1.0, 1.0]` zu beschränken, um Rundungsfehler abzufangen, z.B. mit `max(-1.0, min(1.0, wert))`.
+
+::: {.callout-caution collapse="true" title="Lösung"}
+Hier ist eine Lösung, die die eleganten Methoden der vorherigen Kapitel kombiniert:
+
+```{pyodide-python}
+import math
+
+a_liste = [1, 0]
+b_liste = [1, 1]
+
+# 1. Skalarprodukt mit zip() und sum()
+skalarprodukt = sum(x * y for x, y in zip(a_liste, b_liste))
+
+# 2. Längen mit sum() und einem Generator-Ausdruck
+laenge_a = math.sqrt(sum(x**2 for x in a_liste))
+laenge_b = math.sqrt(sum(x**2 for x in b_liste))
+
+# 3. Winkel berechnen
+if laenge_a > 0 and laenge_b > 0:
+    # Wert für acos auf den Bereich [-1, 1] clippen
+    cos_theta = max(-1.0, min(1.0, skalarprodukt / (laenge_a * laenge_b)))
+    winkel_rad = math.acos(cos_theta)
+    winkel_grad = math.degrees(winkel_rad)
+else:
+    winkel_grad = 0.0
+
+print(f"Der Winkel in Grad ist: {round(winkel_grad, 2)}°")
+# Hinweis: Das ungerundete Ergebnis ist ca. 45.00000000000001.
+# Dies ist ein klassisches Beispiel für einen kleinen Rundungsfehler, der bei
+# Fließkomma-Berechnungen entsteht. Für die Ausgabe wird das Ergebnis daher oft gerundet.
+```
+Dieser Code ${round(winkel_grad, 2)}$ rundet das Ergebnis auf zwei Nachkommastellen, das liegt daran, dass sonst hier ein typischer Rundungsfehler auftritt.   
+Wenn nur ${winkel_grad}$ berechnet wird, kommt $45.00000000000001$ heraus.  
+ _das passiert oft bei Fließkomma-Berechnungen (und wird unter anderem in dem Gebiet der Numerik untersucht!)_
+
+:::
+
+:::
+***
+
+Das Berechnen des Winkels ist ein sehr hilfreiches Werkzeug. Es erlaubt uns, die Ähnlichkeit zwischen Vektoren zu messen (ein kleiner Winkel bedeutet eine ähnliche Richtung), dies ist eine Kernidee in vielen Suchalgorithmen und Empfehlungssystemen (zum Beispiel Kosinus-Ähnlichkeit).
+
+Im nächsten Abschnitt fassen wir die bisherigen Konzepte zusammen und schauen uns an, wie Vektoren als grundlegende Datenrepräsentation dienen.

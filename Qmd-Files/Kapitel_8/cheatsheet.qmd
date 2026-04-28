@@ -1,0 +1,232 @@
+---
+title: "8. Überblick die Inhalte"
+format: html
+filters:
+    - quizdown
+---
+
+Herzlichen Glückwunsch, du hast das Tutorial erfolgreich abgeschlossen!
+
+# 8.1 Cheat Sheet
+
+Hier findest du das Cheat Sheet mit allen wichtigen Python-Funktionen als PDF zum Herunterladen und als Vorschau.
+
+*   **[Cheat-Sheet.pdf herunterladen](cheatsheet.pdf)**
+
+<br>
+
+<embed src="cheatsheet.pdf" type="application/pdf" width="100%" height="800px" />
+
+# 8.2 Abschluss-Quiz
+
+Zum Abschluss gibt es noch ein Quiz über alle Inhalte des Quizes (es hat 25 Fragen).
+
+```quizdown
+# Python-Grundlagen: Was ist der entscheidende Unterschied zwischen `[1, 2] + [3, 4]` (Liste) und `np.array([1, 2]) + np.array([3, 4])`?
+1. [ ] Es gibt keinen Unterschied.
+1. [x] Listen werden aneinandergehängt (konkateniert), Arrays werden mathematisch addiert.
+1. [ ] Arrays können nur Ganzzahlen enthalten.
+1. [ ] Listen sind schneller als Arrays.
+
+> Listen verhalten sich wie Textstrings ("a"+"b"="ab"), NumPy-Arrays verhalten sich wie mathematische Vektoren.
+
+# Vektor-Geometrie: Was bedeutet es geometrisch, wenn das Skalarprodukt (Dot Product) zweier Vektoren **0** ist?
+1. [ ] Die Vektoren sind parallel.
+1. [ ] Die Vektoren sind identisch.
+1. [x] Die Vektoren stehen senkrecht (orthogonal) aufeinander.
+1. [ ] Einer der Vektoren muss der Nullvektor sein.
+
+> Erinnere dich an die Formel mit dem Kosinus: $\cos(90°) = 0$.
+
+# Code-Verständnis: Was gibt dieser Code aus?
+~~~python
+import numpy as np
+A = np.array([[1, 2], [3, 4]])
+print(A.shape)
+~~~
+1. [ ] `4`
+1. [ ] `(4,)`
+1. [x] `(2, 2)`
+1. [ ] `(2, 4)`
+
+> `.shape` gibt immer erst die Zeilen, dann die Spalten an. Hier haben wir 2 Zeilen und 2 Spalten.
+
+# Matrix-Operationen: Welche Operation führt in Python die echte Matrix-Multiplikation ("Zeile mal Spalte") aus?
+1. [ ] `A * B`
+1. [ ] `A . B`
+1. [x] `A @ B`
+1. [ ] `A x B`
+
+> `*` macht nur elementweise Multiplikation. Das `@`-Zeichen (At-Zeichen) ist der Operator für lineare Algebra.
+
+# Code-Puzzle: Bringe die Zeilen in die richtige Reihenfolge, um ein LGS $Ax = b$ zu lösen!
+1. `A = np.array([[2, 1], [1, 3]])`
+2. `b = np.array([5, 10])`
+3. `x = np.linalg.solve(A, b)`
+4. `print(x)`
+
+> Erst müssen die Daten (Matrix und Ergebnisvektor) da sein, bevor der Löser (`solve`) arbeiten kann.
+
+# Theorie: Wann ist eine Matrix **nicht** invertierbar (singulär)?
+- [x] Wenn ihre Determinante 0 ist.
+- [ ] Wenn sie negative Zahlen enthält.
+- [x] Wenn ihre Zeilen linear abhängig sind (eine Zeile ist ein Vielfaches der anderen).
+- [ ] Wenn sie sehr groß ist.
+
+> Singulär bedeutet, dass Information verloren gegangen ist ("Plattgedrückt"). Das passiert, wenn die Determinante Null ist.
+
+# Slicing: Du hast eine Matrix `M`. Wie greifst du auf die gesamte **letzte Spalte** zu?
+1. [ ] `M[last, :]`
+1. [ ] `M[:, 0]`
+1. [x] `M[:, -1]`
+1. [ ] `M[-1, :]`
+
+> Der Doppelpunkt `:` vorne heißt "alle Zeilen". Die `-1` hinten heißt "letztes Element der Achse".
+
+# Eigenwerte (Konzept): Ein Vektor $\vec{v}$ ist ein Eigenvektor einer Matrix $A$, wenn gilt...
+1. [ ] $A \cdot \vec{v} = \vec{0}$
+1. [ ] $A \cdot \vec{v} = \vec{v} + \lambda$
+1. [x] $A \cdot \vec{v} = \lambda \cdot \vec{v}$
+1. [ ] $A \cdot \vec{v} = A$
+
+> Der Vektor ändert seine Richtung nicht, er wird nur mit einem Faktor $\lambda$ skaliert.
+
+# Transformationen: Was bewirkt eine Determinante von `0.5` geometrisch (bei einer 2x2 Matrix)?
+1. [ ] Die Transformation dreht alles um 50 Grad.
+1. [x] Die Transformation halbiert den Flächeninhalt von Figuren.
+1. [ ] Die Transformation verdoppelt alle Längen.
+1. [ ] Nichts, die Determinante hat keine geometrische Bedeutung.
+
+> Die Determinante ist der Flächen-Verzerrungs-Faktor.
+
+# Code-Verständnis: Was passiert hier?
+~~~python
+vals, vecs = np.linalg.eig(A)
+v1 = vecs[:, 0]
+~~~
+1. [ ] Wir holen den ersten Eigenwert.
+1. [ ] Wir holen die erste Zeile der Eigenvektoren.
+1. [x] Wir holen den ersten Eigenvektor (Spaltenzugriff!).
+1. [ ] Das gibt einen Fehler.
+
+> Achtung Falle! NumPy liefert Eigenvektoren spaltenweise zurück. Deshalb `[:, 0]`.
+
+# Welche Matrix ist die "Einheitsmatrix" (Neutrales Element)?
+1. [ ] `np.zeros(3)`
+1. [ ] `np.ones((3,3))`
+1. [x] `np.eye(3)`
+1. [ ] `np.unit(3)`
+
+> Sie hat Einsen auf der Diagonalen und sonst Nullen. `eye` klingt wie "I" (Identity).
+
+# Broadcasting: Was ist das Ergebnis von `np.array([10, 20]) + 1`?
+1. [ ] Error
+1. [ ] `[10, 20, 1]`
+1. [x] `[11, 21]`
+1. [ ] `[11, 20]`
+
+> Die Zahl 1 wird auf *jedes* Element des Arrays addiert.
+
+# PCA (Anwendung): Was ist das Ziel der Hauptkomponentenanalyse?
+- [ ] Daten zu verschlüsseln.
+- [x] Die Dimensionen von Daten zu reduzieren, ohne viel Information zu verlieren.
+- [ ] Fehler in Datenbanken zu finden.
+- [x] Die Richtungen der größten Varianz (Streuung) in den Daten zu finden.
+
+> PCA sucht die Eigenvektoren der Kovarianzmatrix, um die "Hauptachsen" der Datenwolke zu bestimmen.
+
+# Code-Puzzle: Berechne die Länge (Norm) eines Vektors manuell.
+1. `v = np.array([3, 4])`
+2. `sq = v**2` (Quadrieren)
+3. `s = np.sum(sq)` (Summieren)
+4. `norm = np.sqrt(s)` (Wurzel ziehen)
+
+> Das ist der Satz des Pythagoras in Code-Form.
+
+# Was passiert, wenn du eine Matrix transponierst (`.T`)?
+1. [ ] Sie wird invertiert.
+1. [x] Zeilen werden zu Spalten und Spalten zu Zeilen.
+1. [ ] Alle Vorzeichen drehen sich um.
+1. [ ] Die Matrix wird um 90 Grad gedreht.
+
+> Transponieren ist eine Spiegelung an der Hauptdiagonalen.
+
+# Eigenwerte: Was bedeutet ein Eigenwert von $\lambda = 1$?
+1. [ ] Der Vektor wird auf 1 gesetzt.
+1. [ ] Der Vektor verschwindet.
+1. [x] Die Länge des Vektors bleibt unverändert (Fixpunkt/Fixrichtung).
+1. [ ] Der Vektor wird umgedreht.
+
+> Multiplikation mit 1 ändert nichts. Der Vektor ist also komplett stabil (z.B. Drehachse).
+
+# Dimensions-Check: Geht das? `(3x2) @ (2x4)`
+1. [x] Ja, Ergebnis ist `(3, 4)`.
+1. [ ] Nein, Error.
+1. [ ] Ja, Ergebnis ist `(2, 2)`.
+
+> Innere Dimensionen (2 und 2) passen. Äußere Dimensionen (3 und 4) bleiben übrig.
+
+# LGS: Wie viele Lösungen hat ein Gleichungssystem mit invertierbarer Matrix $A$?
+1. [ ] Gar keine.
+1. [ ] Unendlich viele.
+1. [x] Genau eine eindeutige Lösung.
+1. [ ] Zwei.
+
+> Wenn die Matrix Transformation umkehrbar ist, gibt es genau einen Punkt $x$, der auf das Ziel $b$ abgebildet wird.
+
+# Code-Verständnis: Was macht `np.arange(0, 10, 2)`?
+1. [ ] Erzeugt ein Array mit 10 Zweien.
+1. [x] Erzeugt `[0, 2, 4, 6, 8]`.
+1. [ ] Erzeugt `[0, 10, 2]`.
+1. [ ] Erzeugt `[2, 4, 6, 8, 10]`.
+
+> Start bei 0, Ende vor 10, Schrittweite 2.
+
+# Geometrie: Welche Matrix bewirkt eine reine Skalierung (Streckung/Stauchung) entlang der Achsen?
+1. [ ] Eine Matrix voller Einsen.
+1. [x] Eine Diagonalmatrix (Werte nur auf der Diagonalen).
+1. [ ] Eine Rotationsmatrix.
+1. [ ] Eine Matrix mit Determinante 0.
+
+> Diagonalmatrizen skalieren jede Achse einzeln, ohne zu mischen (keine Scherung/Drehung).
+
+# Code-Puzzle: Erstelle eine Zufallsmatrix und berechne ihren Rang.
+1. `import numpy as np`
+2. `M = np.random.rand(5, 5)`
+3. `r = np.linalg.matrix_rank(M)`
+4. `print(r)`
+
+> `matrix_rank` ist die Funktion, um die Anzahl der unabhängigen Dimensionen zu prüfen.
+
+# Was bedeutet "linear unabhängig"?
+1. [ ] Die Vektoren stehen senkrecht aufeinander.
+1. [x] Kein Vektor lässt sich als Kombination der anderen darstellen (keine Redundanz).
+1. [ ] Die Vektoren sind alle gleich lang.
+1. [ ] Die Vektoren haben keine Verbindung zum Ursprung.
+
+> Unabhängigkeit heißt: Jeder Vektor bringt eine "neue" Richtung ins Spiel, die man nicht durch die anderen erreichen kann.
+
+# Eigenvektoren & Komplexität: Was gibt NumPy zurück, wenn eine Matrix eine Drehung (ohne stabile Achse) beschreibt?
+1. [ ] Einen Fehler.
+1. [ ] `NaN` (Not a Number).
+1. [x] Komplexe Zahlen (z.B. `1+0.j`).
+1. [ ] Nullen.
+
+> Wenn es im reellen Raum keine Lösung gibt (nichts bleibt stabil bei Drehung), weicht die Mathematik auf komplexe Zahlen aus.
+
+# Code-Verständnis: `A = np.array([[1, 2], [3, 4]])`. Was ist `A[1, 0]`?
+1. [ ] 1
+1. [ ] 2
+1. [x] 3
+1. [ ] 4
+
+> Zeile Index 1 (unten), Spalte Index 0 (links). Also die 3.
+
+# Abschlussfrage: Wofür ist Lineare Algebra in Data Science NICHT wichtig?
+1. [ ] Berechnung von neuronalen Netzen.
+1. [ ] Bildverarbeitung.
+1. [ ] Empfehlungssysteme (Recommender Systems).
+1. [x] Um Kaffee zu kochen (noch nicht).
+
+> Fast alles in modernem ML basiert auf Matrix-Operationen (Vektorisierung)!
+```
