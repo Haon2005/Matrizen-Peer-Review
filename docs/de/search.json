@@ -565,9 +565,9 @@
   {
     "objectID": "Qmd-Files/Kapitel_1/vektor_operationen.html",
     "href": "Qmd-Files/Kapitel_1/vektor_operationen.html",
-    "title": "1.2. Vektor-Operationen",
+    "title": "",
     "section": "",
-    "text": "Nachdem du im letzten Abschnitt gelernt hast, wie man Vektoren in Python erstellt, schauen wir uns nun an, was man mit ihnen alles anstellen kann. In diesem Kapitel lernst du die grundlegenden Vektor-Operationen kennen: Addition, Subtraktion und die Multiplikation mit Skalaren, sowie die Multiplikation von Vektoren untereinander und die Bedingung, die dafür erfüllt sein muss.\nDabei wird der entscheidende Unterschied zwischen normalen Python-Listen und den NumPy-Arrays dargestellt. Du wirst sehen, warum NumPy das Werkzeug der Wahl für die lineare Algebra in Python ist.",
+    "text": "Code",
     "crumbs": [
       "1. Vektoren - Die Bausteine",
       "1.2. Vektor-Operationen"
@@ -576,7 +576,7 @@
   {
     "objectID": "Qmd-Files/Kapitel_1/vektor_operationen.html#mathematische-grundlagen-der-vektorraum",
     "href": "Qmd-Files/Kapitel_1/vektor_operationen.html#mathematische-grundlagen-der-vektorraum",
-    "title": "1.2. Vektor-Operationen",
+    "title": "",
     "section": "1.2.1. Mathematische Grundlagen: Der Vektorraum",
     "text": "1.2.1. Mathematische Grundlagen: Der Vektorraum\n\n\nDefinition eines Vektorraums (Wenn du dir der Axiome nicht mehr ganz sicher bist, Klicke hier!)\n\nEs sei \\(V\\) eine Menge, \\((K, +, \\cdot)\\) ein Körper, \\(\\oplus:VxV \\to V\\) eine innere zweistellige Verknüpfung, genannt Vektoraddition, und \\(\\odot: \\mathbb{K} \\times V \\to V\\) eine externe zweistellige Verknüpfung, genannt Skalarmultiplikation.\nDann nennt man \\((V,\\oplus,\\odot)\\) einen Vektorraum über dem Körper \\(\\mathbb{K}\\), oder kurz \\(\\mathbb{K}\\)-Vektorraum, wenn \\(\\forall \\vec{u}, \\vec{v}, \\vec{w} \\in V\\) und \\(\\forall a, b \\in \\mathbb{K}\\) gilt:\n\nVektoraddition (bildet eine abelsche Gruppe):\n\nAssoziativität: \\[\\forall \\vec{u}, \\vec{v}, \\vec{w} \\in V: (\\vec{u} + \\vec{v}) + \\vec{w} = \\vec{u} + (\\vec{v} + \\vec{w})\\]\nKommutativität: \\[\\forall \\vec{u}, \\vec{v} \\in V: \\vec{u} + \\vec{v} = \\vec{v} + \\vec{u}\\]\nNeutrales Element: \\[\\exists \\vec{0} \\in V, \\forall \\vec{v} \\in V: \\vec{v} + \\vec{0} = \\vec{v} = \\vec{0} + \\vec{v}\\]\nInverses Element: \\[\\forall \\vec{v} \\in V \\exists (-\\vec{v}) \\in V: \\vec{v} + (-\\vec{v}) = \\vec{0} = (-\\vec{v})+\\vec{v}\\]\n\nSkalarmultiplikation:\n\nAssoziativität: \\[\\forall a, b \\in \\mathbb{R}, \\forall \\vec{v} \\in V: a(b\\vec{v}) = (ab)\\vec{v}\\]\nNeutrales Element: \\[\\forall \\vec{v} \\in V: 1 \\cdot \\vec{v} = \\vec{v}\\]\nDistributivität (der Vektor-/Körperaddition): \\[\\forall a \\in \\mathbb{R}, \\forall \\vec{u}, \\vec{v} \\in V: a(\\vec{u} + \\vec{v}) = a\\vec{u} + a\\vec{v}\\] \\[\\forall a, b \\in \\mathbb{R}, \\forall \\vec{v} \\in V: (a+b)\\vec{v} = a\\vec{v} + b\\vec{v}\\]\n\n\nDie NumPy-Arrays, die wir in diesem Tutorial verwenden, bilden zusammen mit der elementweisen Addition und Skalarmultiplikation einen solchen Vektorraum. Dies bildet einen der Hauptunterschiede, da in diesem Abschnitt zu sehen ist, dass Python-Listen diese Eigenschaft nicht besitzen.",
     "crumbs": [
@@ -587,7 +587,7 @@
   {
     "objectID": "Qmd-Files/Kapitel_1/vektor_operationen.html#vektoraddition-und--subtraktion",
     "href": "Qmd-Files/Kapitel_1/vektor_operationen.html#vektoraddition-und--subtraktion",
-    "title": "1.2. Vektor-Operationen",
+    "title": "",
     "section": "1.2.2. Vektoraddition und -subtraktion",
     "text": "1.2.2. Vektoraddition und -subtraktion\nMathematisch werden zwei Vektoren addiert oder subtrahiert, indem ihre entsprechenden Komponenten addiert oder subtrahiert werden. Wichtig ist, dass die Vektoren dieselbe Dimension haben müssen.\n\\[ \\vec{a} + \\vec{b} = (a_1, a_2) + (b_1, b_2) = (a_1 + b_1, a_2 + b_2) \\]\nWährend der + Operator bei Python-Listen die Listen nur aneinander hängt (konkateniert), führt NumPy eine echte, elementweise Addition durch.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n1.2.2.1 Aufgabe: Vektoraddition mit Listen\nAufgabe: Vervollständige den folgenden Code, um die beiden Listen a_liste und b_liste elementweise zu addieren, ohne NumPy zu verwenden. Das erwartete Ergebnis ist \\([11, 22, 33]\\).\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\nTippTipps\n\n\n\n\n\n\nElementzugriff: Du kannst auf ein Element einer Liste über seinen Index zugreifen. Die Syntax dafür ist listen_name[index], z.B. gibt a_liste[0] den Wert 10 zurück.\nListenlänge: Um die Anzahl der Elemente zu ermitteln und sicherzustellen, dass deine Schleife korrekt läuft, verwende die Funktion len(listen_name). (Eine Vektoraddition sollte nur funktionieren, wenn beide Vektoren die gleiche Länge haben)\nNun musst du noch eine Möglichkeit finden die einzelnen Elemente miteinander zu addieren, das heißt, du musst über die Elemente iterieren.\nIteration: Eine for-Schleife in Kombination mit range() ist ideal, um über die Indizes zu iterieren: for i in range(len(a_liste)):.\n\n\n\n\n\n\n\nVorsichtLösung\n\n\n\n\n\nEs gibt mehrere Wege, diese Aufgabe zu lösen. Mit einer for-Schleife mit range():\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\nVorsichtElegante Lösung\n\n\n\n\n\nMit einer List Comprehension: Die eleganteste Methode in Python ist eine List Comprehension. Sie führt die Operation in einer einzigen, kompakten Zeile aus.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nMan sieht der Unterschied ist nicht dramatisch groß, aber es ist einmal ein Dreizeiliger Code und einmal ein Einzeiler. Das kann, wenn das häufiger verwendet werden soll schnell doch einen Unterschied machen.",
     "crumbs": [
@@ -598,7 +598,7 @@
   {
     "objectID": "Qmd-Files/Kapitel_1/vektor_operationen.html#skalarmultiplikation",
     "href": "Qmd-Files/Kapitel_1/vektor_operationen.html#skalarmultiplikation",
-    "title": "1.2. Vektor-Operationen",
+    "title": "",
     "section": "1.2.3. Skalarmultiplikation",
     "text": "1.2.3. Skalarmultiplikation\n\n\nVerbindung zum Vektorraum\n\nDie Operationen, die wir mit NumPy-Arrays durchführen, erfüllen alle Axiome eines Vektorraums:\n\nVektoraddition (Abelsche Gruppe): Die +-Operation für NumPy-Arrays ist assoziativ und kommutativ. Es gibt einen Nullvektor np.zeros(...) und für jeden Vektor v ein inverses Element (-v). Damit sind alle Bedingungen für eine abelsche Gruppe erfüllt.\nSkalarmultiplikation: Die *-Operation mit einem Skalar erfüllt ebenfalls die notwendigen Axiome:\n\nAssoziativität: a * (b * v_np) ist das Gleiche wie (a * b) * v_np.\nNeutrales Element: 1 * v_np ergibt wieder v_np.\nDistributivität: Es gilt sowohl \\(a(\\vec{u} + \\vec{v}) = a\\vec{u} + a\\vec{v}\\) als auch \\((a+b)\\vec{v} = a\\vec{v} + b\\vec{v}\\).\n\n\nZusammenfassend lässt sich sagen, dass NumPy-Arrays mit der elementweisen Addition und der Skalarmultiplikation die vollständige Struktur eines Vektorraums über den reellen Zahlen (\\(\\mathbb{R}\\)) bilden. Dadurch lässt sich mit numpy mathematisch einfacher rechnen als mit Python-Listen.\n\nBei der Skalarmultiplikation wird ein Vektor mit einer einzelnen Zahl (einem Skalar) multipliziert. Dabei wird jede Komponente des Vektors mit dem Skalar multipliziert.\n\\[\nk \\cdot \\vec{a} = k \\cdot (a_1,a_2) = (k \\cdot a_1 ,k \\cdot a_2)\n\\]\nAuch hier zeigt sich der Vorteil von NumPy. Der * Operator bei Listen wiederholt die Liste, während er bei NumPy-Arrays die korrekte mathematische Operation ausführt.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
     "crumbs": [
@@ -609,7 +609,7 @@
   {
     "objectID": "Qmd-Files/Kapitel_1/vektor_operationen.html#elementweise-multiplikation-hadamard-produkt",
     "href": "Qmd-Files/Kapitel_1/vektor_operationen.html#elementweise-multiplikation-hadamard-produkt",
-    "title": "1.2. Vektor-Operationen",
+    "title": "",
     "section": "1.2.4. Elementweise Multiplikation (Hadamard-Produkt)",
     "text": "1.2.4. Elementweise Multiplikation (Hadamard-Produkt)\nHier werden die entsprechenden Komponenten zweier Vektoren miteinander multipliziert. Das Ergebnis ist wieder ein Vektor derselben Dimension.\nDas heißt, wie bei der Addition funktioniert dieses Produkt, nur wenn die Vektoren die gleiche Dimension haben.\nWährend diese Operation für normale Python-Listen gar nicht erst definiert ist und einen Fehler auslöst, wird sie in NumPy intuitiv mit dem * Operator durchgeführt.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\nDie Vorteile von NumPy\n\nIn diesem Abschnitt haben wir die folgenden Vorteile von numpy gegenüber Listen kennengelernt:\n\nIntuitives, mathematisches Verhalten: Die Standardoperatoren (+, -, *) führen die korrekten, elementweisen Vektoroperationen aus, anstatt Listen zu verketten, zu wiederholen oder Fehler zu erzeugen.\nKürzerer und lesbarerer Code: Eine einzelne, klare Operation wie a_np + b_np ersetzt mehrzeilige for-Schleifen oder komplexere List Comprehensions, die bei der Verwendung von Standard-Listen notwendig wären.\n\n\nIm nächsten Abschnitt lernst du eine weitere wichtige Operation kennen: das Skalarprodukt.",
     "crumbs": [

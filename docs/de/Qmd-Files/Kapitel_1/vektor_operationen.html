@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 
-<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+<html lang="de" xml:lang="de" xmlns="http://www.w3.org/1999/xhtml"><head>
 <meta charset="utf-8"/>
 <meta content="quarto-1.8.25" name="generator"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
-<title>1.2. Vektor-Operationen – Matrices with Python</title>
+<title>vektor_operationen – Matrizen mit Python</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -89,17 +89,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-no-results-text": "Keine Treffer",
+    "search-matching-documents-text": "Treffer",
+    "search-copy-link-title": "Link in die Suche kopieren",
+    "search-hide-matches-text": "Zusätzliche Treffer verbergen",
+    "search-more-match-text": "weitere Treffer in diesem Dokument",
+    "search-more-matches-text": "weitere Treffer in diesem Dokument",
+    "search-clear-button-title": "Zurücksetzen",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "Abbrechen",
+    "search-submit-button-title": "Abschicken",
+    "search-label": "Suchen"
   }
 }</script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet"/>
@@ -330,7 +330,7 @@ globalThis.qpyodideCustomizedPyodideOptions = {
 }
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import numpy as np\n\n# Vectors as Python lists\na_list = [10, 20, 30]\nb_list = [1, 2, 3]\n\nprint(f\"Standard behavior for lists: {a_list + b_list}\")\n\n# Vectors as NumPy arrays\na_np = np.array(a_list)\nb_np = np.array(b_list)\n\n# With NumPy, the correct element-wise addition is performed\nprint(f\"Element-wise addition with NumPy: {a_np + b_np}\")\n\n# The same applies to subtraction\nprint(f\"Subtraction with NumPy: {a_np - b_np}\")","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np\n\n# Vectors as Python lists\na_list = [10, 20, 30]\nb_list = [1, 2, 3]\n\n# Your code here:\nsum_list = [] #?","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Vectors as Python lists\na_list = [10, 20, 30]\nb_list = [1, 2, 3]\n\n# --- Solution with a for loop (direct implementation of the tips) ---\n# 1. Initialize an empty list for the result\nsum_list_loop = []\n# 2. Iterate over the indices from 0 to the length of the list\nfor i in range(len(a_list)):\n  # 3. Add the elements at index i and append them to the result list\n  sum_list_loop.append(a_list[i] + b_list[i])\nprint(f\"Result with for loop: {sum_list_loop}\")","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Vectors as Python lists\na_list = [10, 20, 30]\nb_list = [1, 2, 3]\n\n# The list comprehension iterates over the indices (i) and creates a new list,\n# by adding the elements of a_list and b_list at the respective index.\nsum_list = [a_list[i] + b_list[i] for i in range(len(a_list))]\n\nprint(f\"Result of the addition: {sum_list}\")","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np\n\nscalar = 3\na_list = [1, 2, 3]\na_np = np.array(a_list)\n\n# With lists: The * operator repeats the list\nprint(f\"Standard behavior for lists: {a_list * scalar}\")\n\n# With NumPy: The * operator performs scalar multiplication\nproduct_np = a_np * scalar\nprint(f\"Scalar multiplication with NumPy: {product_np}\")","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np\n\n# Vectors as Python lists\na_list = [2, 3, 4]\nb_list = [5, 10, -1]\n\n# The * operator is not defined for the multiplication of two lists\n# and leads to a TypeError.\ntry:\n    print(a_list * b_list)\nexcept TypeError as e:\n    print(\"Standard behavior for lists: Triggers an error\")\n    print(f\"-> {e}\")\n\n# Vectors as NumPy arrays\na_np = np.array(a_list)\nb_np = np.array(b_list)\n\n# With NumPy, element-wise multiplication works as expected\nproduct_np = a_np * b_np\nprint(f\"Element-wise product with NumPy: {product_np}\")","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\n\n# Vektoren als Python-Listen\na_liste = [10, 20, 30]\nb_liste = [1, 2, 3]\n\nprint(f\"Standardverhalten bei Listen: {a_liste + b_liste}\")\n\n# Vektoren als NumPy-Arrays\na_np = np.array(a_liste)\nb_np = np.array(b_liste)\n\n# Mit NumPy wird die korrekte elementweise Addition durchgeführt\nprint(f\"Elementweise Addition mit NumPy: {a_np + b_np}\")\n\n# Das Gleiche gilt für die Subtraktion\nprint(f\"Subtraktion mit NumPy: {a_np - b_np}\")","id":1,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np\n\n# Vektoren als Python-Listen\na_liste = [10, 20, 30]\nb_liste = [1, 2, 3]\n\n# Dein Code hier:\nsumme_liste = [] #?","id":2,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Vektoren als Python-Listen\na_liste = [10, 20, 30]\nb_liste = [1, 2, 3]\n\n# --- Lösung mit einer for-Schleife (direkte Umsetzung der Tipps) ---\n# 1. Eine leere Liste für das Ergebnis initialisieren\nsumme_liste_loop = []\n# 2. Über die Indizes von 0 bis zur Länge der Liste iterieren\nfor i in range(len(a_liste)):\n  # 3. Die Elemente am Index i addieren und an die Ergebnisliste anhängen\n  summe_liste_loop.append(a_liste[i] + b_liste[i])\nprint(f\"Ergebnis mit for-Schleife: {summe_liste_loop}\")","id":3,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Vektoren als Python-Listen\na_liste = [10, 20, 30]\nb_liste = [1, 2, 3]\n\n# Die List Comprehension iteriert über die Indizes (i) und erstellt eine neue Liste,\n# indem sie die Elemente von a_liste und b_liste am jeweiligen Index addiert.\nsumme_liste = [a_liste[i] + b_liste[i] for i in range(len(a_liste))]\n\nprint(f\"Ergebnis der Addition: {summe_liste}\")","id":4,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np\n\nskalar = 3\na_liste = [1, 2, 3]\na_np = np.array(a_liste)\n\n# Mit Listen: Der *-Operator wiederholt die Liste\nprint(f\"Standardverhalten bei Listen: {a_liste * skalar}\")\n\n# Mit NumPy: Der *-Operator führt die Skalarmultiplikation durch\nprodukt_np = a_np * skalar\nprint(f\"Skalarmultiplikation mit NumPy: {produkt_np}\")","id":5,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"import numpy as np\n\n# Vektoren als Python-Listen\na_liste = [2, 3, 4]\nb_liste = [5, 10, -1]\n\n# Der *-Operator ist für die Multiplikation von zwei Listen nicht definiert\n# und führt zu einem TypeError.\ntry:\n    print(a_liste * b_liste)\nexcept TypeError as e:\n    print(\"Standardverhalten bei Listen: Löst einen Fehler aus\")\n    print(f\"-> {e}\")\n\n# Vektoren als NumPy-Arrays\na_np = np.array(a_liste)\nb_np = np.array(b_liste)\n\n# Mit NumPy funktioniert die elementweise Multiplikation wie erwartet\nprodukt_np = a_np * b_np\nprint(f\"Elementweises Produkt mit NumPy: {produkt_np}\")","id":6,"options":{"autorun":"","classes":"","comment":"","context":"interactive","dpi":72,"fig-cap":"","fig-height":5,"fig-width":7,"label":"","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
 /* Set variable for backend 
 for Groq Server: "groq"
@@ -841,11 +841,11 @@ window.Quarto = {
 <a class="navbar-brand navbar-brand-logo" href="../../index.html">
 </a>
 <a class="navbar-brand" href="../../index.html">
-<span class="navbar-title">Matrices with Python</span>
+<span class="navbar-title">Matrizen mit Python</span>
 </a>
 </div>
-<div class="" id="quarto-search" title="Search"></div>
-<button aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbarCollapse" data-bs-toggle="collapse" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }" role="menu" type="button">
+<div class="" id="quarto-search" title="Suchen"></div>
+<button aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigation umschalten" class="navbar-toggler" data-bs-target="#navbarCollapse" data-bs-toggle="collapse" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }" role="menu" type="button">
 <span class="navbar-toggler-icon"></span>
 </button>
 <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -862,8 +862,8 @@ window.Quarto = {
 </ul>
 </div> <!-- /navcollapse -->
 <div class="quarto-navbar-tools">
-<a class="quarto-color-scheme-toggle quarto-navigation-tool px-1" href="" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
-<a class="quarto-reader-toggle quarto-navigation-tool px-1" href="" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+<a class="quarto-color-scheme-toggle quarto-navigation-tool px-1" href="" onclick="window.quartoToggleColorScheme(); return false;" title="Dunkelmodus umschalten"><i class="bi"></i></a>
+<a class="quarto-reader-toggle quarto-navigation-tool px-1" href="" onclick="window.quartoToggleReader(); return false;" title="Lesemodus umschalten">
 <div class="quarto-reader-toggle-btn">
 <i class="bi"></i>
 </div>
@@ -873,11 +873,11 @@ window.Quarto = {
 </nav>
 <nav class="quarto-secondary-nav">
 <div class="container-fluid d-flex">
-<button aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" class="quarto-btn-toggle btn" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }" role="button" type="button">
+<button aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" class="quarto-btn-toggle btn" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }" role="button" type="button">
 <i class="bi bi-layout-text-sidebar-reverse"></i>
 </button>
-<nav aria-label="breadcrumb" class="quarto-page-breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../Qmd-Files/Kapitel_1/vektor.html">1. Vectors - The Building Blocks</a></li><li class="breadcrumb-item"><a href="../../Qmd-Files/Kapitel_1/vektor_operationen.html">1.2. Vector Operations</a></li></ol></nav>
-<a aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" class="flex-grow-1" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }" role="navigation">
+<nav aria-label="breadcrumb" class="quarto-page-breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../Qmd-Files/Kapitel_1/vektor.html">1. Vektoren - Die Bausteine</a></li><li class="breadcrumb-item"><a href="../../Qmd-Files/Kapitel_1/vektor_operationen.html">1.2. Vektor-Operationen</a></li></ol></nav>
+<a aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" class="flex-grow-1" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }" role="navigation">
 </a>
 </div>
 </nav>
@@ -895,14 +895,14 @@ window.Quarto = {
 <li class="sidebar-item">
 <div class="sidebar-item-container">
 <a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/index.html">
-<span class="menu-text">0. Overview</span></a>
+<span class="menu-text">0. Übersichtsseite</span></a>
 </div>
 </li>
 <li class="sidebar-item sidebar-item-section">
 <div class="sidebar-item-container">
 <a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_1/vektor.html">
-<span class="menu-text">1. Vectors - The Building Blocks</span></a>
-<a aria-expanded="true" aria-label="Toggle section" class="sidebar-item-toggle text-start" data-bs-target="#quarto-sidebar-section-1" data-bs-toggle="collapse" role="navigation">
+<span class="menu-text">1. Vektoren - Die Bausteine</span></a>
+<a aria-expanded="true" aria-label="Abschnitt umschalten" class="sidebar-item-toggle text-start" data-bs-target="#quarto-sidebar-section-1" data-bs-toggle="collapse" role="navigation">
 <i class="bi bi-chevron-right ms-2"></i>
 </a>
 </div>
@@ -910,16 +910,226 @@ window.Quarto = {
 <li class="sidebar-item">
 <div class="sidebar-item-container">
 <a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_1/vektor_grundlagen.html">
-<span class="menu-text">1.1. Basics</span></a>
+<span class="menu-text">1.1. Grundlagen</span></a>
 </div>
 </li>
 <li class="sidebar-item">
 <div class="sidebar-item-container">
 <a class="sidebar-item-text sidebar-link active" href="../../Qmd-Files/Kapitel_1/vektor_operationen.html">
-<span class="menu-text">1.2. Vector Operations</span></a>
+<span class="menu-text">1.2. Vektor-Operationen</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_1/vektor_skalarprodukt.html">
+<span class="menu-text">1.3. Skalarprodukt</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_1/vektor_laenge.html">
+<span class="menu-text">1.4. Länge (Norm)</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_1/vektor_winkel.html">
+<span class="menu-text">1.5. Winkel zwischen Vektoren</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_1/vektor_repraesentation.html">
+<span class="menu-text">1.6. Vektoren als Datenrepräsentation</span></a>
 </div>
 </li>
 </ul>
+</li>
+<li class="sidebar-item sidebar-item-section">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_2/matrizen_definition.html">
+<span class="menu-text">2. Matrizen in Python definieren</span></a>
+<a aria-expanded="false" aria-label="Abschnitt umschalten" class="sidebar-item-toggle text-start collapsed" data-bs-target="#quarto-sidebar-section-2" data-bs-toggle="collapse" role="navigation">
+<i class="bi bi-chevron-right ms-2"></i>
+</a>
+</div>
+<ul class="collapse list-unstyled sidebar-section depth1" id="quarto-sidebar-section-2">
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_2/matrizen_grundlagen.html">
+<span class="menu-text">2.1. Grundlagen</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_2/matrizen_attribute.html">
+<span class="menu-text">2.2. Matrix-Attribute</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_2/matrizen_spezielle.html">
+<span class="menu-text">2.3. Spezielle Matrizen</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_2/matrizen_zugriff.html">
+<span class="menu-text">2.4. Zugriff auf Elemente</span></a>
+</div>
+</li>
+</ul>
+</li>
+<li class="sidebar-item sidebar-item-section">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_3/matrizen_grundlegende_operationen.html">
+<span class="menu-text">3. Grundlegende Matrix-Operationen</span></a>
+<a aria-expanded="false" aria-label="Abschnitt umschalten" class="sidebar-item-toggle text-start collapsed" data-bs-target="#quarto-sidebar-section-3" data-bs-toggle="collapse" role="navigation">
+<i class="bi bi-chevron-right ms-2"></i>
+</a>
+</div>
+<ul class="collapse list-unstyled sidebar-section depth1" id="quarto-sidebar-section-3">
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_3/matrizen_elementweise_addition_subtraktion_skalar.html">
+<span class="menu-text">3.1. Elementweise Addition, Subtraktion und Skalarmultiplikation</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_3/matrizen_transponieren.html">
+<span class="menu-text">3.2. Transponieren</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_3/matrizen_multiplikation.html">
+<span class="menu-text">3.3. Matrizen-Multiplikation</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_3/matrizen_vektor_multiplikation.html">
+<span class="menu-text">3.4. Matrix-Vektor-Multiplikation</span></a>
+</div>
+</li>
+</ul>
+</li>
+<li class="sidebar-item sidebar-item-section">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_4/kernoperationen.html">
+<span class="menu-text">4. Kernoperationen der Linearen Algebra</span></a>
+<a aria-expanded="false" aria-label="Abschnitt umschalten" class="sidebar-item-toggle text-start collapsed" data-bs-target="#quarto-sidebar-section-4" data-bs-toggle="collapse" role="navigation">
+<i class="bi bi-chevron-right ms-2"></i>
+</a>
+</div>
+<ul class="collapse list-unstyled sidebar-section depth1" id="quarto-sidebar-section-4">
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_4/kernoperationen_rang.html">
+<span class="menu-text">4.1. Matrix-Rang</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_4/kernoperationen_determinante.html">
+<span class="menu-text">4.2. Determinante</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_4/kernoperationen_inverse.html">
+<span class="menu-text">4.3. Inverse</span></a>
+</div>
+</li>
+</ul>
+</li>
+<li class="sidebar-item sidebar-item-section">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_5/anwendung_geometrie.html">
+<span class="menu-text">5. Anwendung 1 - Geometrische Transformationen</span></a>
+<a aria-expanded="false" aria-label="Abschnitt umschalten" class="sidebar-item-toggle text-start collapsed" data-bs-target="#quarto-sidebar-section-5" data-bs-toggle="collapse" role="navigation">
+<i class="bi bi-chevron-right ms-2"></i>
+</a>
+</div>
+<ul class="collapse list-unstyled sidebar-section depth1" id="quarto-sidebar-section-5">
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_5/anwendung_geometrie_transformationen_konzept.html">
+<span class="menu-text">5.1. Konzept geometrischer Transformationen</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_5/anwendung_geometrie_transformationen_berechnen.html">
+<span class="menu-text">5.2. Geometrische Transformationen berechnen</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_5/anwendung_geometrie_visualisierung.html">
+<span class="menu-text">5.3. Visualisierung geometrischer Transformationen</span></a>
+</div>
+</li>
+</ul>
+</li>
+<li class="sidebar-item sidebar-item-section">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_6/anwendung_lgs.html">
+<span class="menu-text">6. Anwendung 2 - Lineare Gleichungssysteme</span></a>
+<a aria-expanded="false" aria-label="Abschnitt umschalten" class="sidebar-item-toggle text-start collapsed" data-bs-target="#quarto-sidebar-section-6" data-bs-toggle="collapse" role="navigation">
+<i class="bi bi-chevron-right ms-2"></i>
+</a>
+</div>
+<ul class="collapse list-unstyled sidebar-section depth1" id="quarto-sidebar-section-6">
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_6/anwendung_lgs_grundlagen.html">
+<span class="menu-text">6.1. Problemstellung</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_6/anwendung_lgs_loesungsmethoden.html">
+<span class="menu-text">6.2. Lösungsmethoden</span></a>
+</div>
+</li>
+</ul>
+</li>
+<li class="sidebar-item sidebar-item-section">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_7/eigenwerte.html">
+<span class="menu-text">7. Eigenwerte und Eigenvektoren</span></a>
+<a aria-expanded="false" aria-label="Abschnitt umschalten" class="sidebar-item-toggle text-start collapsed" data-bs-target="#quarto-sidebar-section-7" data-bs-toggle="collapse" role="navigation">
+<i class="bi bi-chevron-right ms-2"></i>
+</a>
+</div>
+<ul class="collapse list-unstyled sidebar-section depth1" id="quarto-sidebar-section-7">
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_7/eigenwerte_konzept.html">
+<span class="menu-text">7.1. Konzept: Was sind Eigenwerte &amp; -vektoren?</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_7/eigenwerte_berechnung.html">
+<span class="menu-text">7.2. Berechnung in Python</span></a>
+</div>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_7/eigenwerte_visualisierung.html">
+<span class="menu-text">7.3. Visualisierung &amp; Anwendungsfälle</span></a>
+</div>
+</li>
+</ul>
+</li>
+<li class="sidebar-item">
+<div class="sidebar-item-container">
+<a class="sidebar-item-text sidebar-link" href="../../Qmd-Files/Kapitel_8/cheatsheet.html">
+<span class="menu-text">8. Überblick die Inhalte</span></a>
+</div>
 </li>
 </ul>
 </div>
@@ -928,20 +1138,23 @@ window.Quarto = {
 <!-- margin-sidebar -->
 <div class="sidebar margin-sidebar" id="quarto-margin-sidebar">
 <nav class="toc-active" id="TOC" role="doc-toc">
-<h2 id="toc-title">On this page</h2>
+<h2 id="toc-title">Auf dieser Seite</h2>
 <ul>
-<li><a class="nav-link active" data-scroll-target="#mathematical-foundations-the-vector-space" href="#mathematical-foundations-the-vector-space" id="toc-mathematical-foundations-the-vector-space">1.2.1. Mathematical Foundations: The Vector Space</a></li>
-<li><a class="nav-link" data-scroll-target="#vector-addition-and-subtraction" href="#vector-addition-and-subtraction" id="toc-vector-addition-and-subtraction">1.2.2. Vector Addition and Subtraction</a>
+<li><a class="nav-link active" data-scroll-target="#vektor-operationen" href="#vektor-operationen" id="toc-vektor-operationen">1.2. Vektor-Operationen</a>
 <ul class="collapse">
-<li><a class="nav-link" data-scroll-target="#exercise-vector-addition-with-lists" href="#exercise-vector-addition-with-lists" id="toc-exercise-vector-addition-with-lists">1.2.2.1 Exercise: Vector Addition with Lists</a></li>
+<li><a class="nav-link" data-scroll-target="#mathematische-grundlagen-der-vektorraum" href="#mathematische-grundlagen-der-vektorraum" id="toc-mathematische-grundlagen-der-vektorraum">1.2.1. Mathematische Grundlagen: Der Vektorraum</a></li>
+<li><a class="nav-link" data-scroll-target="#vektoraddition-und--subtraktion" href="#vektoraddition-und--subtraktion" id="toc-vektoraddition-und--subtraktion">1.2.2. Vektoraddition und -subtraktion</a>
+<ul class="collapse">
+<li><a class="nav-link" data-scroll-target="#aufgabe-vektoraddition-mit-listen" href="#aufgabe-vektoraddition-mit-listen" id="toc-aufgabe-vektoraddition-mit-listen">1.2.2.1 Aufgabe: Vektoraddition mit Listen</a></li>
 </ul></li>
-<li><a class="nav-link" data-scroll-target="#scalar-multiplication" href="#scalar-multiplication" id="toc-scalar-multiplication">1.2.3. Scalar Multiplication</a></li>
-<li><a class="nav-link" data-scroll-target="#element-wise-multiplication-hadamard-product" href="#element-wise-multiplication-hadamard-product" id="toc-element-wise-multiplication-hadamard-product">1.2.4. Element-wise Multiplication (Hadamard Product)</a></li>
+<li><a class="nav-link" data-scroll-target="#skalarmultiplikation" href="#skalarmultiplikation" id="toc-skalarmultiplikation">1.2.3. Skalarmultiplikation</a></li>
+<li><a class="nav-link" data-scroll-target="#elementweise-multiplikation-hadamard-produkt" href="#elementweise-multiplikation-hadamard-produkt" id="toc-elementweise-multiplikation-hadamard-produkt">1.2.4. Elementweise Multiplikation (Hadamard-Produkt)</a></li>
+</ul></li>
 </ul>
 </nav>
 </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content"><header class="quarto-title-block" id="title-block-header"><nav aria-label="breadcrumb" class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../Qmd-Files/Kapitel_1/vektor.html">1. Vektoren - Die Bausteine</a></li><li class="breadcrumb-item"><a href="../../Qmd-Files/Kapitel_1/vektor_operationen.html">1.2. Vektor-Operationen</a></li></ol></nav><h1 class="title display-7"></h1></header><div class="quarto-title-block"><div class="quarto-title-tools-only"><button class="btn code-tools-button" id="quarto-code-tools-source" type="button"><i class="bi"></i> Code</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js"></script>
 <script id="qpyodide-monaco-editor-init" type="module">
 
@@ -952,103 +1165,98 @@ window.Quarto = {
     }
   });
 </script>
-<header class="quarto-title-block default" id="title-block-header"><nav aria-label="breadcrumb" class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../Qmd-Files/Kapitel_1/vektor.html">1. Vectors - The Building Blocks</a></li><li class="breadcrumb-item"><a href="../../Qmd-Files/Kapitel_1/vektor_operationen.html">1.2. Vector Operations</a></li></ol></nav>
-<div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">1.2. Vektor-Operationen</h1><button class="btn code-tools-button" id="quarto-code-tools-source" type="button"><i class="bi"></i> Code</button></div></div>
-</div>
-<div class="quarto-title-meta">
-</div>
-</header>
-<p>Now that you have learned how to create vectors in Python in the last section, let’s take a look at what you can do with them. In this chapter, you will learn the basic vector operations: addition, subtraction, and multiplication with scalars, as well as the multiplication of vectors with each other and the condition that must be met for this.</p>
-<p>This will illustrate the crucial difference between normal Python lists and NumPy arrays. You will see why NumPy is the tool of choice for linear algebra in Python.</p>
-<section class="level2" id="mathematical-foundations-the-vector-space">
-<h2 class="anchored" data-anchor-id="mathematical-foundations-the-vector-space">1.2.1. Mathematical Foundations: The Vector Space</h2>
+<section class="level1" id="vektor-operationen">
+<h1>1.2. Vektor-Operationen</h1>
+<p>Nachdem du im letzten Abschnitt gelernt hast, wie man Vektoren in Python erstellt, schauen wir uns nun an, was man mit ihnen alles anstellen kann. In diesem Kapitel lernst du die grundlegenden Vektor-Operationen kennen: Addition, Subtraktion und die Multiplikation mit Skalaren, sowie die Multiplikation von Vektoren untereinander und die Bedingung, die dafür erfüllt sein muss.</p>
+<p>Dabei wird der entscheidende Unterschied zwischen normalen Python-Listen und den NumPy-Arrays dargestellt. Du wirst sehen, warum NumPy das Werkzeug der Wahl für die lineare Algebra in Python ist.</p>
+<section class="level2" id="mathematische-grundlagen-der-vektorraum">
+<h2 class="anchored" data-anchor-id="mathematische-grundlagen-der-vektorraum">1.2.1. Mathematische Grundlagen: Der Vektorraum</h2>
 <details>
 <summary>
-Definition of a Vector Space (If you are no longer quite sure of the axioms, click here!)
+Definition eines Vektorraums (Wenn du dir der Axiome nicht mehr ganz sicher bist, Klicke hier!)
 </summary>
-<p>Let <span class="math inline">\(V\)</span> be a set, <span class="math inline">\((K, +, \cdot)\)</span> a field, <span class="math inline">\(\oplus: V \times V \to V\)</span> an <em>internal binary operation</em>, called <strong>vector addition</strong>, and <span class="math inline">\(\odot: \mathbb{K} \times V \to V\)</span> an <em>external binary operation</em>, called <strong>scalar multiplication</strong>.<br/>
-Then <span class="math inline">\((V,\oplus,\odot)\)</span> is called a vector space over the field <span class="math inline">\(\mathbb{K}\)</span>, or briefly a <span class="math inline">\(\mathbb{K}\)</span>-vector space, if <span class="math inline">\(\forall \vec{u}, \vec{v}, \vec{w} \in V\)</span> and <span class="math inline">\(\forall a, b \in \mathbb{K}\)</span> applies:</p>
+<p>Es sei <span class="math inline">\(V\)</span> eine Menge, <span class="math inline">\((K, +, \cdot)\)</span> ein Körper, <span class="math inline">\(\oplus:VxV \to V\)</span> eine <em>innere zweistellige Verknüpfung</em>, genannt <strong>Vektoraddition</strong>, und <span class="math inline">\(\odot: \mathbb{K} \times V \to V\)</span> eine <em>externe zweistellige Verknüpfung</em>, genannt <strong>Skalarmultiplikation</strong>.<br/>
+Dann nennt man <span class="math inline">\((V,\oplus,\odot)\)</span> einen Vektorraum über dem Körper <span class="math inline">\(\mathbb{K}\)</span>, oder kurz <span class="math inline">\(\mathbb{K}\)</span>-Vektorraum, wenn <span class="math inline">\(\forall \vec{u}, \vec{v}, \vec{w} \in V\)</span> und <span class="math inline">\(\forall a, b \in \mathbb{K}\)</span> gilt:</p>
 <ol type="1">
-<li><strong>Vector addition (forms an abelian group)</strong>:
+<li><strong>Vektoraddition (bildet eine abelsche Gruppe)</strong>:
 <ul>
-<li>Associativity: <span class="math display">\[\forall \vec{u}, \vec{v}, \vec{w} \in V: (\vec{u} + \vec{v}) + \vec{w} = \vec{u} + (\vec{v} + \vec{w})\]</span></li>
-<li>Commutativity: <span class="math display">\[\forall \vec{u}, \vec{v} \in V: \vec{u} + \vec{v} = \vec{v} + \vec{u}\]</span></li>
-<li>Neutral element: <span class="math display">\[\exists \vec{0} \in V, \forall \vec{v} \in V: \vec{v} + \vec{0} = \vec{v} = \vec{0} + \vec{v}\]</span></li>
-<li>Inverse element: <span class="math display">\[\forall \vec{v} \in V \exists (-\vec{v}) \in V: \vec{v} + (-\vec{v}) = \vec{0} = (-\vec{v})+\vec{v}\]</span></li>
+<li>Assoziativität: <span class="math display">\[\forall \vec{u}, \vec{v}, \vec{w} \in V: (\vec{u} + \vec{v}) + \vec{w} = \vec{u} + (\vec{v} + \vec{w})\]</span></li>
+<li>Kommutativität: <span class="math display">\[\forall \vec{u}, \vec{v} \in V: \vec{u} + \vec{v} = \vec{v} + \vec{u}\]</span></li>
+<li>Neutrales Element: <span class="math display">\[\exists \vec{0} \in V, \forall \vec{v} \in V: \vec{v} + \vec{0} = \vec{v} = \vec{0} + \vec{v}\]</span></li>
+<li>Inverses Element: <span class="math display">\[\forall \vec{v} \in V \exists (-\vec{v}) \in V: \vec{v} + (-\vec{v}) = \vec{0} = (-\vec{v})+\vec{v}\]</span></li>
 </ul></li>
-<li><strong>Scalar multiplication</strong>:
+<li><strong>Skalarmultiplikation</strong>:
 <ul>
-<li>Associativity: <span class="math display">\[\forall a, b \in \mathbb{R}, \forall \vec{v} \in V: a(b\vec{v}) = (ab)\vec{v}\]</span></li>
-<li>Neutral element: <span class="math display">\[\forall \vec{v} \in V: 1 \cdot \vec{v} = \vec{v}\]</span></li>
-<li>Distributivity (of vector/field addition): <span class="math display">\[\forall a \in \mathbb{R}, \forall \vec{u}, \vec{v} \in V: a(\vec{u} + \vec{v}) = a\vec{u} + a\vec{v}\]</span> <span class="math display">\[\forall a, b \in \mathbb{R}, \forall \vec{v} \in V: (a+b)\vec{v} = a\vec{v} + b\vec{v}\]</span></li>
+<li>Assoziativität: <span class="math display">\[\forall a, b \in \mathbb{R}, \forall \vec{v} \in V: a(b\vec{v}) = (ab)\vec{v}\]</span></li>
+<li>Neutrales Element: <span class="math display">\[\forall \vec{v} \in V: 1 \cdot \vec{v} = \vec{v}\]</span></li>
+<li>Distributivität (der Vektor-/Körperaddition): <span class="math display">\[\forall a \in \mathbb{R}, \forall \vec{u}, \vec{v} \in V: a(\vec{u} + \vec{v}) = a\vec{u} + a\vec{v}\]</span> <span class="math display">\[\forall a, b \in \mathbb{R}, \forall \vec{v} \in V: (a+b)\vec{v} = a\vec{v} + b\vec{v}\]</span></li>
 </ul></li>
 </ol>
-<p>The NumPy arrays that we use in this tutorial form such a vector space, together with element-wise addition and scalar multiplication. This constitutes one of the main differences, as it can be seen in this section that Python lists do not possess this property.</p>
+<p>Die NumPy-Arrays, die wir in diesem Tutorial verwenden, bilden zusammen mit der elementweisen Addition und Skalarmultiplikation einen solchen Vektorraum. Dies bildet einen der Hauptunterschiede, da in diesem Abschnitt zu sehen ist, dass Python-Listen diese Eigenschaft nicht besitzen.</p>
 </details>
 <hr/>
 </section>
-<section class="level2" id="vector-addition-and-subtraction">
-<h2 class="anchored" data-anchor-id="vector-addition-and-subtraction">1.2.2. Vector Addition and Subtraction</h2>
-<p>Mathematically, two vectors are added or subtracted by adding or subtracting their corresponding components. It is important that the vectors must have the same dimension.</p>
+<section class="level2" id="vektoraddition-und--subtraktion">
+<h2 class="anchored" data-anchor-id="vektoraddition-und--subtraktion">1.2.2. Vektoraddition und -subtraktion</h2>
+<p>Mathematisch werden zwei Vektoren addiert oder subtrahiert, indem ihre entsprechenden Komponenten addiert oder subtrahiert werden. Wichtig ist, dass die Vektoren dieselbe Dimension haben müssen.</p>
 <p><span class="math display">\[ \vec{a} + \vec{b} = (a_1, a_2) + (b_1, b_2) = (a_1 + b_1, a_2 + b_2) \]</span></p>
-<p>While the <code>+</code> operator simply appends (concatenates) lists in Python, NumPy performs a true, element-wise addition.</p>
+<p>Während der <code>+</code> Operator bei Python-Listen die Listen nur aneinander hängt (konkateniert), führt NumPy eine echte, elementweise Addition durch.</p>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<section class="level3" id="exercise-vector-addition-with-lists">
-<h3 class="anchored" data-anchor-id="exercise-vector-addition-with-lists">1.2.2.1 Exercise: Vector Addition with Lists</h3>
-<p><strong>Exercise</strong>: Complete the following code to add the two lists <code>a_list</code> and <code>b_list</code> element by element without using NumPy. The expected result is <code>[11, 22, 33]</code>.</p>
+<section class="level3" id="aufgabe-vektoraddition-mit-listen">
+<h3 class="anchored" data-anchor-id="aufgabe-vektoraddition-mit-listen">1.2.2.1 Aufgabe: Vektoraddition mit Listen</h3>
+<p><strong>Aufgabe</strong>: Vervollständige den folgenden Code, um die beiden Listen a_liste und b_liste elementweise zu addieren, ohne NumPy zu verwenden. Das erwartete Ergebnis ist <span class="math inline">\([11, 22, 33]\)</span>.</p>
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div class="callout callout-style-default callout-tip callout-titled" title="Tips">
+<div class="callout callout-style-default callout-tip callout-titled" title="Tipps">
 <div aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout" class="callout-header d-flex align-content-center collapsed" data-bs-target=".callout-3-contents" data-bs-toggle="collapse">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Tips
+<span class="screen-reader-only">Tipp</span>Tipps
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div class="callout-3-contents callout-collapse collapse" id="callout-3">
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong>Element access:</strong> You can access an element of a list via its index. The syntax for this is <code>list_name[index]</code>, e.g., <code>a_list[0]</code> returns the value <code>10</code>.</li>
-<li><strong>List length:</strong> To determine the number of elements and ensure your loop runs correctly, use the function <code>len(list_name)</code>. (A vector addition should only work if both vectors have the same length)</li>
-<li>Now you have to find a way to add the individual elements to each other, which means you have to <strong>iterate</strong> over the elements.</li>
-<li><strong>Iteration:</strong> A <code>for</code> loop in combination with <code>range()</code> is ideal for iterating over the indices: <code>for i in range(len(a_list)):</code>.</li>
+<li><strong>Elementzugriff:</strong> Du kannst auf ein Element einer Liste über seinen Index zugreifen. Die Syntax dafür ist <code>listen_name[index]</code>, z.B. gibt <code>a_liste[0]</code> den Wert <code>10</code> zurück.</li>
+<li><strong>Listenlänge:</strong> Um die Anzahl der Elemente zu ermitteln und sicherzustellen, dass deine Schleife korrekt läuft, verwende die Funktion <code>len(listen_name)</code>. (Eine Vektoraddition sollte nur funktionieren, wenn beide Vektoren die gleiche Länge haben)</li>
+<li>Nun musst du noch eine Möglichkeit finden die einzelnen Elemente miteinander zu addieren, das heißt, du musst über die Elemente <strong>iterieren</strong>.</li>
+<li><strong>Iteration:</strong> Eine <code>for</code>-Schleife in Kombination mit <code>range()</code> ist ideal, um über die Indizes zu iterieren: <code>for i in range(len(a_liste)):</code>.</li>
 </ul>
-<div class="callout callout-style-default callout-caution callout-titled" title="Solution">
+<div class="callout callout-style-default callout-caution callout-titled" title="Lösung">
 <div aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout" class="callout-header d-flex align-content-center collapsed" data-bs-target=".callout-2-contents" data-bs-toggle="collapse">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span>Solution
+<span class="screen-reader-only">Vorsicht</span>Lösung
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div class="callout-2-contents callout-collapse collapse" id="callout-2">
 <div class="callout-body-container callout-body">
-<p>There are several ways to solve this task. With a <code>for loop</code> using <code>range()</code>:</p>
+<p>Es gibt mehrere Wege, diese Aufgabe zu lösen. Mit einer <code>for-Schleife</code> mit <code>range()</code>:</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<div class="callout callout-style-default callout-caution callout-titled" title="Elegant Solution">
+<div class="callout callout-style-default callout-caution callout-titled" title="Elegante Lösung">
 <div aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout" class="callout-header d-flex align-content-center collapsed" data-bs-target=".callout-1-contents" data-bs-toggle="collapse">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span>Elegant Solution
+<span class="screen-reader-only">Vorsicht</span>Elegante Lösung
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div class="callout-1-contents callout-collapse collapse" id="callout-1">
 <div class="callout-body-container callout-body">
-<p>With a List Comprehension: The most elegant method in Python is a <strong>List Comprehension</strong>. It executes the operation in a single, compact line.</p>
+<p>Mit einer List Comprehension: Die eleganteste Methode in Python ist eine <strong>List Comprehension</strong>. Sie führt die Operation in einer einzigen, kompakten Zeile aus.</p>
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>As you can see, the difference is not dramatically large, but one is a three-line code and the other is a one-liner. If this is to be used more frequently, it can quickly make a difference.</p>
+<p>Man sieht der Unterschied ist nicht dramatisch groß, aber es ist einmal ein Dreizeiliger Code und einmal ein Einzeiler. Das kann, wenn das häufiger verwendet werden soll schnell doch einen Unterschied machen.</p>
 </div>
 </div>
 </div>
@@ -1060,52 +1268,53 @@ Then <span class="math inline">\((V,\oplus,\odot)\)</span> is called a vector sp
 </div>
 </section>
 </section>
-<section class="level2" id="scalar-multiplication">
-<h2 class="anchored" data-anchor-id="scalar-multiplication">1.2.3. Scalar Multiplication</h2>
+<section class="level2" id="skalarmultiplikation">
+<h2 class="anchored" data-anchor-id="skalarmultiplikation">1.2.3. Skalarmultiplikation</h2>
 <details>
 <summary>
-Connection to the Vector Space
+Verbindung zum Vektorraum
 </summary>
-<p>The operations we perform with NumPy arrays fulfill all axioms of a vector space:</p>
+<p>Die Operationen, die wir mit NumPy-Arrays durchführen, erfüllen alle Axiome eines Vektorraums:</p>
 <ul>
-<li><strong>Vector addition (Abelian group)</strong>: The <code>+</code> operation for NumPy arrays is associative and commutative. There is a zero vector <code>np.zeros(...)</code> and for every vector <code>v</code> an inverse element (<code>-v</code>). Thus, all conditions for an abelian group are met.</li>
-<li><strong>Scalar multiplication</strong>: The <code>*</code> operation with a scalar also fulfills the necessary axioms:
+<li><strong>Vektoraddition (Abelsche Gruppe)</strong>: Die <code>+</code>-Operation für NumPy-Arrays ist assoziativ und kommutativ. Es gibt einen Nullvektor <code>np.zeros(...)</code> und für jeden Vektor <code>v</code> ein inverses Element (<code>-v</code>). Damit sind alle Bedingungen für eine abelsche Gruppe erfüllt.</li>
+<li><strong>Skalarmultiplikation</strong>: Die <code>*</code>-Operation mit einem Skalar erfüllt ebenfalls die notwendigen Axiome:
 <ul>
-<li><strong>Associativity</strong>: <code>a * (b * v_np)</code> is the same as <code>(a * b) * v_np</code>.</li>
-<li><strong>Neutral element</strong>: <code>1 * v_np</code> yields <code>v_np</code> again.</li>
-<li><strong>Distributivity</strong>: Both <span class="math inline">\(a(\vec{u} + \vec{v}) = a\vec{u} + a\vec{v}\)</span> and <span class="math inline">\((a+b)\vec{v} = a\vec{v} + b\vec{v}\)</span> apply.</li>
+<li><strong>Assoziativität</strong>: <code>a * (b * v_np)</code> ist das Gleiche wie <code>(a * b) * v_np</code>.</li>
+<li><strong>Neutrales Element</strong>: <code>1 * v_np</code> ergibt wieder <code>v_np</code>.</li>
+<li><strong>Distributivität</strong>: Es gilt sowohl <span class="math inline">\(a(\vec{u} + \vec{v}) = a\vec{u} + a\vec{v}\)</span> als auch <span class="math inline">\((a+b)\vec{v} = a\vec{v} + b\vec{v}\)</span>.</li>
 </ul></li>
 </ul>
-In summary, NumPy arrays with element-wise addition and scalar multiplication form the complete structure of a vector space over the real numbers (<span class="math inline">\(\mathbb{R}\)</span>). This makes mathematical calculations easier with <code>numpy</code> than with Python lists.
+Zusammenfassend lässt sich sagen, dass NumPy-Arrays mit der elementweisen Addition und der Skalarmultiplikation die vollständige Struktur eines Vektorraums über den reellen Zahlen (<span class="math inline">\(\mathbb{R}\)</span>) bilden. Dadurch lässt sich mit <code>numpy</code> mathematisch einfacher rechnen als mit Python-Listen.
 </details>
-<p>In scalar multiplication, a vector is multiplied by a single number (a scalar). Each component of the vector is multiplied by the scalar.</p>
+<p>Bei der Skalarmultiplikation wird ein Vektor mit einer einzelnen Zahl (einem Skalar) multipliziert. Dabei wird jede Komponente des Vektors mit dem Skalar multipliziert.</p>
 <p><span class="math display">\[
 k \cdot \vec{a} = k \cdot (a_1,a_2) = (k \cdot a_1 ,k \cdot a_2)
 \]</span></p>
-<p>Here again, the advantage of NumPy becomes apparent. The <code>*</code> operator with lists repeats the list, while with NumPy arrays it performs the correct mathematical operation.</p>
+<p>Auch hier zeigt sich der Vorteil von NumPy. Der <code>*</code> Operator bei Listen wiederholt die Liste, während er bei NumPy-Arrays die korrekte mathematische Operation ausführt.</p>
 <div id="qpyodide-insertion-location-5"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </section>
-<section class="level2" id="element-wise-multiplication-hadamard-product">
-<h2 class="anchored" data-anchor-id="element-wise-multiplication-hadamard-product">1.2.4. Element-wise Multiplication (Hadamard Product)</h2>
-<p>Here, the corresponding components of two vectors are multiplied together. The result is again a vector of the same dimension.<br/>
-<em>This means, just like with addition, this product only works if the vectors have the same dimension.</em></p>
-<p>While this operation is not even defined for normal Python lists and triggers an error, it is intuitively performed in NumPy using the <code>*</code> operator.</p>
+<section class="level2" id="elementweise-multiplikation-hadamard-produkt">
+<h2 class="anchored" data-anchor-id="elementweise-multiplikation-hadamard-produkt">1.2.4. Elementweise Multiplikation (Hadamard-Produkt)</h2>
+<p>Hier werden die entsprechenden Komponenten zweier Vektoren miteinander multipliziert. Das Ergebnis ist wieder ein Vektor derselben Dimension.<br/>
+<em>Das heißt, wie bei der Addition funktioniert dieses Produkt, nur wenn die Vektoren die gleiche Dimension haben.</em></p>
+<p>Während diese Operation für normale Python-Listen gar nicht erst definiert ist und einen Fehler auslöst, wird sie in NumPy intuitiv mit dem <code>*</code> Operator durchgeführt.</p>
 <div id="qpyodide-insertion-location-6"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <details>
 <summary>
-The Advantages of NumPy
+Die Vorteile von NumPy
 </summary>
-<p>In this section, we have learned the following advantages of <code>numpy</code> over lists:</p>
+<p>In diesem Abschnitt haben wir die folgenden Vorteile von <code>numpy</code> gegenüber Listen kennengelernt:</p>
 <ul>
-<li><p><strong>Intuitive, mathematical behavior</strong>: The standard operators (<code>+</code>, <code>-</code>, <code>*</code>) perform the correct, element-wise vector operations instead of concatenating lists, repeating them, or generating errors.</p></li>
-<li><p><strong>Shorter and more readable code</strong>: A single, clear operation like <code>a_np + b_np</code> replaces multi-line <code>for</code> loops or more complex list comprehensions that would be necessary when using standard lists.</p></li>
+<li><p><strong>Intuitives, mathematisches Verhalten</strong>: Die Standardoperatoren (<code>+</code>, <code>-</code>, <code>*</code>) führen die korrekten, elementweisen Vektoroperationen aus, anstatt Listen zu verketten, zu wiederholen oder Fehler zu erzeugen.</p></li>
+<li><p><strong>Kürzerer und lesbarerer Code</strong>: Eine einzelne, klare Operation wie <code>a_np + b_np</code> ersetzt mehrzeilige <code>for</code>-Schleifen oder komplexere List Comprehensions, die bei der Verwendung von Standard-Listen notwendig wären.</p></li>
 </ul>
 </details>
-<p>In the next section, you will learn about another important operation: the Dot Product.</p>
+<p>Im nächsten Abschnitt lernst du eine weitere wichtige Operation kennen: das <a href="../../Qmd-Files/Kapitel_1/vektor_skalarprodukt.html">Skalarprodukt</a>.</p>
 <hr/>
 <!-- -->
+</section>
 </section>
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1146,12 +1355,12 @@ The Advantages of NumPy
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "Kopiert");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "Kopiert");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1571,15 +1780,15 @@ The Advantages of NumPy
       }
     }
   });
-  </script><div aria-hidden="true" aria-labelledby="quarto-embedded-source-code-modal-label" class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+  </script><div aria-hidden="true" aria-labelledby="quarto-embedded-source-code-modal-label" class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Quellcode</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" data-shortcodes="false" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="an">title:</span><span class="co"> "1.2. Vektor-Operationen"</span></span>
-<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
-<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="an">filters:</span></span>
-<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="co">  - pyodide</span></span>
-<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a></span>
-<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a>:::: {.content-visible when-profile="deutsch"}</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="an">filters:</span></span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="co">  - pyodide</span></span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a></span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a>:::: {.content-visible when-profile="deutsch"}</span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a><span class="fu"># 1.2. Vektor-Operationen</span></span>
 <span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a></span>
 <span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a>Nachdem du im letzten Abschnitt gelernt hast, wie man Vektoren in Python erstellt, schauen wir uns nun an, was man mit ihnen alles anstellen kann. In diesem Kapitel lernst du die grundlegenden Vektor-Operationen kennen: Addition, Subtraktion und die Multiplikation mit Skalaren, sowie die Multiplikation von Vektoren untereinander und die Bedingung, die dafür erfüllt sein muss. </span>
 <span id="cb1-11"><a aria-hidden="true" href="#cb1-11" tabindex="-1"></a></span>
@@ -1788,211 +1997,212 @@ The Advantages of NumPy
 <span id="cb1-214"><a aria-hidden="true" href="#cb1-214" tabindex="-1"></a>::::</span>
 <span id="cb1-215"><a aria-hidden="true" href="#cb1-215" tabindex="-1"></a></span>
 <span id="cb1-216"><a aria-hidden="true" href="#cb1-216" tabindex="-1"></a>:::: {.content-visible when-profile="english"}</span>
-<span id="cb1-217"><a aria-hidden="true" href="#cb1-217" tabindex="-1"></a></span>
-<span id="cb1-218"><a aria-hidden="true" href="#cb1-218" tabindex="-1"></a>Now that you have learned how to create vectors in Python in the last section, let's take a look at what you can do with them. In this chapter, you will learn the basic vector operations: addition, subtraction, and multiplication with scalars, as well as the multiplication of vectors with each other and the condition that must be met for this. </span>
-<span id="cb1-219"><a aria-hidden="true" href="#cb1-219" tabindex="-1"></a></span>
-<span id="cb1-220"><a aria-hidden="true" href="#cb1-220" tabindex="-1"></a>This will illustrate the crucial difference between normal Python lists and NumPy arrays. You will see why NumPy is the tool of choice for linear algebra in Python.</span>
-<span id="cb1-221"><a aria-hidden="true" href="#cb1-221" tabindex="-1"></a></span>
-<span id="cb1-222"><a aria-hidden="true" href="#cb1-222" tabindex="-1"></a><span class="fu">## 1.2.1. Mathematical Foundations: The Vector Space</span></span>
-<span id="cb1-223"><a aria-hidden="true" href="#cb1-223" tabindex="-1"></a></span>
-<span id="cb1-224"><a aria-hidden="true" href="#cb1-224" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
-<span id="cb1-225"><a aria-hidden="true" href="#cb1-225" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span> Definition of a Vector Space (If you are no longer quite sure of the axioms, click here!) <span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
-<span id="cb1-226"><a aria-hidden="true" href="#cb1-226" tabindex="-1"></a></span>
-<span id="cb1-227"><a aria-hidden="true" href="#cb1-227" tabindex="-1"></a>Let $V$ be a set, $(K, +, \cdot)$ a field, $\oplus: V \times V \to V$ an *internal binary operation*, called **vector addition**, and $\odot: \mathbb{K} \times V \to V$ an *external binary operation*, called **scalar multiplication**.  </span>
-<span id="cb1-228"><a aria-hidden="true" href="#cb1-228" tabindex="-1"></a>Then $(V,\oplus,\odot)$ is called a vector space over the field $\mathbb{K}$, or briefly a $\mathbb{K}$-vector space, if $\forall \vec{u}, \vec{v}, \vec{w} \in V$ and $\forall a, b \in \mathbb{K}$ applies:</span>
-<span id="cb1-229"><a aria-hidden="true" href="#cb1-229" tabindex="-1"></a></span>
-<span id="cb1-230"><a aria-hidden="true" href="#cb1-230" tabindex="-1"></a><span class="ss">1.  </span>**Vector addition (forms an abelian group)**:</span>
-<span id="cb1-231"><a aria-hidden="true" href="#cb1-231" tabindex="-1"></a><span class="ss">    - </span>Associativity: $$\forall \vec{u}, \vec{v}, \vec{w} \in V: (\vec{u} + \vec{v}) + \vec{w} = \vec{u} + (\vec{v} + \vec{w})$$</span>
-<span id="cb1-232"><a aria-hidden="true" href="#cb1-232" tabindex="-1"></a><span class="ss">    - </span>Commutativity: $$\forall \vec{u}, \vec{v} \in V: \vec{u} + \vec{v} = \vec{v} + \vec{u}$$</span>
-<span id="cb1-233"><a aria-hidden="true" href="#cb1-233" tabindex="-1"></a><span class="ss">    - </span>Neutral element: $$\exists \vec{0} \in V, \forall \vec{v} \in V: \vec{v} + \vec{0} = \vec{v} = \vec{0} + \vec{v}$$</span>
-<span id="cb1-234"><a aria-hidden="true" href="#cb1-234" tabindex="-1"></a><span class="ss">    - </span>Inverse element: $$\forall \vec{v} \in V \exists (-\vec{v}) \in V: \vec{v} + (-\vec{v}) = \vec{0} = (-\vec{v})+\vec{v}$$</span>
-<span id="cb1-235"><a aria-hidden="true" href="#cb1-235" tabindex="-1"></a></span>
-<span id="cb1-236"><a aria-hidden="true" href="#cb1-236" tabindex="-1"></a><span class="ss">2.  </span>**Scalar multiplication**:</span>
-<span id="cb1-237"><a aria-hidden="true" href="#cb1-237" tabindex="-1"></a><span class="ss">    - </span>Associativity: $$\forall a, b \in \mathbb{R}, \forall \vec{v} \in V: a(b\vec{v}) = (ab)\vec{v}$$</span>
-<span id="cb1-238"><a aria-hidden="true" href="#cb1-238" tabindex="-1"></a><span class="ss">    - </span>Neutral element: $$\forall \vec{v} \in V: 1 \cdot \vec{v} = \vec{v}$$</span>
-<span id="cb1-239"><a aria-hidden="true" href="#cb1-239" tabindex="-1"></a><span class="ss">    - </span>Distributivity (of vector/field addition):</span>
-<span id="cb1-240"><a aria-hidden="true" href="#cb1-240" tabindex="-1"></a>         $$\forall a \in \mathbb{R}, \forall \vec{u}, \vec{v} \in V: a(\vec{u} + \vec{v}) = a\vec{u} + a\vec{v}$$</span>
-<span id="cb1-241"><a aria-hidden="true" href="#cb1-241" tabindex="-1"></a>         $$\forall a, b \in \mathbb{R}, \forall \vec{v} \in V: (a+b)\vec{v} = a\vec{v} + b\vec{v}$$</span>
-<span id="cb1-242"><a aria-hidden="true" href="#cb1-242" tabindex="-1"></a>  </span>
-<span id="cb1-243"><a aria-hidden="true" href="#cb1-243" tabindex="-1"></a>The NumPy arrays that we use in this tutorial form such a vector space, together with element-wise addition and scalar multiplication. This constitutes one of the main differences, as it can be seen in this section that Python lists do not possess this property.</span>
-<span id="cb1-244"><a aria-hidden="true" href="#cb1-244" tabindex="-1"></a></span>
-<span id="cb1-245"><a aria-hidden="true" href="#cb1-245" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
-<span id="cb1-246"><a aria-hidden="true" href="#cb1-246" tabindex="-1"></a> </span>
-<span id="cb1-247"><a aria-hidden="true" href="#cb1-247" tabindex="-1"></a>***</span>
-<span id="cb1-248"><a aria-hidden="true" href="#cb1-248" tabindex="-1"></a><span class="fu">## 1.2.2. Vector Addition and Subtraction</span></span>
-<span id="cb1-249"><a aria-hidden="true" href="#cb1-249" tabindex="-1"></a> </span>
-<span id="cb1-250"><a aria-hidden="true" href="#cb1-250" tabindex="-1"></a>Mathematically, two vectors are added or subtracted by adding or subtracting their corresponding components. It is important that the vectors must have the same dimension.</span>
-<span id="cb1-251"><a aria-hidden="true" href="#cb1-251" tabindex="-1"></a></span>
-<span id="cb1-252"><a aria-hidden="true" href="#cb1-252" tabindex="-1"></a>$$ \vec{a} + \vec{b} = (a_1, a_2) + (b_1, b_2) = (a_1 + b_1, a_2 + b_2) $$</span>
-<span id="cb1-253"><a aria-hidden="true" href="#cb1-253" tabindex="-1"></a></span>
-<span id="cb1-254"><a aria-hidden="true" href="#cb1-254" tabindex="-1"></a>While the <span class="in">`+`</span> operator simply appends (concatenates) lists in Python, NumPy performs a true, element-wise addition.</span>
-<span id="cb1-255"><a aria-hidden="true" href="#cb1-255" tabindex="-1"></a></span>
-<span id="cb1-256"><a aria-hidden="true" href="#cb1-256" tabindex="-1"></a><span class="in">```{pyodide-python}</span></span>
-<span id="cb1-257"><a aria-hidden="true" href="#cb1-257" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-258"><a aria-hidden="true" href="#cb1-258" tabindex="-1"></a></span>
-<span id="cb1-259"><a aria-hidden="true" href="#cb1-259" tabindex="-1"></a><span class="co"># Vectors as Python lists</span></span>
-<span id="cb1-260"><a aria-hidden="true" href="#cb1-260" tabindex="-1"></a>a_list <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>]</span>
-<span id="cb1-261"><a aria-hidden="true" href="#cb1-261" tabindex="-1"></a>b_list <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
-<span id="cb1-262"><a aria-hidden="true" href="#cb1-262" tabindex="-1"></a></span>
-<span id="cb1-263"><a aria-hidden="true" href="#cb1-263" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Standard behavior for lists: </span><span class="sc">{</span>a_list <span class="op">+</span> b_list<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb1-264"><a aria-hidden="true" href="#cb1-264" tabindex="-1"></a></span>
-<span id="cb1-265"><a aria-hidden="true" href="#cb1-265" tabindex="-1"></a><span class="co"># Vectors as NumPy arrays</span></span>
-<span id="cb1-266"><a aria-hidden="true" href="#cb1-266" tabindex="-1"></a>a_np <span class="op">=</span> np.array(a_list)</span>
-<span id="cb1-267"><a aria-hidden="true" href="#cb1-267" tabindex="-1"></a>b_np <span class="op">=</span> np.array(b_list)</span>
-<span id="cb1-268"><a aria-hidden="true" href="#cb1-268" tabindex="-1"></a></span>
-<span id="cb1-269"><a aria-hidden="true" href="#cb1-269" tabindex="-1"></a><span class="co"># With NumPy, the correct element-wise addition is performed</span></span>
-<span id="cb1-270"><a aria-hidden="true" href="#cb1-270" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Element-wise addition with NumPy: </span><span class="sc">{</span>a_np <span class="op">+</span> b_np<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb1-271"><a aria-hidden="true" href="#cb1-271" tabindex="-1"></a></span>
-<span id="cb1-272"><a aria-hidden="true" href="#cb1-272" tabindex="-1"></a><span class="co"># The same applies to subtraction</span></span>
-<span id="cb1-273"><a aria-hidden="true" href="#cb1-273" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Subtraction with NumPy: </span><span class="sc">{</span>a_np <span class="op">-</span> b_np<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb1-274"><a aria-hidden="true" href="#cb1-274" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-275"><a aria-hidden="true" href="#cb1-275" tabindex="-1"></a></span>
-<span id="cb1-276"><a aria-hidden="true" href="#cb1-276" tabindex="-1"></a><span class="fu">### 1.2.2.1 Exercise: Vector Addition with Lists</span></span>
-<span id="cb1-277"><a aria-hidden="true" href="#cb1-277" tabindex="-1"></a></span>
-<span id="cb1-278"><a aria-hidden="true" href="#cb1-278" tabindex="-1"></a>**Exercise**:</span>
-<span id="cb1-279"><a aria-hidden="true" href="#cb1-279" tabindex="-1"></a>Complete the following code to add the two lists <span class="in">`a_list`</span> and <span class="in">`b_list`</span> element by element without using NumPy. The expected result is <span class="in">`[11, 22, 33]`</span>.</span>
-<span id="cb1-280"><a aria-hidden="true" href="#cb1-280" tabindex="-1"></a></span>
-<span id="cb1-281"><a aria-hidden="true" href="#cb1-281" tabindex="-1"></a><span class="in">```{pyodide-python}</span></span>
-<span id="cb1-282"><a aria-hidden="true" href="#cb1-282" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-283"><a aria-hidden="true" href="#cb1-283" tabindex="-1"></a></span>
-<span id="cb1-284"><a aria-hidden="true" href="#cb1-284" tabindex="-1"></a><span class="co"># Vectors as Python lists</span></span>
-<span id="cb1-285"><a aria-hidden="true" href="#cb1-285" tabindex="-1"></a>a_list <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>]</span>
-<span id="cb1-286"><a aria-hidden="true" href="#cb1-286" tabindex="-1"></a>b_list <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
-<span id="cb1-287"><a aria-hidden="true" href="#cb1-287" tabindex="-1"></a></span>
-<span id="cb1-288"><a aria-hidden="true" href="#cb1-288" tabindex="-1"></a><span class="co"># Your code here:</span></span>
-<span id="cb1-289"><a aria-hidden="true" href="#cb1-289" tabindex="-1"></a>sum_list <span class="op">=</span> [] <span class="co">#?</span></span>
-<span id="cb1-290"><a aria-hidden="true" href="#cb1-290" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-291"><a aria-hidden="true" href="#cb1-291" tabindex="-1"></a></span>
-<span id="cb1-292"><a aria-hidden="true" href="#cb1-292" tabindex="-1"></a>::: {.callout-tip collapse="true" title="Tips"}</span>
-<span id="cb1-293"><a aria-hidden="true" href="#cb1-293" tabindex="-1"></a><span class="ss">*   </span>**Element access:** You can access an element of a list via its index. The syntax for this is <span class="in">`list_name[index]`</span>, e.g., <span class="in">`a_list[0]`</span> returns the value <span class="in">`10`</span>.</span>
-<span id="cb1-294"><a aria-hidden="true" href="#cb1-294" tabindex="-1"></a><span class="ss">*   </span>**List length:** To determine the number of elements and ensure your loop runs correctly, use the function <span class="in">`len(list_name)`</span>. (A vector addition should only work if both vectors have the same length)</span>
-<span id="cb1-295"><a aria-hidden="true" href="#cb1-295" tabindex="-1"></a><span class="ss">*   </span>Now you have to find a way to add the individual elements to each other, which means you have to **iterate** over the elements.</span>
-<span id="cb1-296"><a aria-hidden="true" href="#cb1-296" tabindex="-1"></a><span class="ss">*   </span>**Iteration:** A <span class="in">`for`</span> loop in combination with <span class="in">`range()`</span> is ideal for iterating over the indices: <span class="in">`for i in range(len(a_list)):`</span>.</span>
-<span id="cb1-297"><a aria-hidden="true" href="#cb1-297" tabindex="-1"></a></span>
-<span id="cb1-298"><a aria-hidden="true" href="#cb1-298" tabindex="-1"></a>::: {.callout-caution collapse="true" title="Solution"}</span>
-<span id="cb1-299"><a aria-hidden="true" href="#cb1-299" tabindex="-1"></a>There are several ways to solve this task. </span>
-<span id="cb1-300"><a aria-hidden="true" href="#cb1-300" tabindex="-1"></a>With a <span class="in">`for loop`</span> using <span class="in">`range()`</span>:</span>
-<span id="cb1-301"><a aria-hidden="true" href="#cb1-301" tabindex="-1"></a></span>
-<span id="cb1-302"><a aria-hidden="true" href="#cb1-302" tabindex="-1"></a><span class="in">```{pyodide-python}</span></span>
-<span id="cb1-303"><a aria-hidden="true" href="#cb1-303" tabindex="-1"></a><span class="co"># Vectors as Python lists</span></span>
-<span id="cb1-304"><a aria-hidden="true" href="#cb1-304" tabindex="-1"></a>a_list <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>]</span>
-<span id="cb1-305"><a aria-hidden="true" href="#cb1-305" tabindex="-1"></a>b_list <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
-<span id="cb1-306"><a aria-hidden="true" href="#cb1-306" tabindex="-1"></a></span>
-<span id="cb1-307"><a aria-hidden="true" href="#cb1-307" tabindex="-1"></a><span class="co"># --- Solution with a for loop (direct implementation of the tips) ---</span></span>
-<span id="cb1-308"><a aria-hidden="true" href="#cb1-308" tabindex="-1"></a><span class="co"># 1. Initialize an empty list for the result</span></span>
-<span id="cb1-309"><a aria-hidden="true" href="#cb1-309" tabindex="-1"></a>sum_list_loop <span class="op">=</span> []</span>
-<span id="cb1-310"><a aria-hidden="true" href="#cb1-310" tabindex="-1"></a><span class="co"># 2. Iterate over the indices from 0 to the length of the list</span></span>
-<span id="cb1-311"><a aria-hidden="true" href="#cb1-311" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(a_list)):</span>
-<span id="cb1-312"><a aria-hidden="true" href="#cb1-312" tabindex="-1"></a>  <span class="co"># 3. Add the elements at index i and append them to the result list</span></span>
-<span id="cb1-313"><a aria-hidden="true" href="#cb1-313" tabindex="-1"></a>  sum_list_loop.append(a_list[i] <span class="op">+</span> b_list[i])</span>
-<span id="cb1-314"><a aria-hidden="true" href="#cb1-314" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Result with for loop: </span><span class="sc">{</span>sum_list_loop<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb1-315"><a aria-hidden="true" href="#cb1-315" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-316"><a aria-hidden="true" href="#cb1-316" tabindex="-1"></a></span>
-<span id="cb1-317"><a aria-hidden="true" href="#cb1-317" tabindex="-1"></a>::: {.callout-caution collapse="true" title="Elegant Solution"}</span>
-<span id="cb1-318"><a aria-hidden="true" href="#cb1-318" tabindex="-1"></a>With a List Comprehension:</span>
-<span id="cb1-319"><a aria-hidden="true" href="#cb1-319" tabindex="-1"></a>The most elegant method in Python is a **List Comprehension**. It executes the operation in a single, compact line.</span>
-<span id="cb1-320"><a aria-hidden="true" href="#cb1-320" tabindex="-1"></a></span>
-<span id="cb1-321"><a aria-hidden="true" href="#cb1-321" tabindex="-1"></a><span class="in">```{pyodide-python}</span></span>
-<span id="cb1-322"><a aria-hidden="true" href="#cb1-322" tabindex="-1"></a><span class="co"># Vectors as Python lists</span></span>
-<span id="cb1-323"><a aria-hidden="true" href="#cb1-323" tabindex="-1"></a>a_list <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>]</span>
-<span id="cb1-324"><a aria-hidden="true" href="#cb1-324" tabindex="-1"></a>b_list <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
-<span id="cb1-325"><a aria-hidden="true" href="#cb1-325" tabindex="-1"></a></span>
-<span id="cb1-326"><a aria-hidden="true" href="#cb1-326" tabindex="-1"></a><span class="co"># The list comprehension iterates over the indices (i) and creates a new list,</span></span>
-<span id="cb1-327"><a aria-hidden="true" href="#cb1-327" tabindex="-1"></a><span class="co"># by adding the elements of a_list and b_list at the respective index.</span></span>
-<span id="cb1-328"><a aria-hidden="true" href="#cb1-328" tabindex="-1"></a>sum_list <span class="op">=</span> [a_list[i] <span class="op">+</span> b_list[i] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(a_list))]</span>
-<span id="cb1-329"><a aria-hidden="true" href="#cb1-329" tabindex="-1"></a></span>
-<span id="cb1-330"><a aria-hidden="true" href="#cb1-330" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Result of the addition: </span><span class="sc">{</span>sum_list<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb1-331"><a aria-hidden="true" href="#cb1-331" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-332"><a aria-hidden="true" href="#cb1-332" tabindex="-1"></a></span>
-<span id="cb1-333"><a aria-hidden="true" href="#cb1-333" tabindex="-1"></a>As you can see, the difference is not dramatically large, but one is a three-line code and the other is a one-liner. If this is to be used more frequently, it can quickly make a difference.</span>
-<span id="cb1-334"><a aria-hidden="true" href="#cb1-334" tabindex="-1"></a>:::</span>
-<span id="cb1-335"><a aria-hidden="true" href="#cb1-335" tabindex="-1"></a></span>
-<span id="cb1-336"><a aria-hidden="true" href="#cb1-336" tabindex="-1"></a>:::</span>
-<span id="cb1-337"><a aria-hidden="true" href="#cb1-337" tabindex="-1"></a></span>
-<span id="cb1-338"><a aria-hidden="true" href="#cb1-338" tabindex="-1"></a>:::</span>
-<span id="cb1-339"><a aria-hidden="true" href="#cb1-339" tabindex="-1"></a></span>
-<span id="cb1-340"><a aria-hidden="true" href="#cb1-340" tabindex="-1"></a><span class="fu">## 1.2.3. Scalar Multiplication</span></span>
-<span id="cb1-341"><a aria-hidden="true" href="#cb1-341" tabindex="-1"></a></span>
-<span id="cb1-342"><a aria-hidden="true" href="#cb1-342" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span> </span>
-<span id="cb1-343"><a aria-hidden="true" href="#cb1-343" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span> Connection to the Vector Space <span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
-<span id="cb1-344"><a aria-hidden="true" href="#cb1-344" tabindex="-1"></a>The operations we perform with NumPy arrays fulfill all axioms of a vector space:</span>
-<span id="cb1-345"><a aria-hidden="true" href="#cb1-345" tabindex="-1"></a></span>
-<span id="cb1-346"><a aria-hidden="true" href="#cb1-346" tabindex="-1"></a><span class="ss">*   </span>**Vector addition (Abelian group)**: The <span class="in">`+`</span> operation for NumPy arrays is associative and commutative. There is a zero vector <span class="in">`np.zeros(...)`</span> and for every vector <span class="in">`v`</span> an inverse element (<span class="in">`-v`</span>). Thus, all conditions for an abelian group are met.</span>
-<span id="cb1-347"><a aria-hidden="true" href="#cb1-347" tabindex="-1"></a><span class="ss">*   </span>**Scalar multiplication**: The <span class="in">`*`</span> operation with a scalar also fulfills the necessary axioms:</span>
-<span id="cb1-348"><a aria-hidden="true" href="#cb1-348" tabindex="-1"></a><span class="ss">    - </span>**Associativity**: <span class="in">`a * (b * v_np)`</span> is the same as <span class="in">`(a * b) * v_np`</span>.</span>
-<span id="cb1-349"><a aria-hidden="true" href="#cb1-349" tabindex="-1"></a><span class="ss">    - </span>**Neutral element**: <span class="in">`1 * v_np`</span> yields <span class="in">`v_np`</span> again.</span>
-<span id="cb1-350"><a aria-hidden="true" href="#cb1-350" tabindex="-1"></a><span class="ss">    - </span>**Distributivity**: Both $a(\vec{u} + \vec{v}) = a\vec{u} + a\vec{v}$ and $(a+b)\vec{v} = a\vec{v} + b\vec{v}$ apply.</span>
-<span id="cb1-351"><a aria-hidden="true" href="#cb1-351" tabindex="-1"></a></span>
-<span id="cb1-352"><a aria-hidden="true" href="#cb1-352" tabindex="-1"></a>In summary, NumPy arrays with element-wise addition and scalar multiplication form the complete structure of a vector space over the real numbers ($\mathbb{R}$). This makes mathematical calculations easier with <span class="in">`numpy`</span> than with Python lists.</span>
-<span id="cb1-353"><a aria-hidden="true" href="#cb1-353" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
-<span id="cb1-354"><a aria-hidden="true" href="#cb1-354" tabindex="-1"></a></span>
-<span id="cb1-355"><a aria-hidden="true" href="#cb1-355" tabindex="-1"></a>In scalar multiplication, a vector is multiplied by a single number (a scalar). Each component of the vector is multiplied by the scalar.</span>
-<span id="cb1-356"><a aria-hidden="true" href="#cb1-356" tabindex="-1"></a></span>
-<span id="cb1-357"><a aria-hidden="true" href="#cb1-357" tabindex="-1"></a>$$</span>
-<span id="cb1-358"><a aria-hidden="true" href="#cb1-358" tabindex="-1"></a>k \cdot \vec{a} = k \cdot (a_1,a_2) = (k \cdot a_1 ,k \cdot a_2)</span>
-<span id="cb1-359"><a aria-hidden="true" href="#cb1-359" tabindex="-1"></a>$$</span>
-<span id="cb1-360"><a aria-hidden="true" href="#cb1-360" tabindex="-1"></a></span>
-<span id="cb1-361"><a aria-hidden="true" href="#cb1-361" tabindex="-1"></a>Here again, the advantage of NumPy becomes apparent. The <span class="in">`*`</span> operator with lists repeats the list, while with NumPy arrays it performs the correct mathematical operation.</span>
-<span id="cb1-362"><a aria-hidden="true" href="#cb1-362" tabindex="-1"></a></span>
-<span id="cb1-363"><a aria-hidden="true" href="#cb1-363" tabindex="-1"></a><span class="in">```{pyodide-python}</span></span>
-<span id="cb1-364"><a aria-hidden="true" href="#cb1-364" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-365"><a aria-hidden="true" href="#cb1-365" tabindex="-1"></a></span>
-<span id="cb1-366"><a aria-hidden="true" href="#cb1-366" tabindex="-1"></a>scalar <span class="op">=</span> <span class="dv">3</span></span>
-<span id="cb1-367"><a aria-hidden="true" href="#cb1-367" tabindex="-1"></a>a_list <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
-<span id="cb1-368"><a aria-hidden="true" href="#cb1-368" tabindex="-1"></a>a_np <span class="op">=</span> np.array(a_list)</span>
-<span id="cb1-369"><a aria-hidden="true" href="#cb1-369" tabindex="-1"></a></span>
-<span id="cb1-370"><a aria-hidden="true" href="#cb1-370" tabindex="-1"></a><span class="co"># With lists: The * operator repeats the list</span></span>
-<span id="cb1-371"><a aria-hidden="true" href="#cb1-371" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Standard behavior for lists: </span><span class="sc">{</span>a_list <span class="op">*</span> scalar<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb1-372"><a aria-hidden="true" href="#cb1-372" tabindex="-1"></a></span>
-<span id="cb1-373"><a aria-hidden="true" href="#cb1-373" tabindex="-1"></a><span class="co"># With NumPy: The * operator performs scalar multiplication</span></span>
-<span id="cb1-374"><a aria-hidden="true" href="#cb1-374" tabindex="-1"></a>product_np <span class="op">=</span> a_np <span class="op">*</span> scalar</span>
-<span id="cb1-375"><a aria-hidden="true" href="#cb1-375" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Scalar multiplication with NumPy: </span><span class="sc">{</span>product_np<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb1-376"><a aria-hidden="true" href="#cb1-376" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-377"><a aria-hidden="true" href="#cb1-377" tabindex="-1"></a></span>
-<span id="cb1-378"><a aria-hidden="true" href="#cb1-378" tabindex="-1"></a><span class="fu">## 1.2.4. Element-wise Multiplication (Hadamard Product)</span></span>
-<span id="cb1-379"><a aria-hidden="true" href="#cb1-379" tabindex="-1"></a></span>
-<span id="cb1-380"><a aria-hidden="true" href="#cb1-380" tabindex="-1"></a>Here, the corresponding components of two vectors are multiplied together. The result is again a vector of the same dimension.  </span>
-<span id="cb1-381"><a aria-hidden="true" href="#cb1-381" tabindex="-1"></a>_This means, just like with addition, this product only works if the vectors have the same dimension._</span>
-<span id="cb1-382"><a aria-hidden="true" href="#cb1-382" tabindex="-1"></a></span>
-<span id="cb1-383"><a aria-hidden="true" href="#cb1-383" tabindex="-1"></a>While this operation is not even defined for normal Python lists and triggers an error, it is intuitively performed in NumPy using the <span class="in">`*`</span> operator.</span>
-<span id="cb1-384"><a aria-hidden="true" href="#cb1-384" tabindex="-1"></a></span>
-<span id="cb1-385"><a aria-hidden="true" href="#cb1-385" tabindex="-1"></a><span class="in">```{pyodide-python}</span></span>
-<span id="cb1-386"><a aria-hidden="true" href="#cb1-386" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-387"><a aria-hidden="true" href="#cb1-387" tabindex="-1"></a></span>
-<span id="cb1-388"><a aria-hidden="true" href="#cb1-388" tabindex="-1"></a><span class="co"># Vectors as Python lists</span></span>
-<span id="cb1-389"><a aria-hidden="true" href="#cb1-389" tabindex="-1"></a>a_list <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>]</span>
-<span id="cb1-390"><a aria-hidden="true" href="#cb1-390" tabindex="-1"></a>b_list <span class="op">=</span> [<span class="dv">5</span>, <span class="dv">10</span>, <span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb1-391"><a aria-hidden="true" href="#cb1-391" tabindex="-1"></a></span>
-<span id="cb1-392"><a aria-hidden="true" href="#cb1-392" tabindex="-1"></a><span class="co"># The * operator is not defined for the multiplication of two lists</span></span>
-<span id="cb1-393"><a aria-hidden="true" href="#cb1-393" tabindex="-1"></a><span class="co"># and leads to a TypeError.</span></span>
-<span id="cb1-394"><a aria-hidden="true" href="#cb1-394" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb1-395"><a aria-hidden="true" href="#cb1-395" tabindex="-1"></a>    <span class="bu">print</span>(a_list <span class="op">*</span> b_list)</span>
-<span id="cb1-396"><a aria-hidden="true" href="#cb1-396" tabindex="-1"></a><span class="cf">except</span> <span class="pp">TypeError</span> <span class="im">as</span> e:</span>
-<span id="cb1-397"><a aria-hidden="true" href="#cb1-397" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Standard behavior for lists: Triggers an error"</span>)</span>
-<span id="cb1-398"><a aria-hidden="true" href="#cb1-398" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"-&gt; </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb1-399"><a aria-hidden="true" href="#cb1-399" tabindex="-1"></a></span>
-<span id="cb1-400"><a aria-hidden="true" href="#cb1-400" tabindex="-1"></a><span class="co"># Vectors as NumPy arrays</span></span>
-<span id="cb1-401"><a aria-hidden="true" href="#cb1-401" tabindex="-1"></a>a_np <span class="op">=</span> np.array(a_list)</span>
-<span id="cb1-402"><a aria-hidden="true" href="#cb1-402" tabindex="-1"></a>b_np <span class="op">=</span> np.array(b_list)</span>
-<span id="cb1-403"><a aria-hidden="true" href="#cb1-403" tabindex="-1"></a></span>
-<span id="cb1-404"><a aria-hidden="true" href="#cb1-404" tabindex="-1"></a><span class="co"># With NumPy, element-wise multiplication works as expected</span></span>
-<span id="cb1-405"><a aria-hidden="true" href="#cb1-405" tabindex="-1"></a>product_np <span class="op">=</span> a_np <span class="op">*</span> b_np</span>
-<span id="cb1-406"><a aria-hidden="true" href="#cb1-406" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Element-wise product with NumPy: </span><span class="sc">{</span>product_np<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb1-407"><a aria-hidden="true" href="#cb1-407" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-408"><a aria-hidden="true" href="#cb1-408" tabindex="-1"></a></span>
-<span id="cb1-409"><a aria-hidden="true" href="#cb1-409" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
-<span id="cb1-410"><a aria-hidden="true" href="#cb1-410" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span> The Advantages of NumPy <span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
-<span id="cb1-411"><a aria-hidden="true" href="#cb1-411" tabindex="-1"></a>In this section, we have learned the following advantages of <span class="in">`numpy`</span> over lists:</span>
-<span id="cb1-412"><a aria-hidden="true" href="#cb1-412" tabindex="-1"></a></span>
-<span id="cb1-413"><a aria-hidden="true" href="#cb1-413" tabindex="-1"></a><span class="ss">*   </span>**Intuitive, mathematical behavior**: The standard operators (<span class="in">`+`</span>, <span class="in">`-`</span>, <span class="in">`*`</span>) perform the correct, element-wise vector operations instead of concatenating lists, repeating them, or generating errors.</span>
-<span id="cb1-414"><a aria-hidden="true" href="#cb1-414" tabindex="-1"></a></span>
-<span id="cb1-415"><a aria-hidden="true" href="#cb1-415" tabindex="-1"></a><span class="ss">*   </span>**Shorter and more readable code**: A single, clear operation like <span class="in">`a_np + b_np`</span> replaces multi-line <span class="in">`for`</span> loops or more complex list comprehensions that would be necessary when using standard lists.</span>
-<span id="cb1-416"><a aria-hidden="true" href="#cb1-416" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
-<span id="cb1-417"><a aria-hidden="true" href="#cb1-417" tabindex="-1"></a></span>
-<span id="cb1-418"><a aria-hidden="true" href="#cb1-418" tabindex="-1"></a>In the next section, you will learn about another important operation: the Dot Product.</span>
-<span id="cb1-419"><a aria-hidden="true" href="#cb1-419" tabindex="-1"></a></span>
-<span id="cb1-420"><a aria-hidden="true" href="#cb1-420" tabindex="-1"></a>***</span>
-<span id="cb1-421"><a aria-hidden="true" href="#cb1-421" tabindex="-1"></a>::::</span></code></pre></div><button class="code-copy-button" data-in-quarto-modal="" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<span id="cb1-217"><a aria-hidden="true" href="#cb1-217" tabindex="-1"></a><span class="fu"># 1.2. Vector Operations</span></span>
+<span id="cb1-218"><a aria-hidden="true" href="#cb1-218" tabindex="-1"></a></span>
+<span id="cb1-219"><a aria-hidden="true" href="#cb1-219" tabindex="-1"></a>Now that you have learned how to create vectors in Python in the last section, let's take a look at what you can do with them. In this chapter, you will learn the basic vector operations: addition, subtraction, and multiplication with scalars, as well as the multiplication of vectors with each other and the condition that must be met for this. </span>
+<span id="cb1-220"><a aria-hidden="true" href="#cb1-220" tabindex="-1"></a></span>
+<span id="cb1-221"><a aria-hidden="true" href="#cb1-221" tabindex="-1"></a>This will illustrate the crucial difference between normal Python lists and NumPy arrays. You will see why NumPy is the tool of choice for linear algebra in Python.</span>
+<span id="cb1-222"><a aria-hidden="true" href="#cb1-222" tabindex="-1"></a></span>
+<span id="cb1-223"><a aria-hidden="true" href="#cb1-223" tabindex="-1"></a><span class="fu">## 1.2.1. Mathematical Foundations: The Vector Space</span></span>
+<span id="cb1-224"><a aria-hidden="true" href="#cb1-224" tabindex="-1"></a></span>
+<span id="cb1-225"><a aria-hidden="true" href="#cb1-225" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-226"><a aria-hidden="true" href="#cb1-226" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span> Definition of a Vector Space (If you are no longer quite sure of the axioms, click here!) <span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb1-227"><a aria-hidden="true" href="#cb1-227" tabindex="-1"></a></span>
+<span id="cb1-228"><a aria-hidden="true" href="#cb1-228" tabindex="-1"></a>Let $V$ be a set, $(K, +, \cdot)$ a field, $\oplus: V \times V \to V$ an *internal binary operation*, called **vector addition**, and $\odot: \mathbb{K} \times V \to V$ an *external binary operation*, called **scalar multiplication**.  </span>
+<span id="cb1-229"><a aria-hidden="true" href="#cb1-229" tabindex="-1"></a>Then $(V,\oplus,\odot)$ is called a vector space over the field $\mathbb{K}$, or briefly a $\mathbb{K}$-vector space, if $\forall \vec{u}, \vec{v}, \vec{w} \in V$ and $\forall a, b \in \mathbb{K}$ applies:</span>
+<span id="cb1-230"><a aria-hidden="true" href="#cb1-230" tabindex="-1"></a></span>
+<span id="cb1-231"><a aria-hidden="true" href="#cb1-231" tabindex="-1"></a><span class="ss">1.  </span>**Vector addition (forms an abelian group)**:</span>
+<span id="cb1-232"><a aria-hidden="true" href="#cb1-232" tabindex="-1"></a><span class="ss">    - </span>Associativity: $$\forall \vec{u}, \vec{v}, \vec{w} \in V: (\vec{u} + \vec{v}) + \vec{w} = \vec{u} + (\vec{v} + \vec{w})$$</span>
+<span id="cb1-233"><a aria-hidden="true" href="#cb1-233" tabindex="-1"></a><span class="ss">    - </span>Commutativity: $$\forall \vec{u}, \vec{v} \in V: \vec{u} + \vec{v} = \vec{v} + \vec{u}$$</span>
+<span id="cb1-234"><a aria-hidden="true" href="#cb1-234" tabindex="-1"></a><span class="ss">    - </span>Neutral element: $$\exists \vec{0} \in V, \forall \vec{v} \in V: \vec{v} + \vec{0} = \vec{v} = \vec{0} + \vec{v}$$</span>
+<span id="cb1-235"><a aria-hidden="true" href="#cb1-235" tabindex="-1"></a><span class="ss">    - </span>Inverse element: $$\forall \vec{v} \in V \exists (-\vec{v}) \in V: \vec{v} + (-\vec{v}) = \vec{0} = (-\vec{v})+\vec{v}$$</span>
+<span id="cb1-236"><a aria-hidden="true" href="#cb1-236" tabindex="-1"></a></span>
+<span id="cb1-237"><a aria-hidden="true" href="#cb1-237" tabindex="-1"></a><span class="ss">2.  </span>**Scalar multiplication**:</span>
+<span id="cb1-238"><a aria-hidden="true" href="#cb1-238" tabindex="-1"></a><span class="ss">    - </span>Associativity: $$\forall a, b \in \mathbb{R}, \forall \vec{v} \in V: a(b\vec{v}) = (ab)\vec{v}$$</span>
+<span id="cb1-239"><a aria-hidden="true" href="#cb1-239" tabindex="-1"></a><span class="ss">    - </span>Neutral element: $$\forall \vec{v} \in V: 1 \cdot \vec{v} = \vec{v}$$</span>
+<span id="cb1-240"><a aria-hidden="true" href="#cb1-240" tabindex="-1"></a><span class="ss">    - </span>Distributivity (of vector/field addition):</span>
+<span id="cb1-241"><a aria-hidden="true" href="#cb1-241" tabindex="-1"></a>         $$\forall a \in \mathbb{R}, \forall \vec{u}, \vec{v} \in V: a(\vec{u} + \vec{v}) = a\vec{u} + a\vec{v}$$</span>
+<span id="cb1-242"><a aria-hidden="true" href="#cb1-242" tabindex="-1"></a>         $$\forall a, b \in \mathbb{R}, \forall \vec{v} \in V: (a+b)\vec{v} = a\vec{v} + b\vec{v}$$</span>
+<span id="cb1-243"><a aria-hidden="true" href="#cb1-243" tabindex="-1"></a>  </span>
+<span id="cb1-244"><a aria-hidden="true" href="#cb1-244" tabindex="-1"></a>The NumPy arrays that we use in this tutorial form such a vector space, together with element-wise addition and scalar multiplication. This constitutes one of the main differences, as it can be seen in this section that Python lists do not possess this property.</span>
+<span id="cb1-245"><a aria-hidden="true" href="#cb1-245" tabindex="-1"></a></span>
+<span id="cb1-246"><a aria-hidden="true" href="#cb1-246" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-247"><a aria-hidden="true" href="#cb1-247" tabindex="-1"></a> </span>
+<span id="cb1-248"><a aria-hidden="true" href="#cb1-248" tabindex="-1"></a>***</span>
+<span id="cb1-249"><a aria-hidden="true" href="#cb1-249" tabindex="-1"></a><span class="fu">## 1.2.2. Vector Addition and Subtraction</span></span>
+<span id="cb1-250"><a aria-hidden="true" href="#cb1-250" tabindex="-1"></a> </span>
+<span id="cb1-251"><a aria-hidden="true" href="#cb1-251" tabindex="-1"></a>Mathematically, two vectors are added or subtracted by adding or subtracting their corresponding components. It is important that the vectors must have the same dimension.</span>
+<span id="cb1-252"><a aria-hidden="true" href="#cb1-252" tabindex="-1"></a></span>
+<span id="cb1-253"><a aria-hidden="true" href="#cb1-253" tabindex="-1"></a>$$ \vec{a} + \vec{b} = (a_1, a_2) + (b_1, b_2) = (a_1 + b_1, a_2 + b_2) $$</span>
+<span id="cb1-254"><a aria-hidden="true" href="#cb1-254" tabindex="-1"></a></span>
+<span id="cb1-255"><a aria-hidden="true" href="#cb1-255" tabindex="-1"></a>While the <span class="in">`+`</span> operator simply appends (concatenates) lists in Python, NumPy performs a true, element-wise addition.</span>
+<span id="cb1-256"><a aria-hidden="true" href="#cb1-256" tabindex="-1"></a></span>
+<span id="cb1-257"><a aria-hidden="true" href="#cb1-257" tabindex="-1"></a><span class="in">```{pyodide-python}</span></span>
+<span id="cb1-258"><a aria-hidden="true" href="#cb1-258" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-259"><a aria-hidden="true" href="#cb1-259" tabindex="-1"></a></span>
+<span id="cb1-260"><a aria-hidden="true" href="#cb1-260" tabindex="-1"></a><span class="co"># Vectors as Python lists</span></span>
+<span id="cb1-261"><a aria-hidden="true" href="#cb1-261" tabindex="-1"></a>a_list <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>]</span>
+<span id="cb1-262"><a aria-hidden="true" href="#cb1-262" tabindex="-1"></a>b_list <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb1-263"><a aria-hidden="true" href="#cb1-263" tabindex="-1"></a></span>
+<span id="cb1-264"><a aria-hidden="true" href="#cb1-264" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Standard behavior for lists: </span><span class="sc">{</span>a_list <span class="op">+</span> b_list<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-265"><a aria-hidden="true" href="#cb1-265" tabindex="-1"></a></span>
+<span id="cb1-266"><a aria-hidden="true" href="#cb1-266" tabindex="-1"></a><span class="co"># Vectors as NumPy arrays</span></span>
+<span id="cb1-267"><a aria-hidden="true" href="#cb1-267" tabindex="-1"></a>a_np <span class="op">=</span> np.array(a_list)</span>
+<span id="cb1-268"><a aria-hidden="true" href="#cb1-268" tabindex="-1"></a>b_np <span class="op">=</span> np.array(b_list)</span>
+<span id="cb1-269"><a aria-hidden="true" href="#cb1-269" tabindex="-1"></a></span>
+<span id="cb1-270"><a aria-hidden="true" href="#cb1-270" tabindex="-1"></a><span class="co"># With NumPy, the correct element-wise addition is performed</span></span>
+<span id="cb1-271"><a aria-hidden="true" href="#cb1-271" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Element-wise addition with NumPy: </span><span class="sc">{</span>a_np <span class="op">+</span> b_np<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-272"><a aria-hidden="true" href="#cb1-272" tabindex="-1"></a></span>
+<span id="cb1-273"><a aria-hidden="true" href="#cb1-273" tabindex="-1"></a><span class="co"># The same applies to subtraction</span></span>
+<span id="cb1-274"><a aria-hidden="true" href="#cb1-274" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Subtraction with NumPy: </span><span class="sc">{</span>a_np <span class="op">-</span> b_np<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-275"><a aria-hidden="true" href="#cb1-275" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-276"><a aria-hidden="true" href="#cb1-276" tabindex="-1"></a></span>
+<span id="cb1-277"><a aria-hidden="true" href="#cb1-277" tabindex="-1"></a><span class="fu">### 1.2.2.1 Exercise: Vector Addition with Lists</span></span>
+<span id="cb1-278"><a aria-hidden="true" href="#cb1-278" tabindex="-1"></a></span>
+<span id="cb1-279"><a aria-hidden="true" href="#cb1-279" tabindex="-1"></a>**Exercise**:</span>
+<span id="cb1-280"><a aria-hidden="true" href="#cb1-280" tabindex="-1"></a>Complete the following code to add the two lists <span class="in">`a_list`</span> and <span class="in">`b_list`</span> element by element without using NumPy. The expected result is <span class="in">`[11, 22, 33]`</span>.</span>
+<span id="cb1-281"><a aria-hidden="true" href="#cb1-281" tabindex="-1"></a></span>
+<span id="cb1-282"><a aria-hidden="true" href="#cb1-282" tabindex="-1"></a><span class="in">```{pyodide-python}</span></span>
+<span id="cb1-283"><a aria-hidden="true" href="#cb1-283" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-284"><a aria-hidden="true" href="#cb1-284" tabindex="-1"></a></span>
+<span id="cb1-285"><a aria-hidden="true" href="#cb1-285" tabindex="-1"></a><span class="co"># Vectors as Python lists</span></span>
+<span id="cb1-286"><a aria-hidden="true" href="#cb1-286" tabindex="-1"></a>a_list <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>]</span>
+<span id="cb1-287"><a aria-hidden="true" href="#cb1-287" tabindex="-1"></a>b_list <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb1-288"><a aria-hidden="true" href="#cb1-288" tabindex="-1"></a></span>
+<span id="cb1-289"><a aria-hidden="true" href="#cb1-289" tabindex="-1"></a><span class="co"># Your code here:</span></span>
+<span id="cb1-290"><a aria-hidden="true" href="#cb1-290" tabindex="-1"></a>sum_list <span class="op">=</span> [] <span class="co">#?</span></span>
+<span id="cb1-291"><a aria-hidden="true" href="#cb1-291" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-292"><a aria-hidden="true" href="#cb1-292" tabindex="-1"></a></span>
+<span id="cb1-293"><a aria-hidden="true" href="#cb1-293" tabindex="-1"></a>::: {.callout-tip collapse="true" title="Tips"}</span>
+<span id="cb1-294"><a aria-hidden="true" href="#cb1-294" tabindex="-1"></a><span class="ss">*   </span>**Element access:** You can access an element of a list via its index. The syntax for this is <span class="in">`list_name[index]`</span>, e.g., <span class="in">`a_list[0]`</span> returns the value <span class="in">`10`</span>.</span>
+<span id="cb1-295"><a aria-hidden="true" href="#cb1-295" tabindex="-1"></a><span class="ss">*   </span>**List length:** To determine the number of elements and ensure your loop runs correctly, use the function <span class="in">`len(list_name)`</span>. (A vector addition should only work if both vectors have the same length)</span>
+<span id="cb1-296"><a aria-hidden="true" href="#cb1-296" tabindex="-1"></a><span class="ss">*   </span>Now you have to find a way to add the individual elements to each other, which means you have to **iterate** over the elements.</span>
+<span id="cb1-297"><a aria-hidden="true" href="#cb1-297" tabindex="-1"></a><span class="ss">*   </span>**Iteration:** A <span class="in">`for`</span> loop in combination with <span class="in">`range()`</span> is ideal for iterating over the indices: <span class="in">`for i in range(len(a_list)):`</span>.</span>
+<span id="cb1-298"><a aria-hidden="true" href="#cb1-298" tabindex="-1"></a></span>
+<span id="cb1-299"><a aria-hidden="true" href="#cb1-299" tabindex="-1"></a>::: {.callout-caution collapse="true" title="Solution"}</span>
+<span id="cb1-300"><a aria-hidden="true" href="#cb1-300" tabindex="-1"></a>There are several ways to solve this task. </span>
+<span id="cb1-301"><a aria-hidden="true" href="#cb1-301" tabindex="-1"></a>With a <span class="in">`for loop`</span> using <span class="in">`range()`</span>:</span>
+<span id="cb1-302"><a aria-hidden="true" href="#cb1-302" tabindex="-1"></a></span>
+<span id="cb1-303"><a aria-hidden="true" href="#cb1-303" tabindex="-1"></a><span class="in">```{pyodide-python}</span></span>
+<span id="cb1-304"><a aria-hidden="true" href="#cb1-304" tabindex="-1"></a><span class="co"># Vectors as Python lists</span></span>
+<span id="cb1-305"><a aria-hidden="true" href="#cb1-305" tabindex="-1"></a>a_list <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>]</span>
+<span id="cb1-306"><a aria-hidden="true" href="#cb1-306" tabindex="-1"></a>b_list <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb1-307"><a aria-hidden="true" href="#cb1-307" tabindex="-1"></a></span>
+<span id="cb1-308"><a aria-hidden="true" href="#cb1-308" tabindex="-1"></a><span class="co"># --- Solution with a for loop (direct implementation of the tips) ---</span></span>
+<span id="cb1-309"><a aria-hidden="true" href="#cb1-309" tabindex="-1"></a><span class="co"># 1. Initialize an empty list for the result</span></span>
+<span id="cb1-310"><a aria-hidden="true" href="#cb1-310" tabindex="-1"></a>sum_list_loop <span class="op">=</span> []</span>
+<span id="cb1-311"><a aria-hidden="true" href="#cb1-311" tabindex="-1"></a><span class="co"># 2. Iterate over the indices from 0 to the length of the list</span></span>
+<span id="cb1-312"><a aria-hidden="true" href="#cb1-312" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(a_list)):</span>
+<span id="cb1-313"><a aria-hidden="true" href="#cb1-313" tabindex="-1"></a>  <span class="co"># 3. Add the elements at index i and append them to the result list</span></span>
+<span id="cb1-314"><a aria-hidden="true" href="#cb1-314" tabindex="-1"></a>  sum_list_loop.append(a_list[i] <span class="op">+</span> b_list[i])</span>
+<span id="cb1-315"><a aria-hidden="true" href="#cb1-315" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Result with for loop: </span><span class="sc">{</span>sum_list_loop<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-316"><a aria-hidden="true" href="#cb1-316" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-317"><a aria-hidden="true" href="#cb1-317" tabindex="-1"></a></span>
+<span id="cb1-318"><a aria-hidden="true" href="#cb1-318" tabindex="-1"></a>::: {.callout-caution collapse="true" title="Elegant Solution"}</span>
+<span id="cb1-319"><a aria-hidden="true" href="#cb1-319" tabindex="-1"></a>With a List Comprehension:</span>
+<span id="cb1-320"><a aria-hidden="true" href="#cb1-320" tabindex="-1"></a>The most elegant method in Python is a **List Comprehension**. It executes the operation in a single, compact line.</span>
+<span id="cb1-321"><a aria-hidden="true" href="#cb1-321" tabindex="-1"></a></span>
+<span id="cb1-322"><a aria-hidden="true" href="#cb1-322" tabindex="-1"></a><span class="in">```{pyodide-python}</span></span>
+<span id="cb1-323"><a aria-hidden="true" href="#cb1-323" tabindex="-1"></a><span class="co"># Vectors as Python lists</span></span>
+<span id="cb1-324"><a aria-hidden="true" href="#cb1-324" tabindex="-1"></a>a_list <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>]</span>
+<span id="cb1-325"><a aria-hidden="true" href="#cb1-325" tabindex="-1"></a>b_list <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb1-326"><a aria-hidden="true" href="#cb1-326" tabindex="-1"></a></span>
+<span id="cb1-327"><a aria-hidden="true" href="#cb1-327" tabindex="-1"></a><span class="co"># The list comprehension iterates over the indices (i) and creates a new list,</span></span>
+<span id="cb1-328"><a aria-hidden="true" href="#cb1-328" tabindex="-1"></a><span class="co"># by adding the elements of a_list and b_list at the respective index.</span></span>
+<span id="cb1-329"><a aria-hidden="true" href="#cb1-329" tabindex="-1"></a>sum_list <span class="op">=</span> [a_list[i] <span class="op">+</span> b_list[i] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(a_list))]</span>
+<span id="cb1-330"><a aria-hidden="true" href="#cb1-330" tabindex="-1"></a></span>
+<span id="cb1-331"><a aria-hidden="true" href="#cb1-331" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Result of the addition: </span><span class="sc">{</span>sum_list<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-332"><a aria-hidden="true" href="#cb1-332" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-333"><a aria-hidden="true" href="#cb1-333" tabindex="-1"></a></span>
+<span id="cb1-334"><a aria-hidden="true" href="#cb1-334" tabindex="-1"></a>As you can see, the difference is not dramatically large, but one is a three-line code and the other is a one-liner. If this is to be used more frequently, it can quickly make a difference.</span>
+<span id="cb1-335"><a aria-hidden="true" href="#cb1-335" tabindex="-1"></a>:::</span>
+<span id="cb1-336"><a aria-hidden="true" href="#cb1-336" tabindex="-1"></a></span>
+<span id="cb1-337"><a aria-hidden="true" href="#cb1-337" tabindex="-1"></a>:::</span>
+<span id="cb1-338"><a aria-hidden="true" href="#cb1-338" tabindex="-1"></a></span>
+<span id="cb1-339"><a aria-hidden="true" href="#cb1-339" tabindex="-1"></a>:::</span>
+<span id="cb1-340"><a aria-hidden="true" href="#cb1-340" tabindex="-1"></a></span>
+<span id="cb1-341"><a aria-hidden="true" href="#cb1-341" tabindex="-1"></a><span class="fu">## 1.2.3. Scalar Multiplication</span></span>
+<span id="cb1-342"><a aria-hidden="true" href="#cb1-342" tabindex="-1"></a></span>
+<span id="cb1-343"><a aria-hidden="true" href="#cb1-343" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span> </span>
+<span id="cb1-344"><a aria-hidden="true" href="#cb1-344" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span> Connection to the Vector Space <span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb1-345"><a aria-hidden="true" href="#cb1-345" tabindex="-1"></a>The operations we perform with NumPy arrays fulfill all axioms of a vector space:</span>
+<span id="cb1-346"><a aria-hidden="true" href="#cb1-346" tabindex="-1"></a></span>
+<span id="cb1-347"><a aria-hidden="true" href="#cb1-347" tabindex="-1"></a><span class="ss">*   </span>**Vector addition (Abelian group)**: The <span class="in">`+`</span> operation for NumPy arrays is associative and commutative. There is a zero vector <span class="in">`np.zeros(...)`</span> and for every vector <span class="in">`v`</span> an inverse element (<span class="in">`-v`</span>). Thus, all conditions for an abelian group are met.</span>
+<span id="cb1-348"><a aria-hidden="true" href="#cb1-348" tabindex="-1"></a><span class="ss">*   </span>**Scalar multiplication**: The <span class="in">`*`</span> operation with a scalar also fulfills the necessary axioms:</span>
+<span id="cb1-349"><a aria-hidden="true" href="#cb1-349" tabindex="-1"></a><span class="ss">    - </span>**Associativity**: <span class="in">`a * (b * v_np)`</span> is the same as <span class="in">`(a * b) * v_np`</span>.</span>
+<span id="cb1-350"><a aria-hidden="true" href="#cb1-350" tabindex="-1"></a><span class="ss">    - </span>**Neutral element**: <span class="in">`1 * v_np`</span> yields <span class="in">`v_np`</span> again.</span>
+<span id="cb1-351"><a aria-hidden="true" href="#cb1-351" tabindex="-1"></a><span class="ss">    - </span>**Distributivity**: Both $a(\vec{u} + \vec{v}) = a\vec{u} + a\vec{v}$ and $(a+b)\vec{v} = a\vec{v} + b\vec{v}$ apply.</span>
+<span id="cb1-352"><a aria-hidden="true" href="#cb1-352" tabindex="-1"></a></span>
+<span id="cb1-353"><a aria-hidden="true" href="#cb1-353" tabindex="-1"></a>In summary, NumPy arrays with element-wise addition and scalar multiplication form the complete structure of a vector space over the real numbers ($\mathbb{R}$). This makes mathematical calculations easier with <span class="in">`numpy`</span> than with Python lists.</span>
+<span id="cb1-354"><a aria-hidden="true" href="#cb1-354" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-355"><a aria-hidden="true" href="#cb1-355" tabindex="-1"></a></span>
+<span id="cb1-356"><a aria-hidden="true" href="#cb1-356" tabindex="-1"></a>In scalar multiplication, a vector is multiplied by a single number (a scalar). Each component of the vector is multiplied by the scalar.</span>
+<span id="cb1-357"><a aria-hidden="true" href="#cb1-357" tabindex="-1"></a></span>
+<span id="cb1-358"><a aria-hidden="true" href="#cb1-358" tabindex="-1"></a>$$</span>
+<span id="cb1-359"><a aria-hidden="true" href="#cb1-359" tabindex="-1"></a>k \cdot \vec{a} = k \cdot (a_1,a_2) = (k \cdot a_1 ,k \cdot a_2)</span>
+<span id="cb1-360"><a aria-hidden="true" href="#cb1-360" tabindex="-1"></a>$$</span>
+<span id="cb1-361"><a aria-hidden="true" href="#cb1-361" tabindex="-1"></a></span>
+<span id="cb1-362"><a aria-hidden="true" href="#cb1-362" tabindex="-1"></a>Here again, the advantage of NumPy becomes apparent. The <span class="in">`*`</span> operator with lists repeats the list, while with NumPy arrays it performs the correct mathematical operation.</span>
+<span id="cb1-363"><a aria-hidden="true" href="#cb1-363" tabindex="-1"></a></span>
+<span id="cb1-364"><a aria-hidden="true" href="#cb1-364" tabindex="-1"></a><span class="in">```{pyodide-python}</span></span>
+<span id="cb1-365"><a aria-hidden="true" href="#cb1-365" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-366"><a aria-hidden="true" href="#cb1-366" tabindex="-1"></a></span>
+<span id="cb1-367"><a aria-hidden="true" href="#cb1-367" tabindex="-1"></a>scalar <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb1-368"><a aria-hidden="true" href="#cb1-368" tabindex="-1"></a>a_list <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb1-369"><a aria-hidden="true" href="#cb1-369" tabindex="-1"></a>a_np <span class="op">=</span> np.array(a_list)</span>
+<span id="cb1-370"><a aria-hidden="true" href="#cb1-370" tabindex="-1"></a></span>
+<span id="cb1-371"><a aria-hidden="true" href="#cb1-371" tabindex="-1"></a><span class="co"># With lists: The * operator repeats the list</span></span>
+<span id="cb1-372"><a aria-hidden="true" href="#cb1-372" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Standard behavior for lists: </span><span class="sc">{</span>a_list <span class="op">*</span> scalar<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-373"><a aria-hidden="true" href="#cb1-373" tabindex="-1"></a></span>
+<span id="cb1-374"><a aria-hidden="true" href="#cb1-374" tabindex="-1"></a><span class="co"># With NumPy: The * operator performs scalar multiplication</span></span>
+<span id="cb1-375"><a aria-hidden="true" href="#cb1-375" tabindex="-1"></a>product_np <span class="op">=</span> a_np <span class="op">*</span> scalar</span>
+<span id="cb1-376"><a aria-hidden="true" href="#cb1-376" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Scalar multiplication with NumPy: </span><span class="sc">{</span>product_np<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-377"><a aria-hidden="true" href="#cb1-377" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-378"><a aria-hidden="true" href="#cb1-378" tabindex="-1"></a></span>
+<span id="cb1-379"><a aria-hidden="true" href="#cb1-379" tabindex="-1"></a><span class="fu">## 1.2.4. Element-wise Multiplication (Hadamard Product)</span></span>
+<span id="cb1-380"><a aria-hidden="true" href="#cb1-380" tabindex="-1"></a></span>
+<span id="cb1-381"><a aria-hidden="true" href="#cb1-381" tabindex="-1"></a>Here, the corresponding components of two vectors are multiplied together. The result is again a vector of the same dimension.  </span>
+<span id="cb1-382"><a aria-hidden="true" href="#cb1-382" tabindex="-1"></a>_This means, just like with addition, this product only works if the vectors have the same dimension._</span>
+<span id="cb1-383"><a aria-hidden="true" href="#cb1-383" tabindex="-1"></a></span>
+<span id="cb1-384"><a aria-hidden="true" href="#cb1-384" tabindex="-1"></a>While this operation is not even defined for normal Python lists and triggers an error, it is intuitively performed in NumPy using the <span class="in">`*`</span> operator.</span>
+<span id="cb1-385"><a aria-hidden="true" href="#cb1-385" tabindex="-1"></a></span>
+<span id="cb1-386"><a aria-hidden="true" href="#cb1-386" tabindex="-1"></a><span class="in">```{pyodide-python}</span></span>
+<span id="cb1-387"><a aria-hidden="true" href="#cb1-387" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-388"><a aria-hidden="true" href="#cb1-388" tabindex="-1"></a></span>
+<span id="cb1-389"><a aria-hidden="true" href="#cb1-389" tabindex="-1"></a><span class="co"># Vectors as Python lists</span></span>
+<span id="cb1-390"><a aria-hidden="true" href="#cb1-390" tabindex="-1"></a>a_list <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>]</span>
+<span id="cb1-391"><a aria-hidden="true" href="#cb1-391" tabindex="-1"></a>b_list <span class="op">=</span> [<span class="dv">5</span>, <span class="dv">10</span>, <span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb1-392"><a aria-hidden="true" href="#cb1-392" tabindex="-1"></a></span>
+<span id="cb1-393"><a aria-hidden="true" href="#cb1-393" tabindex="-1"></a><span class="co"># The * operator is not defined for the multiplication of two lists</span></span>
+<span id="cb1-394"><a aria-hidden="true" href="#cb1-394" tabindex="-1"></a><span class="co"># and leads to a TypeError.</span></span>
+<span id="cb1-395"><a aria-hidden="true" href="#cb1-395" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb1-396"><a aria-hidden="true" href="#cb1-396" tabindex="-1"></a>    <span class="bu">print</span>(a_list <span class="op">*</span> b_list)</span>
+<span id="cb1-397"><a aria-hidden="true" href="#cb1-397" tabindex="-1"></a><span class="cf">except</span> <span class="pp">TypeError</span> <span class="im">as</span> e:</span>
+<span id="cb1-398"><a aria-hidden="true" href="#cb1-398" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Standard behavior for lists: Triggers an error"</span>)</span>
+<span id="cb1-399"><a aria-hidden="true" href="#cb1-399" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"-&gt; </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-400"><a aria-hidden="true" href="#cb1-400" tabindex="-1"></a></span>
+<span id="cb1-401"><a aria-hidden="true" href="#cb1-401" tabindex="-1"></a><span class="co"># Vectors as NumPy arrays</span></span>
+<span id="cb1-402"><a aria-hidden="true" href="#cb1-402" tabindex="-1"></a>a_np <span class="op">=</span> np.array(a_list)</span>
+<span id="cb1-403"><a aria-hidden="true" href="#cb1-403" tabindex="-1"></a>b_np <span class="op">=</span> np.array(b_list)</span>
+<span id="cb1-404"><a aria-hidden="true" href="#cb1-404" tabindex="-1"></a></span>
+<span id="cb1-405"><a aria-hidden="true" href="#cb1-405" tabindex="-1"></a><span class="co"># With NumPy, element-wise multiplication works as expected</span></span>
+<span id="cb1-406"><a aria-hidden="true" href="#cb1-406" tabindex="-1"></a>product_np <span class="op">=</span> a_np <span class="op">*</span> b_np</span>
+<span id="cb1-407"><a aria-hidden="true" href="#cb1-407" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Element-wise product with NumPy: </span><span class="sc">{</span>product_np<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-408"><a aria-hidden="true" href="#cb1-408" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-409"><a aria-hidden="true" href="#cb1-409" tabindex="-1"></a></span>
+<span id="cb1-410"><a aria-hidden="true" href="#cb1-410" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-411"><a aria-hidden="true" href="#cb1-411" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span> The Advantages of NumPy <span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb1-412"><a aria-hidden="true" href="#cb1-412" tabindex="-1"></a>In this section, we have learned the following advantages of <span class="in">`numpy`</span> over lists:</span>
+<span id="cb1-413"><a aria-hidden="true" href="#cb1-413" tabindex="-1"></a></span>
+<span id="cb1-414"><a aria-hidden="true" href="#cb1-414" tabindex="-1"></a><span class="ss">*   </span>**Intuitive, mathematical behavior**: The standard operators (<span class="in">`+`</span>, <span class="in">`-`</span>, <span class="in">`*`</span>) perform the correct, element-wise vector operations instead of concatenating lists, repeating them, or generating errors.</span>
+<span id="cb1-415"><a aria-hidden="true" href="#cb1-415" tabindex="-1"></a></span>
+<span id="cb1-416"><a aria-hidden="true" href="#cb1-416" tabindex="-1"></a><span class="ss">*   </span>**Shorter and more readable code**: A single, clear operation like <span class="in">`a_np + b_np`</span> replaces multi-line <span class="in">`for`</span> loops or more complex list comprehensions that would be necessary when using standard lists.</span>
+<span id="cb1-417"><a aria-hidden="true" href="#cb1-417" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb1-418"><a aria-hidden="true" href="#cb1-418" tabindex="-1"></a></span>
+<span id="cb1-419"><a aria-hidden="true" href="#cb1-419" tabindex="-1"></a>In the next section, you will learn about another important operation: the Dot Product.</span>
+<span id="cb1-420"><a aria-hidden="true" href="#cb1-420" tabindex="-1"></a></span>
+<span id="cb1-421"><a aria-hidden="true" href="#cb1-421" tabindex="-1"></a>***</span>
+<span id="cb1-422"><a aria-hidden="true" href="#cb1-422" tabindex="-1"></a>::::</span></code></pre></div><button class="code-copy-button" data-in-quarto-modal="" title="In die Zwischenablage kopieren"><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <script type="module">

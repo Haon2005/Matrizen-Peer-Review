@@ -1,5 +1,5 @@
 project:
-  output-dir: _docs/en
+  output-dir: docs/en
 
 lang: en
 

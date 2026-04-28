@@ -4,8 +4,8 @@ project:
 format:
   html:
     theme:
-      light: [morph, morph_custom.scss]
-      dark: [slate, slate_custom.scss]
+      light: [morph, Theme/morph_custom.scss]
+      dark: [slate, Theme/slate_custom.scss]
     toc: true
 
 profile: 

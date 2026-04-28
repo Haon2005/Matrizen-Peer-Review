@@ -400,9 +400,9 @@
   {
     "objectID": "Qmd-Files/Kapitel_1/vektor_operationen.html",
     "href": "Qmd-Files/Kapitel_1/vektor_operationen.html",
-    "title": "1.2. Vektor-Operationen",
+    "title": "",
     "section": "",
-    "text": "Now that you have learned how to create vectors in Python in the last section, let’s take a look at what you can do with them. In this chapter, you will learn the basic vector operations: addition, subtraction, and multiplication with scalars, as well as the multiplication of vectors with each other and the condition that must be met for this.\nThis will illustrate the crucial difference between normal Python lists and NumPy arrays. You will see why NumPy is the tool of choice for linear algebra in Python.",
+    "text": "Code",
     "crumbs": [
       "1. Vectors - The Building Blocks",
       "1.2. Vector Operations"
@@ -411,7 +411,7 @@
   {
     "objectID": "Qmd-Files/Kapitel_1/vektor_operationen.html#mathematical-foundations-the-vector-space",
     "href": "Qmd-Files/Kapitel_1/vektor_operationen.html#mathematical-foundations-the-vector-space",
-    "title": "1.2. Vektor-Operationen",
+    "title": "",
     "section": "1.2.1. Mathematical Foundations: The Vector Space",
     "text": "1.2.1. Mathematical Foundations: The Vector Space\n\n\nDefinition of a Vector Space (If you are no longer quite sure of the axioms, click here!)\n\nLet \\(V\\) be a set, \\((K, +, \\cdot)\\) a field, \\(\\oplus: V \\times V \\to V\\) an internal binary operation, called vector addition, and \\(\\odot: \\mathbb{K} \\times V \\to V\\) an external binary operation, called scalar multiplication.\nThen \\((V,\\oplus,\\odot)\\) is called a vector space over the field \\(\\mathbb{K}\\), or briefly a \\(\\mathbb{K}\\)-vector space, if \\(\\forall \\vec{u}, \\vec{v}, \\vec{w} \\in V\\) and \\(\\forall a, b \\in \\mathbb{K}\\) applies:\n\nVector addition (forms an abelian group):\n\nAssociativity: \\[\\forall \\vec{u}, \\vec{v}, \\vec{w} \\in V: (\\vec{u} + \\vec{v}) + \\vec{w} = \\vec{u} + (\\vec{v} + \\vec{w})\\]\nCommutativity: \\[\\forall \\vec{u}, \\vec{v} \\in V: \\vec{u} + \\vec{v} = \\vec{v} + \\vec{u}\\]\nNeutral element: \\[\\exists \\vec{0} \\in V, \\forall \\vec{v} \\in V: \\vec{v} + \\vec{0} = \\vec{v} = \\vec{0} + \\vec{v}\\]\nInverse element: \\[\\forall \\vec{v} \\in V \\exists (-\\vec{v}) \\in V: \\vec{v} + (-\\vec{v}) = \\vec{0} = (-\\vec{v})+\\vec{v}\\]\n\nScalar multiplication:\n\nAssociativity: \\[\\forall a, b \\in \\mathbb{R}, \\forall \\vec{v} \\in V: a(b\\vec{v}) = (ab)\\vec{v}\\]\nNeutral element: \\[\\forall \\vec{v} \\in V: 1 \\cdot \\vec{v} = \\vec{v}\\]\nDistributivity (of vector/field addition): \\[\\forall a \\in \\mathbb{R}, \\forall \\vec{u}, \\vec{v} \\in V: a(\\vec{u} + \\vec{v}) = a\\vec{u} + a\\vec{v}\\] \\[\\forall a, b \\in \\mathbb{R}, \\forall \\vec{v} \\in V: (a+b)\\vec{v} = a\\vec{v} + b\\vec{v}\\]\n\n\nThe NumPy arrays that we use in this tutorial form such a vector space, together with element-wise addition and scalar multiplication. This constitutes one of the main differences, as it can be seen in this section that Python lists do not possess this property.",
     "crumbs": [
@@ -422,7 +422,7 @@
   {
     "objectID": "Qmd-Files/Kapitel_1/vektor_operationen.html#vector-addition-and-subtraction",
     "href": "Qmd-Files/Kapitel_1/vektor_operationen.html#vector-addition-and-subtraction",
-    "title": "1.2. Vektor-Operationen",
+    "title": "",
     "section": "1.2.2. Vector Addition and Subtraction",
     "text": "1.2.2. Vector Addition and Subtraction\nMathematically, two vectors are added or subtracted by adding or subtracting their corresponding components. It is important that the vectors must have the same dimension.\n\\[ \\vec{a} + \\vec{b} = (a_1, a_2) + (b_1, b_2) = (a_1 + b_1, a_2 + b_2) \\]\nWhile the + operator simply appends (concatenates) lists in Python, NumPy performs a true, element-wise addition.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n1.2.2.1 Exercise: Vector Addition with Lists\nExercise: Complete the following code to add the two lists a_list and b_list element by element without using NumPy. The expected result is [11, 22, 33].\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\nTipTips\n\n\n\n\n\n\nElement access: You can access an element of a list via its index. The syntax for this is list_name[index], e.g., a_list[0] returns the value 10.\nList length: To determine the number of elements and ensure your loop runs correctly, use the function len(list_name). (A vector addition should only work if both vectors have the same length)\nNow you have to find a way to add the individual elements to each other, which means you have to iterate over the elements.\nIteration: A for loop in combination with range() is ideal for iterating over the indices: for i in range(len(a_list)):.\n\n\n\n\n\n\n\nCautionSolution\n\n\n\n\n\nThere are several ways to solve this task. With a for loop using range():\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\nCautionElegant Solution\n\n\n\n\n\nWith a List Comprehension: The most elegant method in Python is a List Comprehension. It executes the operation in a single, compact line.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nAs you can see, the difference is not dramatically large, but one is a three-line code and the other is a one-liner. If this is to be used more frequently, it can quickly make a difference.",
     "crumbs": [
@@ -433,7 +433,7 @@
   {
     "objectID": "Qmd-Files/Kapitel_1/vektor_operationen.html#scalar-multiplication",
     "href": "Qmd-Files/Kapitel_1/vektor_operationen.html#scalar-multiplication",
-    "title": "1.2. Vektor-Operationen",
+    "title": "",
     "section": "1.2.3. Scalar Multiplication",
     "text": "1.2.3. Scalar Multiplication\n\n\nConnection to the Vector Space\n\nThe operations we perform with NumPy arrays fulfill all axioms of a vector space:\n\nVector addition (Abelian group): The + operation for NumPy arrays is associative and commutative. There is a zero vector np.zeros(...) and for every vector v an inverse element (-v). Thus, all conditions for an abelian group are met.\nScalar multiplication: The * operation with a scalar also fulfills the necessary axioms:\n\nAssociativity: a * (b * v_np) is the same as (a * b) * v_np.\nNeutral element: 1 * v_np yields v_np again.\nDistributivity: Both \\(a(\\vec{u} + \\vec{v}) = a\\vec{u} + a\\vec{v}\\) and \\((a+b)\\vec{v} = a\\vec{v} + b\\vec{v}\\) apply.\n\n\nIn summary, NumPy arrays with element-wise addition and scalar multiplication form the complete structure of a vector space over the real numbers (\\(\\mathbb{R}\\)). This makes mathematical calculations easier with numpy than with Python lists.\n\nIn scalar multiplication, a vector is multiplied by a single number (a scalar). Each component of the vector is multiplied by the scalar.\n\\[\nk \\cdot \\vec{a} = k \\cdot (a_1,a_2) = (k \\cdot a_1 ,k \\cdot a_2)\n\\]\nHere again, the advantage of NumPy becomes apparent. The * operator with lists repeats the list, while with NumPy arrays it performs the correct mathematical operation.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
     "crumbs": [
@@ -444,7 +444,7 @@
   {
     "objectID": "Qmd-Files/Kapitel_1/vektor_operationen.html#element-wise-multiplication-hadamard-product",
     "href": "Qmd-Files/Kapitel_1/vektor_operationen.html#element-wise-multiplication-hadamard-product",
-    "title": "1.2. Vektor-Operationen",
+    "title": "",
     "section": "1.2.4. Element-wise Multiplication (Hadamard Product)",
     "text": "1.2.4. Element-wise Multiplication (Hadamard Product)\nHere, the corresponding components of two vectors are multiplied together. The result is again a vector of the same dimension.\nThis means, just like with addition, this product only works if the vectors have the same dimension.\nWhile this operation is not even defined for normal Python lists and triggers an error, it is intuitively performed in NumPy using the * operator.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\nThe Advantages of NumPy\n\nIn this section, we have learned the following advantages of numpy over lists:\n\nIntuitive, mathematical behavior: The standard operators (+, -, *) perform the correct, element-wise vector operations instead of concatenating lists, repeating them, or generating errors.\nShorter and more readable code: A single, clear operation like a_np + b_np replaces multi-line for loops or more complex list comprehensions that would be necessary when using standard lists.\n\n\nIn the next section, you will learn about another important operation: the Dot Product.",
     "crumbs": [
